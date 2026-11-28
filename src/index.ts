@@ -197,3 +197,6 @@ export * from './DecisionPanel';
 
 export { PasswordField, PasswordRules, PasswordRulesDisplay, RevealToggle, RuleTone, ruleTone, changedRules, ruleAnnouncement, ruleColorsFrom } from './PasswordField';
 export type { PasswordFieldProps, PasswordRulesProps, RevealToggleProps, PasswordFieldLabels, PasswordRuleState, PasswordFieldColors, RuleColors } from './PasswordField';
+
+export { TimeTierSlider, moveHandle, pixelsToValue, tierSpans, valueToRatio } from './TimeTierSlider';
+export type { TimeTierSliderProps, TierSpan, TimeTierLimits } from './TimeTierSlider';
