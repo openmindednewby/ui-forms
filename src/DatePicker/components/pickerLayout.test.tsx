@@ -7,6 +7,21 @@ const TID = 'layout';
 const PICKER = `${TID}-picker`;
 const PHONE = 360;
 const DESKTOP = 1280;
+const NARROW_CELL = 158;
+const PERCENT = 100;
+const CAPPED = /^min\((\d+)px, (\d+)%\)$/;
+
+interface ResolvedCap {
+  textPx: number;
+  resolvedPx: number;
+}
+
+function resolveCappedMinWidth(minWidth: string, cellPx: number): ResolvedCap {
+  const match = CAPPED.exec(minWidth);
+  if (match === null) return { textPx: Number.NaN, resolvedPx: Number.NaN };
+  const textPx = Number(match[1]);
+  return { textPx, resolvedPx: Math.min(textPx, (Number(match[2]) / PERCENT) * cellPx) };
+}
 
 function setViewportWidth(width: number): void {
   Object.defineProperty(window, 'innerWidth', { configurable: true, value: width });
@@ -69,11 +84,11 @@ describe('DateField closed field width', () => {
     expect(minWidth).toBeGreaterThanOrEqual(text.length * fontPx * glyphEm + iconRoom);
   });
 
-  it('in a cell narrower than the text, is capped at the cell width so the calendar button stays inside', () => {
+  it('in a 158 px cell narrower than the text, resolves its min width to the cell so the calendar button stays inside', () => {
     renderField('2026-12-25');
 
-    const minWidth = anchorMinWidth();
+    const cap = resolveCappedMinWidth(anchorMinWidth(), NARROW_CELL);
 
-    expect(minWidth).toMatch(/^min\(\d+px, 100%\)$/);
+    expect([getComputedStyle(screen.getByTestId(`${TID}-anchor`)).width, cap.textPx > NARROW_CELL, cap.resolvedPx]).toEqual(['100%', true, NARROW_CELL]);
   });
 });
