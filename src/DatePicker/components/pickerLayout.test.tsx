@@ -24,6 +24,10 @@ function renderField(value: string): void {
   );
 }
 
+function anchorMinWidth(): string {
+  return screen.getByTestId(`${TID}-anchor`).style.minWidth;
+}
+
 async function openPicker(): Promise<void> {
   renderField('2026-11-20');
   fireEvent.click(screen.getByTestId(`${TID}-calendar`));
@@ -60,8 +64,16 @@ describe('DateField closed field width', () => {
     const iconRoom = 48;
     renderField('2026-12-25');
 
-    const minWidth = parseFloat(getComputedStyle(screen.getByTestId(`${TID}-anchor`)).minWidth);
+    const minWidth = parseFloat(anchorMinWidth().replace('min(', ''));
 
     expect(minWidth).toBeGreaterThanOrEqual(text.length * fontPx * glyphEm + iconRoom);
+  });
+
+  it('in a cell narrower than the text, is capped at the cell width so the calendar button stays inside', () => {
+    renderField('2026-12-25');
+
+    const minWidth = anchorMinWidth();
+
+    expect(minWidth).toMatch(/^min\(\d+px, 100%\)$/);
   });
 });

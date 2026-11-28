@@ -11,7 +11,7 @@ import { useDatePickerConfig } from '../../DatePicker/hooks/useDatePickerConfig'
 import { useIsPhone } from '../../DatePicker/hooks/useIsPhone';
 import { useReturnFocus } from '../../DatePicker/hooks/useReturnFocus';
 import { useTypedDate } from '../../DatePicker/hooks/useTypedDate';
-import { closedFieldMinWidth } from '../../DatePicker/utils/fieldWidth';
+import { cappedFieldMinWidth } from '../../DatePicker/utils/fieldWidth';
 import { displayFormatter } from '../../DatePicker/utils/DateDisplay';
 import { datePattern } from '../../DatePicker/utils/datePattern';
 import { typedEditBind } from '../../DatePicker/utils/typedEdit';
@@ -74,7 +74,7 @@ export function DatePickerInput({ fieldProps, context, onTypedError }: DatePicke
   };
 
   return (
-    <View ref={anchorRef} style={[anchorStyles.wrap, { minWidth: closedFieldMinWidth(typed.display, ICON_ROOM) }]} testID={`${testID}-anchor`}>
+    <View ref={anchorRef} style={[anchorStyles.wrap, { minWidth: cappedFieldMinWidth(typed.display, ICON_ROOM) }]} testID={`${testID}-anchor`}>
       <input
         {...(webA11y as React.InputHTMLAttributes<HTMLInputElement>)}
         {...(hoverBind as React.InputHTMLAttributes<HTMLInputElement>)}
