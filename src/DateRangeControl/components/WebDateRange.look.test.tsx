@@ -18,7 +18,7 @@ describe('WebDateRange look box', () => {
   it('inside the field look, the range box takes the select height of its neighbours', () => {
     renderInFieldLook();
 
-    const lookHeight = `${selectLookMetrics({ look: 'field' }, Dimensions.get('window').width).height}px`;
+    const lookHeight = `${selectLookMetrics({ look: 'field' }, Dimensions.get('window').width)?.height}px`;
     const box = screen.getByTestId(`${TID}-from`).parentElement as HTMLElement;
 
     expect({ height: box.style.height, minHeight: box.style.minHeight }).toEqual({ height: lookHeight, minHeight: lookHeight });
