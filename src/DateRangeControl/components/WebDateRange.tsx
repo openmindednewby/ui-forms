@@ -17,6 +17,7 @@ import { useDatePickerConfig } from '../../DatePicker/hooks/useDatePickerConfig'
 import { useIsPhone } from '../../DatePicker/hooks/useIsPhone';
 import { useReturnFocus } from '../../DatePicker/hooks/useReturnFocus';
 import { useTypedDate, type TypedDate } from '../../DatePicker/hooks/useTypedDate';
+import { useFieldSizeBox } from '../../FieldLook/fieldLook';
 import { datePattern } from '../../DatePicker/utils/datePattern';
 import { typedEditBind } from '../../DatePicker/utils/typedEdit';
 import { formatShort } from '../../DatePicker/utils/formatDate';
@@ -42,7 +43,7 @@ const RANGE_PICKER_WIDTH = 690;
 const GAP = 8;
 const NO_BOUNDS = {};
 const PLACEHOLDER_ROOM_CH = 1;
-const SEGMENT: CSSProperties = { flex: 1, border: 'none', background: 'transparent', color: 'inherit', font: 'inherit', outline: 'none', paddingInline: 0, alignSelf: 'stretch', boxSizing: 'border-box' };
+const SEGMENT: CSSProperties = { flex: 1, border: 'none', background: 'transparent', color: 'inherit', font: 'inherit', outline: 'none', paddingInlineStart: 0, paddingInlineEnd: 0, alignSelf: 'stretch', boxSizing: 'border-box' };
 const ARROW: CSSProperties = { alignSelf: 'center' };
 
 function orNone(value: string): string | undefined {
@@ -53,10 +54,12 @@ function orNone(value: string): string | undefined {
 export function WebDateRange({ value, onChange, onSubmit, fromLabel, toLabel, hint, testID, context, onTypedError }: WebDateRangeProps): React.ReactElement {
   const { labels, locale } = useDatePickerConfig();
   const placeholder = labels.datePlaceholder !== '' ? labels.datePlaceholder : datePattern(locale);
-  const look = lookInputBox(useSelectLookMetrics());
+  const selectBox = lookInputBox(useSelectLookMetrics());
+  const sizeBox = useFieldSizeBox();
+  const look = selectBox ?? sizeBox;
   const phone = useIsPhone();
   const { style, focusBind, hoverBind } = useThemedInput({ hasError: context.hasError, editable: true });
-  const boxStyle = buildNativeInputStyle(style, look);
+  const { paddingInline: fieldInset, ...boxStyle } = buildNativeInputStyle(style, look);
   const segmentStyle: CSSProperties = { ...SEGMENT, minWidth: `${placeholder.length + PLACEHOLDER_ROOM_CH}ch`, paddingBlock: boxStyle.paddingBlock, ...(phone ? { minHeight: MIN_TOUCH_TARGET_PX, marginBlock: -Number(boxStyle.borderWidth ?? 0) } : {}) };
   const [open, setOpen] = useState(false);
   const [fromError, setFromError] = useState<string | undefined>(undefined);
@@ -94,7 +97,7 @@ export function WebDateRange({ value, onChange, onSubmit, fromLabel, toLabel, hi
         data-testid={`${testID}-${side}`}
         id={side === RangeSide.From ? context.controlId : undefined}
         placeholder={placeholder}
-        style={segmentStyle}
+        style={side === RangeSide.From ? { ...segmentStyle, paddingInlineStart: fieldInset } : segmentStyle}
         title={hint}
         type="text"
         value={typed.display}
