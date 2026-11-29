@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.70.3
+
+- `DateRangeControl` (web): each date input fills the range box height and carries the box's vertical padding, so a tap anywhere in the box lands in an input. Below 768 px each input is at least 44 px tall and overlaps the 1 px box border, so the box keeps its 44 px height and stays aligned with its neighbours; at 1280 the look is unchanged (MODC-1 "/cases date range tap target").
+
 ## 1.69.0
 
 - Field and chip select looks fill with the card surface and draw a text-ink chevron; under the field select look an editable input rests on the theme surface, so it matches the selects beside it (MODC-1 D-MC-830 "One dropdown look app-wide, lighter to match the frame").

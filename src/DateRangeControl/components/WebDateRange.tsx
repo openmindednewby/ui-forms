@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState, type CSSProperties, ty
 
 import { View } from 'react-native';
 
+import { MIN_TOUCH_TARGET_PX } from '@dloizides/a11y';
 import { IconButton } from '@dloizides/ui-buttons';
 
 import { RangeSide } from './RangeSide';
@@ -41,7 +42,8 @@ const RANGE_PICKER_WIDTH = 690;
 const GAP = 8;
 const NO_BOUNDS = {};
 const PLACEHOLDER_ROOM_CH = 1;
-const SEGMENT: CSSProperties = { flex: 1, border: 'none', background: 'transparent', color: 'inherit', font: 'inherit', outline: 'none', padding: 0 };
+const SEGMENT: CSSProperties = { flex: 1, border: 'none', background: 'transparent', color: 'inherit', font: 'inherit', outline: 'none', paddingInline: 0, alignSelf: 'stretch', boxSizing: 'border-box' };
+const ARROW: CSSProperties = { alignSelf: 'center' };
 
 function orNone(value: string): string | undefined {
   return value !== '' ? value : undefined;
@@ -51,9 +53,11 @@ function orNone(value: string): string | undefined {
 export function WebDateRange({ value, onChange, onSubmit, fromLabel, toLabel, hint, testID, context, onTypedError }: WebDateRangeProps): React.ReactElement {
   const { labels, locale } = useDatePickerConfig();
   const placeholder = labels.datePlaceholder !== '' ? labels.datePlaceholder : datePattern(locale);
-  const segmentStyle: CSSProperties = { ...SEGMENT, minWidth: `${placeholder.length + PLACEHOLDER_ROOM_CH}ch` };
   const look = lookInputBox(useSelectLookMetrics());
   const phone = useIsPhone();
+  const { style, focusBind, hoverBind } = useThemedInput({ hasError: context.hasError, editable: true });
+  const boxStyle = buildNativeInputStyle(style, look);
+  const segmentStyle: CSSProperties = { ...SEGMENT, minWidth: `${placeholder.length + PLACEHOLDER_ROOM_CH}ch`, paddingBlock: boxStyle.paddingBlock, ...(phone ? { minHeight: MIN_TOUCH_TARGET_PX, marginBlock: -Number(boxStyle.borderWidth ?? 0) } : {}) };
   const [open, setOpen] = useState(false);
   const [fromError, setFromError] = useState<string | undefined>(undefined);
   const [toError, setToError] = useState<string | undefined>(undefined);
@@ -61,7 +65,6 @@ export function WebDateRange({ value, onChange, onSubmit, fromLabel, toLabel, hi
   const fromRef = useRef<HTMLInputElement>(null);
   const from = useTypedDate({ value: value.from, onChange: (next) => onChange({ from: next, to: value.to }), bounds: { max: orNone(value.to) }, format: formatShort, onError: setFromError, rangeMessage: labels.rangeOrder, editOnType: true });
   const to = useTypedDate({ value: value.to, onChange: (next) => onChange({ from: value.from, to: next }), bounds: { min: orNone(value.from) }, format: formatShort, onError: setToError, rangeMessage: labels.rangeOrder, editOnType: true });
-  const { style, focusBind, hoverBind } = useThemedInput({ hasError: context.hasError, editable: true });
   const focus = focusBind as unknown as FocusHandlers;
   const webA11y = webFieldA11y({ describedById: context.describedById, hasError: context.hasError });
 
@@ -116,9 +119,9 @@ export function WebDateRange({ value, onChange, onSubmit, fromLabel, toLabel, hi
 
   return (
     <View ref={anchorRef} style={anchorStyles.wrap}>
-      <div {...(hoverBind as React.HTMLAttributes<HTMLDivElement>)} style={{ ...buildNativeInputStyle(style, look), display: 'flex', alignItems: 'center', gap: GAP, paddingInlineEnd: ICON_ROOM }}>
+      <div {...(hoverBind as React.HTMLAttributes<HTMLDivElement>)} style={{ ...boxStyle, display: 'flex', alignItems: 'stretch', gap: GAP, paddingBlock: 0, paddingInlineEnd: ICON_ROOM }}>
         {segment(RangeSide.From, from)}
-        <span aria-hidden="true">→</span>
+        <span aria-hidden="true" style={ARROW}>→</span>
         {segment(RangeSide.To, to)}
       </div>
       <div style={ICON_SLOT}>
