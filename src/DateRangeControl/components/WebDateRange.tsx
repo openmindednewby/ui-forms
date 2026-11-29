@@ -11,6 +11,7 @@ import { Glyph } from '../../DatePicker/components/Glyph';
 import { GlyphName } from '../../DatePicker/components/GlyphName';
 import { PickerSurface } from '../../DatePicker/components/PickerSurface';
 import { RangeCalendar } from '../../DatePicker/components/RangeCalendar';
+import { lookInputBox, useSelectLookMetrics } from '../../SelectControl/selectLook';
 import { useDatePickerConfig } from '../../DatePicker/hooks/useDatePickerConfig';
 import { useIsPhone } from '../../DatePicker/hooks/useIsPhone';
 import { useReturnFocus } from '../../DatePicker/hooks/useReturnFocus';
@@ -39,7 +40,8 @@ export interface WebDateRangeProps {
 const RANGE_PICKER_WIDTH = 690;
 const GAP = 8;
 const NO_BOUNDS = {};
-const SEGMENT: CSSProperties = { flex: 1, minWidth: 0, border: 'none', background: 'transparent', color: 'inherit', font: 'inherit', outline: 'none', padding: 0 };
+const PLACEHOLDER_ROOM_CH = 1;
+const SEGMENT: CSSProperties = { flex: 1, border: 'none', background: 'transparent', color: 'inherit', font: 'inherit', outline: 'none', padding: 0 };
 
 function orNone(value: string): string | undefined {
   return value !== '' ? value : undefined;
@@ -49,6 +51,8 @@ function orNone(value: string): string | undefined {
 export function WebDateRange({ value, onChange, onSubmit, fromLabel, toLabel, hint, testID, context, onTypedError }: WebDateRangeProps): React.ReactElement {
   const { labels, locale } = useDatePickerConfig();
   const placeholder = labels.datePlaceholder !== '' ? labels.datePlaceholder : datePattern(locale);
+  const segmentStyle: CSSProperties = { ...SEGMENT, minWidth: `${placeholder.length + PLACEHOLDER_ROOM_CH}ch` };
+  const look = lookInputBox(useSelectLookMetrics());
   const phone = useIsPhone();
   const [open, setOpen] = useState(false);
   const [fromError, setFromError] = useState<string | undefined>(undefined);
@@ -87,7 +91,7 @@ export function WebDateRange({ value, onChange, onSubmit, fromLabel, toLabel, hi
         data-testid={`${testID}-${side}`}
         id={side === RangeSide.From ? context.controlId : undefined}
         placeholder={placeholder}
-        style={SEGMENT}
+        style={segmentStyle}
         title={hint}
         type="text"
         value={typed.display}
@@ -112,7 +116,7 @@ export function WebDateRange({ value, onChange, onSubmit, fromLabel, toLabel, hi
 
   return (
     <View ref={anchorRef} style={anchorStyles.wrap}>
-      <div {...(hoverBind as React.HTMLAttributes<HTMLDivElement>)} style={{ ...buildNativeInputStyle(style), display: 'flex', alignItems: 'center', gap: GAP, paddingInlineEnd: ICON_ROOM }}>
+      <div {...(hoverBind as React.HTMLAttributes<HTMLDivElement>)} style={{ ...buildNativeInputStyle(style, look), display: 'flex', alignItems: 'center', gap: GAP, paddingInlineEnd: ICON_ROOM }}>
         {segment(RangeSide.From, from)}
         <span aria-hidden="true">→</span>
         {segment(RangeSide.To, to)}
