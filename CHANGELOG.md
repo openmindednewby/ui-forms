@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.70.4
+
+- `DateRangeControl` (web): the range box follows the `FieldLookProvider` size like the other fields (38 px under `size="compact"` at 1280, 44 px below 768), and the box adds no horizontal inset of its own: the from input starts at the box border and carries the field padding, so its text lines up with the fields beside it (MODC-1 "/cases date range height and inset", FORM-ALIGN-1).
+
 ## 1.70.3
 
 - `DateRangeControl` (web): each date input fills the range box height and carries the box's vertical padding, so a tap anywhere in the box lands in an input. Below 768 px each input is at least 44 px tall and overlaps the 1 px box border, so the box keeps its 44 px height and stays aligned with its neighbours; at 1280 the look is unchanged (MODC-1 "/cases date range tap target").
