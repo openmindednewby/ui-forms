@@ -97,6 +97,10 @@ export interface ChipColors {
   /** Muted ink for the outline variant's rest text (v1 ink-soft). */
   textMuted: string;
   primary: string;
+  /** Primary as label ink on the outline chip, or the theme text when primary is under 4.5:1 there. */
+  accentInk: string;
+  /** True when the primary fill is under 3:1 against the page, so a selected solid chip also shows a check. */
+  isFaintPrimary: boolean;
   /**
    * Ink on a primary-filled chip. Reads the theme's `onBrand` scale when the app publishes one,
    * falling back to white. It used to be a hardcoded `#fff`, which meant a tenant whose primary

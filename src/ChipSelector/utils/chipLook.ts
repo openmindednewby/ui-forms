@@ -5,6 +5,8 @@ import type { ChipOutlineTone } from '../ChipOutlineTone';
 import { isCompactSize, isFitSize, type ChipSize } from '../ChipSize';
 import type { ChipColors } from '../types';
 
+import { readableChipInk } from './chipInk';
+
 export interface ChipFill {
   backgroundColor: string;
   textColor: string;
@@ -24,6 +26,7 @@ interface FillInput {
   onDarkInk?: string;
   lightInk?: string;
   rest: { backgroundColor: string; textColor: string };
+  marksSelected?: boolean;
 }
 
 export const STRONG_SELECTED_FILL = 'ink';
@@ -33,12 +36,13 @@ export function resolveSelectedFill(selectedFill: string | undefined, strongInk:
   return selectedFill === STRONG_SELECTED_FILL ? strongInk : selectedFill;
 }
 
-/** The chip's fill: the variant's own colours, or `selectedFill` plus a check mark when selected. */
-export function chipFill({ selected, selectedFill, ink, onDarkInk, lightInk, rest }: FillInput): ChipFill {
+/** The chip's fill: the variant's own colours, or `selectedFill` plus a check mark when selected; `marksSelected` adds the check without a `selectedFill`. */
+export function chipFill({ selected, selectedFill, ink, onDarkInk, lightInk, rest, marksSelected = false }: FillInput): ChipFill {
   if (!selected || selectedFill === undefined)
-    return { ...rest, checkColor: undefined };
+    return { ...rest, checkColor: selected && marksSelected ? rest.textColor : undefined };
 
-  const fillInk = isDarkColor(selectedFill) ? darkFillInk(onDarkInk, lightInk, ink) : ink;
+  const preferred = isDarkColor(selectedFill) ? darkFillInk(onDarkInk, lightInk, ink) : ink;
+  const fillInk = readableChipInk([preferred, ink, onDarkInk ?? ink, lightInk ?? ink], [selectedFill]);
   return { backgroundColor: selectedFill, textColor: fillInk, checkColor: fillInk };
 }
 
@@ -101,10 +105,10 @@ export function restBorderColor(colors: Pick<ChipColors, 'border' | 'borderStron
 }
 
 /** The rest fill and ink of an outline chip: `surface` tone sits on the surface with strong ink; others use the muted fill and muted ink. */
-export function outlineRest(colors: Pick<ChipColors, 'muted' | 'surface' | 'tint' | 'textMuted' | 'textStrong' | 'primary'>, look: { tone: ChipOutlineTone; selected: boolean; active: boolean }): { backgroundColor: string; textColor: string } {
-  if (look.selected) return { backgroundColor: colors.tint, textColor: colors.primary };
+export function outlineRest(colors: Pick<ChipColors, 'muted' | 'surface' | 'tint' | 'textMuted' | 'textStrong' | 'accentInk'>, look: { tone: ChipOutlineTone; selected: boolean; active: boolean }): { backgroundColor: string; textColor: string } {
+  if (look.selected) return { backgroundColor: colors.tint, textColor: colors.accentInk };
   const surface = look.tone === 'surface';
   const backgroundColor = surface ? colors.surface : colors.muted;
-  if (look.active) return { backgroundColor, textColor: colors.primary };
+  if (look.active) return { backgroundColor, textColor: colors.accentInk };
   return { backgroundColor, textColor: surface ? colors.textStrong : colors.textMuted };
 }
