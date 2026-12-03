@@ -78,7 +78,7 @@ describe('ChipSelector outlineTone', () => {
 });
 
 describe('outlineRest', () => {
-  const REST = { muted: 'rgb(1, 1, 1)', surface: 'rgb(2, 2, 2)', tint: 'rgb(3, 3, 3)', textMuted: 'rgb(4, 4, 4)', textStrong: 'rgb(5, 5, 5)', primary: 'rgb(6, 6, 6)' };
+  const REST = { muted: 'rgb(1, 1, 1)', surface: 'rgb(2, 2, 2)', tint: 'rgb(3, 3, 3)', textMuted: 'rgb(4, 4, 4)', textStrong: 'rgb(5, 5, 5)', accentInk: 'rgb(6, 6, 6)' };
 
   it('with the surface tone at rest, returns the surface fill and strong ink', () => {
     const look = { tone: 'surface' as const, selected: false, active: false };

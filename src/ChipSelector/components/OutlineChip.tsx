@@ -25,6 +25,7 @@ export function OutlineChip<T extends string | number>(props: ChipProps<T>): Rea
     onDarkInk: colors.onPrimary,
     lightInk: colors.surface,
     rest: outlineRest(colors, { tone: props.outlineTone, selected, active }),
+    marksSelected: true,
   });
   const sized = chipSizeLook(props.size);
   const layout = chipLabelLayout(option.labelWrap);

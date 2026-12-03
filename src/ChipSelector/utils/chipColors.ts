@@ -1,5 +1,9 @@
 /** Theme → chip colour resolution for both ChipSelector variants. */
+import { isHexColor, resolveOnBrand } from '@dloizides/design-tokens';
+
 import type { ChipColors } from '../types';
+
+import { isFaintFill, readableChipInk, tintOver } from './chipInk';
 
 const WHITE_COLOR = '#fff';
 const OUTLINE_TINT_ALPHA = 0.1;
@@ -48,6 +52,18 @@ interface ThemeColorsInput {
   textSecondary: string;
   background: string;
   surface?: string;
+  surfaceElevated?: string;
+}
+
+function solidInk(palette: object, primary: string): string {
+  const ink = onBrandInk(palette);
+  return isHexColor(primary) ? readableChipInk([ink, resolveOnBrand(primary)], [primary]) : ink;
+}
+
+function accentInk(primary: string, text: string, grounds: string[]): string {
+  if (![primary, ...grounds].every(isHexColor)) return primary;
+  const tinted = grounds.map((ground) => tintOver(primary, ground, OUTLINE_TINT_ALPHA));
+  return readableChipInk([primary, text], [...grounds, ...tinted]);
 }
 
 /** Resolve the colours both chip variants read, from the active theme's colours + palette. */
@@ -56,15 +72,19 @@ export function buildChipColors(
   palette: { primary: { 500: string } },
 ): ChipColors {
   const primary = palette.primary[500];
+  const surface = colors.surface ?? colors.background;
+  const grounds = [colors.background, surface, colors.surfaceElevated ?? surface];
   return {
     border: colors.border,
     borderStrong: colors.textSecondary,
     textStrong: colors.text,
     textMuted: colors.textSecondary,
     primary,
-    onPrimary: onBrandInk(palette),
+    accentInk: accentInk(primary, colors.text, grounds),
+    isFaintPrimary: isFaintFill(primary, grounds),
+    onPrimary: solidInk(palette, primary),
     muted: colors.background,
-    surface: colors.surface ?? colors.background,
+    surface,
     tint: withAlpha(primary, OUTLINE_TINT_ALPHA),
   };
 }

@@ -21,6 +21,7 @@ export function SolidChip<T extends string | number>(props: ChipProps<T>): React
     onDarkInk: colors.onPrimary,
     lightInk: colors.surface,
     rest: { backgroundColor: selected ? colors.primary : TRANSPARENT_COLOR, textColor: selected ? colors.onPrimary : colors.textStrong },
+    marksSelected: colors.isFaintPrimary,
   });
   const sized = chipSizeLook(props.size);
   const layout = chipLabelLayout(option.labelWrap);

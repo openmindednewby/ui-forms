@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.71.0
+
+- `ChipSelector`: the label of a selected or hovered outline chip keeps the primary colour only where it reaches 4.5:1 on the page and the tint, else it uses the theme text. Solid and `selectedFill` chips pick a readable ink the same way.
+- `ChipSelector`: a selected outline chip shows a check mark, so it is wider by the mark; a selected solid chip shows it only when its fill is under 3:1 against the page.
+
 ## 1.70.4
 
 - `DateRangeControl` (web): the range box follows the `FieldLookProvider` size like the other fields (38 px under `size="compact"` at 1280, 44 px below 768), and the box adds no horizontal inset of its own: the from input starts at the box border and carries the field padding, so its text lines up with the fields beside it (MODC-1 "/cases date range height and inset", FORM-ALIGN-1).
