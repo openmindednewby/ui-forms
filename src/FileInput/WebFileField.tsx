@@ -37,6 +37,7 @@ export function WebFileField({ inputProps, placeholder, onFiles }: WebFileFieldP
     boxSizing: 'border-box',
   };
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>): void => {
+    if (inputProps.disabled === true) return;
     const files = Array.from(event.target.files ?? []);
     if (files.length === 0) return;
     setNames(files.map((file) => file.name).join(', '));

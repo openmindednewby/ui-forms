@@ -59,6 +59,15 @@ describe('FileInput', () => {
 
     expect(input.disabled).toBe(true);
   });
+
+  it('with disabled set and a file chosen, does not call onFiles', () => {
+    const onFiles = renderInput({ disabled: true });
+    const file = new File(['a'], 'a.pdf', { type: 'application/pdf' });
+
+    fireEvent.change(screen.getByTestId('doc-upload'), { target: { files: [file] } });
+
+    expect(onFiles).not.toHaveBeenCalled();
+  });
 });
 
 describe('FileInput styled web field', () => {
@@ -77,5 +86,14 @@ describe('FileInput styled web field', () => {
     fireEvent.change(screen.getByTestId('doc-upload'), { target: { files: [file] } });
 
     expect([screen.getByTestId('doc-upload-name').textContent, onFiles.mock.calls[0][0]]).toEqual(['list.csv', [file]]);
+  });
+
+  it('with a placeholder, disabled set and a file chosen, keeps the placeholder and does not call onFiles', () => {
+    const onFiles = renderInput({ disabled: true, placeholder: 'Choose a file' });
+    const file = new File(['a'], 'list.csv', { type: 'text/csv' });
+
+    fireEvent.change(screen.getByTestId('doc-upload'), { target: { files: [file] } });
+
+    expect([screen.getByTestId('doc-upload-name').textContent, onFiles.mock.calls.length]).toEqual(['Choose a file', 0]);
   });
 });
