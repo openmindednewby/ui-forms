@@ -73,6 +73,7 @@ export function FileInput({
   }
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>): void => {
+    if (disabled) return;
     const files = Array.from(event.target.files ?? []);
     if (files.length > 0) onFiles(files);
   };

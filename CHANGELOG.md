@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.71.1
+
+- `FileInput`: while `disabled`, a file reaching the input (change, drop or paste onto it) no longer calls `onFiles`, and the styled field keeps its placeholder.
+
 ## 1.71.0
 
 - `ChipSelector`: the label of a selected or hovered outline chip keeps the primary colour only where it reaches 4.5:1 on the page and the tint, else it uses the theme text. Solid and `selectedFill` chips pick a readable ink the same way.
