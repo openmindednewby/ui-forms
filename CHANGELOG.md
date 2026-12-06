@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.72.0
+
+- New `StepPager`: one step at a time, a 44 px previous arrow, a "n of N · title" heading (built by `labels.position`) with an optional status line, and a 44 px next arrow; the arrows disable at the ends. Labels, hints and testID come through props (KEFI-LAUNCH-KIT-1 "Getting started checklist").
+
 ## 1.71.1
 
 - `FileInput`: while `disabled`, a file reaching the input (change, drop or paste onto it) no longer calls `onFiles`, and the styled field keeps its placeholder.

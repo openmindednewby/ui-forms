@@ -151,6 +151,8 @@ export type { StepperStep, StepNeighbours } from './Stepper/stepperModel';
 
 export { FormStatusLine } from './FormStatusLine/FormStatusLine';
 export type { FormStatusLineProps } from './FormStatusLine/FormStatusLine';
+export { StepPager } from './StepPager/StepPager';
+export type { StepPagerProps, StepPagerLabels } from './StepPager/StepPager';
 
 export { useFocusFirstInvalid } from './useFocusFirstInvalid/useFocusFirstInvalid';
 export type { Focusable, FocusableRefs } from './useFocusFirstInvalid/useFocusFirstInvalid';
