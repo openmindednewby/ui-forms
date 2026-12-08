@@ -38,12 +38,12 @@ describe('selectLookMetrics', () => {
 });
 
 describe('selectLookMetrics chip look', () => {
-  it('with the chip look on a wide window, returns a 30 px content-width box with a 6 px gap', () => {
+  it('with the chip look on a wide window, returns a 44 px content-width box with a 6 px gap', () => {
     const config = { look: 'chip' as const };
 
     const metrics = selectLookMetrics(config, 1280);
 
-    expect(metrics).toMatchObject({ height: 30, fontSize: 13, paddingHorizontal: 10, borderRadius: 8, hug: true, gap: 6 });
+    expect(metrics).toMatchObject({ height: 44, fontSize: 13, paddingHorizontal: 10, borderRadius: 8, hug: true, gap: 6 });
   });
 
   it('with the chip look on a phone window, keeps the 44 px touch floor', () => {
