@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.74.0
+
+- New run-option parts (D-CF1-87 "Run / Re-run options = dialog"), colours from the theme, labels, hints and testIDs through props: `OptionGroup` (titled group with a rule above, `divided` off for the first group), `CheckOption` (touch-floor checkbox row with label and hint, no own margin), `SegmentedChoice` (equal-width radio segments, picked one tinted, ticked and underlined, arrow keys), `ChoiceChips` (single-pick outline chip row with radio semantics, built on `ChipSelector`), `DependencyNote` (icon slot plus wrapping note text).
+
 ## 1.72.0
 
 - New `StepPager`: one step at a time, a 44 px previous arrow, a "n of N · title" heading (built by `labels.position`) with an optional status line, and a 44 px next arrow; the arrows disable at the ends. Labels, hints and testID come through props (KEFI-LAUNCH-KIT-1 "Getting started checklist").
