@@ -5,7 +5,7 @@ import { Platform, useWindowDimensions, type TextStyle } from 'react-native';
 import type { FieldLabelVariant } from '../Field/labelVariants';
 import { lookInputBox, selectLookMetrics } from '../SelectControl/selectLook';
 
-/** Field size: `default` = kit box (44 px floor); `compact` = 38 px wide-screen box, never under 44 px on a phone or touch screen. */
+/** Field size: `default` = kit box (44 px floor); `compact` = 44 px wide-screen box, never under 44 px on a phone or touch screen. */
 export type FieldSize = 'default' | 'compact';
 
 /** The opt-in look of every field below a `FieldLookProvider`: the text-input size and the default label voice. */
