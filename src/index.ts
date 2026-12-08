@@ -207,3 +207,9 @@ export type { StepChipProps } from './StepChip/StepChip';
 export { StepChipState } from './StepChip/StepChipState';
 export { resolveStepChipTone, themeStepChipTones } from './StepChip/stepChipTones';
 export type { StepChipTone, StepChipTones } from './StepChip/stepChipTones';
+
+export * from './OptionGroup';
+export * from './CheckOption';
+export * from './SegmentedChoice';
+export * from './ChoiceChips';
+export * from './DependencyNote';
