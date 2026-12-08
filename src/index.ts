@@ -202,3 +202,8 @@ export type { PasswordFieldProps, PasswordRulesProps, RevealToggleProps, Passwor
 
 export { TimeTierSlider, moveHandle, pixelsToValue, tierSpans, valueToRatio } from './TimeTierSlider';
 export type { TimeTierSliderProps, TierSpan, TimeTierLimits } from './TimeTierSlider';
+export { StepChip } from './StepChip/StepChip';
+export type { StepChipProps } from './StepChip/StepChip';
+export { StepChipState } from './StepChip/StepChipState';
+export { resolveStepChipTone, themeStepChipTones } from './StepChip/stepChipTones';
+export type { StepChipTone, StepChipTones } from './StepChip/stepChipTones';
