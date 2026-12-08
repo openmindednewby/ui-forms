@@ -20,12 +20,12 @@ describe('selectLookMetrics', () => {
     expect(metrics).toBeUndefined();
   });
 
-  it('with the field look on a wide window, returns a 38 px box with 13 px text', () => {
+  it('with the field look on a wide window, returns a 44 px box with 13 px text', () => {
     const config = { look: 'field' as const };
 
     const metrics = selectLookMetrics(config, 1280);
 
-    expect(metrics).toMatchObject({ height: 38, fontSize: 13, paddingHorizontal: 10, paddingVertical: 0 });
+    expect(metrics).toMatchObject({ height: 44, fontSize: 13, paddingHorizontal: 10, paddingVertical: 0 });
   });
 
   it('with the field look on a phone window, returns a 44 px box', () => {

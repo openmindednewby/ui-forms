@@ -18,12 +18,12 @@ describe('fieldSizeBox', () => {
     expect(box).toBeUndefined();
   });
 
-  it('with compact on a wide mouse screen, returns a 38 px box', () => {
+  it('with compact on a wide mouse screen, returns a 44 px box', () => {
     const size = 'compact';
 
     const box = fieldSizeBox(size, { width: DESKTOP, isTouch: false });
 
-    expect(box).toMatchObject({ height: 38, minHeight: 38 });
+    expect(box).toMatchObject({ height: 44, minHeight: 44 });
   });
 
   it('with compact on a phone, keeps the 44 px tap height', () => {

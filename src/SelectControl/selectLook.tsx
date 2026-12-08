@@ -5,13 +5,13 @@ import { useWindowDimensions, type TextStyle } from 'react-native';
 import { PHONE_MAX_WIDTH } from '../SearchSelect/utils/searchSelectMotion';
 
 /**
- * Select look: `default` = kit box (touch-target floor, 14 px text, glyph chevron); `field` = 38 px wide-screen box
+ * Select look: `default` = kit box (touch-target floor, 14 px text, glyph chevron); `field` = 44 px wide-screen box
  * (44 px on a phone), 13 px text, drawn chevron, one-line ellipsis; `chip` = 30 px content-width toolbar chip
  * (44 px on a phone), 13 px text, label and chevron side by side, for a picker sitting in a header or toolbar band.
  */
 export type SelectLook = 'default' | 'field' | 'chip';
 
-const FIELD_DESKTOP_HEIGHT = 38;
+const FIELD_DESKTOP_HEIGHT = 44;
 const FIELD_PHONE_HEIGHT = 44;
 const FIELD_PAD_H = 10;
 const FIELD_FONT = 13;
