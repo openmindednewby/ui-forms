@@ -127,7 +127,7 @@ describe('ChipSelector public prop shape', () => {
 });
 
 /**
- * The four capabilities added so kefi-web's `SelectField`/`MultiSelectField` could be deleted
+ * The four capabilities added so an app's `SelectField`/`MultiSelectField` could be deleted
  * rather than kept as a local fork. Each is OPT-IN: the first test of each pair pins the
  * untouched default, because aml-v2's specs, aml-v2's Playwright suite and erevna/katalogos's
  * `Accessibility.test.tsx` all select on the existing behaviour.
