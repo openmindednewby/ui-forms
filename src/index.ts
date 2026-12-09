@@ -209,6 +209,8 @@ export { resolveStepChipTone, themeStepChipTones } from './StepChip/stepChipTone
 export type { StepChipTone, StepChipTones } from './StepChip/stepChipTones';
 
 export * from './OptionGroup';
+export * from './ChoiceCards';
+export * from './NumberedSection';
 export * from './CheckOption';
 export * from './SegmentedChoice';
 export * from './ChoiceChips';
