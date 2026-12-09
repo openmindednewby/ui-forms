@@ -118,6 +118,13 @@ export interface FormCheckboxProps {
   accessibilityLabel?: string;
   accessibilityHint?: string;
   labelHidden?: boolean;
+  /** Opt-in text overrides for the label and the hint line, e.g. a denser line height. */
+  textStyles?: CheckboxTextStyles;
+}
+
+export interface CheckboxTextStyles {
+  label?: TextStyle;
+  hint?: TextStyle;
 }
 
 export const FormCheckbox = ({
@@ -133,6 +140,7 @@ export const FormCheckbox = ({
   accessibilityLabel,
   accessibilityHint,
   labelHidden = false,
+  textStyles,
 }: FormCheckboxProps): React.ReactElement => {
   const lookBox = useCheckboxLookBox();
   const { theme } = useUi();
@@ -207,8 +215,8 @@ export const FormCheckbox = ({
       </View>
       {labelHidden ? null : (
         <View style={styles.textColumn}>
-          <Text style={[styles.label, themeStyles.label]}>{label}</Text>
-          {hasHint ? <Text nativeID={hintId} style={[styles.hint, themeStyles.hint]}>{hintText}</Text> : null}
+          <Text style={[styles.label, textStyles?.label, themeStyles.label]}>{label}</Text>
+          {hasHint ? <Text nativeID={hintId} style={[styles.hint, textStyles?.hint, themeStyles.hint]}>{hintText}</Text> : null}
         </View>
       )}
     </Pressable>
