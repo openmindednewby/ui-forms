@@ -19,6 +19,6 @@ export const CHIP_GUTTER = 8;
  * Default chip testID stem. NOT derived from the `testID` prop, because aml-v2's unit +
  * Playwright specs and erevna/katalogos's `Accessibility.test.tsx` already select on
  * `chip-selector-chip-<value>`. `chipTestIDPrefix` is the opt-in override for consumers
- * (kefi) that need their own stem; the default is frozen.
+ * that need their own stem; the default is frozen.
  */
 export const DEFAULT_CHIP_TESTID_PREFIX = 'chip-selector-chip';

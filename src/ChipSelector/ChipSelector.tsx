@@ -3,7 +3,7 @@
  *
  * Two visual variants (both fully theme-driven):
  *  - `solid` (default) — the original filled-pill look: selected = solid primary fill with
- *    white ink. Unchanged, so existing consumers (erevna / katalogos / kefi) render identically.
+ *    white ink. Unchanged, so existing consumers render identically.
  *  - `outline` — the AML v1 console look: an outlined pill on a muted fill; selected = a subtle
  *    tinted-outline (primary border + primary ink + a low-alpha primary wash), NOT a solid fill.
  *    Hover (web) lifts the border/ink to the primary colour.
