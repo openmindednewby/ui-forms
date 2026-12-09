@@ -4,6 +4,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
+import type { FormDensity } from './FormDensity';
+
 const GAP_PX = 10;
 const MIN_HEIGHT_PX = 88;
 const PAD_PX = 12;
@@ -12,6 +14,9 @@ const TITLE_SIZE = 15;
 const LINE_SIZE = 12;
 const SELECTED_BORDER = 2;
 const ICON_GAP = 8;
+const COMPACT_PAD_Y = 6;
+const COMPACT_ROW_PX = 44;
+const COMPACT_TEXT_SIZE = 13;
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP_PX },
@@ -19,6 +24,8 @@ const styles = StyleSheet.create({
   head: { alignItems: 'center', flexDirection: 'row', gap: ICON_GAP },
   title: { fontSize: TITLE_SIZE, fontWeight: '700' },
   line: { fontSize: LINE_SIZE },
+  compactCard: { gap: 2, justifyContent: 'center', minHeight: COMPACT_ROW_PX, paddingVertical: COMPACT_PAD_Y },
+  compactText: { fontSize: COMPACT_TEXT_SIZE },
 });
 
 export interface ChoiceCardOption<T extends string> {
@@ -37,6 +44,8 @@ export interface ChoiceCardsProps<T extends string> {
   onChange: (value: T) => void;
   accessibilityLabel: string;
   accessibilityHint?: string;
+  /** `compact` draws 44 px cards with 13 px text and skips an empty line; default `regular`. */
+  density?: FormDensity;
   testID: string;
 }
 
@@ -51,13 +60,14 @@ export const choiceCardsGroupA11y = (accessibilityLabel: string, accessibilityHi
   accessibilityHint === undefined ? { accessibilityLabel, accessibilityRole: 'radiogroup' } : { accessibilityLabel, accessibilityHint, accessibilityRole: 'radiogroup' };
 
 /** A radio group drawn as cards side by side: icon, title and one line each, the chosen card outlined strong. */
-export const ChoiceCards = <T extends string>({ options, value, onChange, accessibilityLabel, accessibilityHint, testID }: ChoiceCardsProps<T>): React.ReactElement => {
+export const ChoiceCards = <T extends string>({ options, value, onChange, accessibilityLabel, accessibilityHint, density = 'regular', testID }: ChoiceCardsProps<T>): React.ReactElement => {
   const { theme } = useUi();
+  const compact = density === 'compact';
   return (
     <View {...choiceCardsGroupA11y(accessibilityLabel, accessibilityHint)} style={styles.row} testID={testID}>
       {options.map((option) => {
         const on = option.value === value;
-        const edge = on ? { borderColor: theme.palette.primary['500'], borderWidth: SELECTED_BORDER, padding: PAD_PX - 1 } : { borderColor: option.cautionColor ?? theme.colors.border };
+        const edge = on ? { borderColor: theme.palette.primary['500'], borderWidth: SELECTED_BORDER, padding: PAD_PX - 1, ...(compact ? { paddingVertical: COMPACT_PAD_Y - 1 } : null) } : { borderColor: option.cautionColor ?? theme.colors.border };
         const dashed = option.cautionColor === undefined ? null : { borderStyle: 'dashed' as const };
         const ink = { color: option.cautionColor ?? theme.colors.text };
         return (
@@ -67,15 +77,17 @@ export const ChoiceCards = <T extends string>({ options, value, onChange, access
             accessibilityLabel={option.title}
             accessibilityRole="radio"
             aria-checked={on}
-            style={[styles.card, { backgroundColor: theme.colors.surface }, edge, dashed]}
+            style={[styles.card, compact ? styles.compactCard : null, { backgroundColor: theme.colors.surface }, edge, dashed]}
             testID={`${testID}-${option.value}`}
             onPress={() => onChange(option.value)}
           >
             <View style={styles.head}>
               {option.icon}
-              <Text style={[styles.title, ink]}>{option.title}</Text>
+              <Text style={[styles.title, compact ? styles.compactText : null, ink]}>{option.title}</Text>
             </View>
-            <Text style={[styles.line, { color: theme.colors.textSecondary }]}>{option.line}</Text>
+            {compact && option.line === '' ? null : (
+              <Text style={[styles.line, compact ? styles.compactText : null, { color: theme.colors.textSecondary }]}>{option.line}</Text>
+            )}
           </Pressable>
         );
       })}
