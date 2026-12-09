@@ -14,7 +14,11 @@ const TITLE_SIZE = 15;
 const LINE_SIZE = 12;
 const SELECTED_BORDER = 2;
 const ICON_GAP = 8;
-const COMPACT_PAD_Y = 6;
+const COMPACT_PAD_Y = 12;
+const COMPACT_GAP_PX = 12;
+const COMPACT_TEXT_GAP = 4;
+const COMPACT_TITLE_LINE_PX = 20.3;
+const COMPACT_LINE_LINE_PX = 17.4;
 const COMPACT_ROW_PX = 44;
 const COMPACT_TEXT_SIZE = 13;
 
@@ -24,8 +28,10 @@ const styles = StyleSheet.create({
   head: { alignItems: 'center', flexDirection: 'row', gap: ICON_GAP },
   title: { fontSize: TITLE_SIZE, fontWeight: '700' },
   line: { fontSize: LINE_SIZE },
-  compactCard: { gap: 2, justifyContent: 'center', minHeight: COMPACT_ROW_PX, paddingVertical: COMPACT_PAD_Y },
-  compactText: { fontSize: COMPACT_TEXT_SIZE },
+  compactRow: { gap: COMPACT_GAP_PX },
+  compactCard: { gap: COMPACT_TEXT_GAP, justifyContent: 'center', minHeight: COMPACT_ROW_PX, paddingVertical: COMPACT_PAD_Y },
+  compactTitle: { fontSize: COMPACT_TEXT_SIZE, lineHeight: COMPACT_TITLE_LINE_PX },
+  compactLine: { fontSize: COMPACT_TEXT_SIZE, lineHeight: COMPACT_LINE_LINE_PX },
   stack: { flexDirection: 'column', flexWrap: 'nowrap' },
   stackCard: { flexBasis: 'auto', flexGrow: 0 },
 });
@@ -46,7 +52,7 @@ export interface ChoiceCardsProps<T extends string> {
   onChange: (value: T) => void;
   accessibilityLabel: string;
   accessibilityHint?: string;
-  /** `compact` draws 44 px cards with 13 px text and skips an empty line; default `regular`. */
+  /** `compact`: 13 px text, 12 px padding and gaps, a 46.3 px card (title only) or 67.7 px (with a line); skips an empty line. Default `regular`. */
   density?: FormDensity;
   /** Stacks the cards in one full-width column instead of side by side; default `false`. */
   stacked?: boolean;
@@ -68,7 +74,7 @@ export const ChoiceCards = <T extends string>({ options, value, onChange, access
   const { theme } = useUi();
   const compact = density === 'compact';
   return (
-    <View {...choiceCardsGroupA11y(accessibilityLabel, accessibilityHint)} style={[styles.row, stacked ? styles.stack : null]} testID={testID}>
+    <View {...choiceCardsGroupA11y(accessibilityLabel, accessibilityHint)} style={[styles.row, compact ? styles.compactRow : null, stacked ? styles.stack : null]} testID={testID}>
       {options.map((option) => {
         const on = option.value === value;
         const edge = on ? { borderColor: theme.palette.primary['500'], borderWidth: SELECTED_BORDER, padding: PAD_PX - 1, ...(compact ? { paddingVertical: COMPACT_PAD_Y - 1 } : null) } : { borderColor: option.cautionColor ?? theme.colors.border };
@@ -87,10 +93,10 @@ export const ChoiceCards = <T extends string>({ options, value, onChange, access
           >
             <View style={styles.head}>
               {option.icon}
-              <Text style={[styles.title, compact ? styles.compactText : null, ink]}>{option.title}</Text>
+              <Text style={[styles.title, compact ? styles.compactTitle : null, ink]}>{option.title}</Text>
             </View>
             {compact && option.line === '' ? null : (
-              <Text style={[styles.line, compact ? styles.compactText : null, { color: theme.colors.textSecondary }]}>{option.line}</Text>
+              <Text style={[styles.line, compact ? styles.compactLine : null, { color: theme.colors.textSecondary }]}>{option.line}</Text>
             )}
           </Pressable>
         );
