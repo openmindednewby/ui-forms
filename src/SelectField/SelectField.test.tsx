@@ -15,6 +15,14 @@ const nameFor = (value: string): string | null => {
 };
 
 describe('SelectField', () => {
+  it('with the menu closed, keeps its own testID on the control', () => {
+    render(<SelectField accessibilityHint="Pick" label="Status" options={OPTIONS} testID="status" value="paid" onChange={jest.fn()} />);
+
+    const found = screen.queryAllByTestId('status').length;
+
+    expect(found).toBe(1);
+  });
+
   it('with a known value, names the control with the label and the selection', () => {
     const value = 'draft';
 

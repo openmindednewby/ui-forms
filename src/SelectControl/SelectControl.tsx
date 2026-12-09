@@ -73,7 +73,7 @@ export interface SelectControlProps {
   menuAnchor?: SelectMenuAnchor;
   /** Merged LAST onto the anchor wrapper — the consumer always wins over the shared style. */
   style?: StyleProp<ViewStyle>;
-  /** Trigger is `${testID}-trigger`, menu `${testID}-menu`, options `${testID}-option-${value}`. */
+  /** Wrapper is `testID`, trigger `${testID}-trigger`, menu `${testID}-menu`, options `${testID}-option-${value}`. */
   testID: string;
   /** Web only: render a real `<select>` (plain `testID`); `'fit'` sizes it to its longest option instead of the full width. */
   native?: boolean | 'fit';
@@ -152,7 +152,7 @@ function MenuSelectControl({
   const triggerAria = isListbox ? listboxTriggerAria(testID, isOpen && options.length > 0, listbox.highlighted) : {};
 
   return (
-    <View ref={anchorRef} style={[s.anchor, style]} {...captureKeys}>
+    <View ref={anchorRef} style={[s.anchor, style]} testID={testID} {...captureKeys}>
       <Pressable
         {...triggerAria}
         accessibilityRole={isListbox ? undefined : 'button'}
