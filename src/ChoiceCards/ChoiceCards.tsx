@@ -26,6 +26,8 @@ const styles = StyleSheet.create({
   line: { fontSize: LINE_SIZE },
   compactCard: { gap: 2, justifyContent: 'center', minHeight: COMPACT_ROW_PX, paddingVertical: COMPACT_PAD_Y },
   compactText: { fontSize: COMPACT_TEXT_SIZE },
+  stack: { flexDirection: 'column', flexWrap: 'nowrap' },
+  stackCard: { flexBasis: 'auto', flexGrow: 0 },
 });
 
 export interface ChoiceCardOption<T extends string> {
@@ -46,6 +48,8 @@ export interface ChoiceCardsProps<T extends string> {
   accessibilityHint?: string;
   /** `compact` draws 44 px cards with 13 px text and skips an empty line; default `regular`. */
   density?: FormDensity;
+  /** Stacks the cards in one full-width column instead of side by side; default `false`. */
+  stacked?: boolean;
   testID: string;
 }
 
@@ -60,11 +64,11 @@ export const choiceCardsGroupA11y = (accessibilityLabel: string, accessibilityHi
   accessibilityHint === undefined ? { accessibilityLabel, accessibilityRole: 'radiogroup' } : { accessibilityLabel, accessibilityHint, accessibilityRole: 'radiogroup' };
 
 /** A radio group drawn as cards side by side: icon, title and one line each, the chosen card outlined strong. */
-export const ChoiceCards = <T extends string>({ options, value, onChange, accessibilityLabel, accessibilityHint, density = 'regular', testID }: ChoiceCardsProps<T>): React.ReactElement => {
+export const ChoiceCards = <T extends string>({ options, value, onChange, accessibilityLabel, accessibilityHint, density = 'regular', stacked = false, testID }: ChoiceCardsProps<T>): React.ReactElement => {
   const { theme } = useUi();
   const compact = density === 'compact';
   return (
-    <View {...choiceCardsGroupA11y(accessibilityLabel, accessibilityHint)} style={styles.row} testID={testID}>
+    <View {...choiceCardsGroupA11y(accessibilityLabel, accessibilityHint)} style={[styles.row, stacked ? styles.stack : null]} testID={testID}>
       {options.map((option) => {
         const on = option.value === value;
         const edge = on ? { borderColor: theme.palette.primary['500'], borderWidth: SELECTED_BORDER, padding: PAD_PX - 1, ...(compact ? { paddingVertical: COMPACT_PAD_Y - 1 } : null) } : { borderColor: option.cautionColor ?? theme.colors.border };
@@ -77,7 +81,7 @@ export const ChoiceCards = <T extends string>({ options, value, onChange, access
             accessibilityLabel={option.title}
             accessibilityRole="radio"
             aria-checked={on}
-            style={[styles.card, compact ? styles.compactCard : null, { backgroundColor: theme.colors.surface }, edge, dashed]}
+            style={[styles.card, compact ? styles.compactCard : null, stacked ? styles.stackCard : null, { backgroundColor: theme.colors.surface }, edge, dashed]}
             testID={`${testID}-${option.value}`}
             onPress={() => onChange(option.value)}
           >

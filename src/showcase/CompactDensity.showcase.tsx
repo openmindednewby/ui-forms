@@ -10,10 +10,11 @@ const OPTIONS: ReadonlyArray<ChoiceCardOption<'a' | 'b'>> = [
   { value: 'b', title: 'showcase.compact.optionB', line: '', accessibilityHint: 'showcase.compact.optionBHint' },
 ];
 
-/** Showcase story: compact ChoiceCards (44 px, 13 px text) above two compact 44 px checkbox rows. */
+/** Showcase story: compact ChoiceCards (44 px, 13 px text) side by side and stacked, above two compact 44 px checkbox rows. */
 export const CompactDensityShowcase = (): React.ReactElement => (
   <View testID="showcase-compact-density">
     <ChoiceCards accessibilityLabel="showcase.compact.group" density="compact" options={OPTIONS} testID="showcase-compact-cards" value="a" onChange={noop} />
+    <ChoiceCards stacked accessibilityLabel="showcase.compact.group" density="compact" options={OPTIONS} testID="showcase-compact-cards-stacked" value="b" onChange={noop} />
     <CheckOption checked accessibilityHint="showcase.compact.checkHint" density="compact" label="showcase.compact.checkOne" testID="showcase-compact-check-1" onToggle={noop} />
     <CheckOption accessibilityHint="showcase.compact.checkHint" checked={false} density="compact" label="showcase.compact.checkTwo" testID="showcase-compact-check-2" onToggle={noop} />
   </View>

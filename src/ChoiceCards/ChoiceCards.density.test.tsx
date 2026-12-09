@@ -34,4 +34,21 @@ describe('ChoiceCards density', () => {
 
     expect(card.textContent).toBe('Real');
   });
+
+  it('with stacked, lays the cards out in one column', () => {
+    render(<ChoiceCards stacked accessibilityLabel="Run as" options={OPTIONS} testID="kind" value="real" onChange={jest.fn()} />);
+
+    const group = screen.getByTestId('kind');
+
+    expect(getComputedStyle(group).flexDirection).toBe('column');
+    expect(getComputedStyle(screen.getByTestId('kind-test')).flexGrow).toBe('0');
+  });
+
+  it('with no stacked, keeps the cards side by side', () => {
+    render(<ChoiceCards accessibilityLabel="Run as" options={OPTIONS} testID="kind" value="real" onChange={jest.fn()} />);
+
+    const group = screen.getByTestId('kind');
+
+    expect(getComputedStyle(group).flexDirection).toBe('row');
+  });
 });
