@@ -25,13 +25,17 @@ export interface SelectListbox {
   onKeyDown: (event: ListboxKeyEvent) => void;
 }
 
+function rowOf(options: readonly ControlOption[], value: string | undefined): number {
+  return value === undefined ? NO_HIGHLIGHT : options.findIndex((o) => o.value === value);
+}
+
 /** Keyboard for a select whose focus stays on its trigger: arrows move the highlight, Enter or Space commits. */
 export function useSelectListbox({ options, isOpen, open, toggle, select }: SelectListboxInput): SelectListbox {
-  const [row, setRow] = useState(NO_HIGHLIGHT);
-  const highlighted: ControlOption | undefined = isOpen ? options[row] : undefined;
+  const [highlightedValue, setHighlightedValue] = useState<string | undefined>(undefined);
+  const highlighted: ControlOption | undefined = isOpen ? options[rowOf(options, highlightedValue)] : undefined;
 
   useEffect(() => {
-    if (!isOpen) setRow(NO_HIGHLIGHT);
+    if (!isOpen) setHighlightedValue(undefined);
   }, [isOpen]);
 
   const onKeyDown = (event: ListboxKeyEvent): void => {
@@ -42,7 +46,8 @@ export function useSelectListbox({ options, isOpen, open, toggle, select }: Sele
     event.stopPropagation();
     if (isArrow) {
       open();
-      setRow((current) => nextHighlight(current, options.length, key === 'ArrowDown' ? FORWARD : BACKWARD));
+      const next = nextHighlight(rowOf(options, highlighted?.value), options.length, key === 'ArrowDown' ? FORWARD : BACKWARD);
+      setHighlightedValue(options[next]?.value);
     } else if (highlighted !== undefined) select(highlighted.value);
     else toggle();
   };
