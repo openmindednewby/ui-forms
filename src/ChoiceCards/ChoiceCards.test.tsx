@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 
-import { ChoiceCards, type ChoiceCardOption } from './ChoiceCards';
+import { ChoiceCards, choiceCardsGroupA11y, type ChoiceCardOption } from './ChoiceCards';
 
 const OPTIONS: ReadonlyArray<ChoiceCardOption<'real' | 'test'>> = [
   { value: 'real', title: 'Real', line: 'Counts as a check.', accessibilityHint: 'Starts a real applicant' },
@@ -40,5 +40,23 @@ describe('ChoiceCards', () => {
     const group = screen.getByTestId('kind');
 
     expect(group.getAttribute('role')).toBe('radiogroup');
+  });
+});
+
+describe('choiceCardsGroupA11y', () => {
+  it('with a hint, carries the hint beside the label', () => {
+    const hint = 'Pick how the check runs';
+
+    const props = choiceCardsGroupA11y('Real or test', hint);
+
+    expect(props).toEqual({ accessibilityLabel: 'Real or test', accessibilityHint: hint, accessibilityRole: 'radiogroup' });
+  });
+
+  it('without a hint, leaves the hint unset', () => {
+    const label = 'Real or test';
+
+    const props = choiceCardsGroupA11y(label);
+
+    expect(props).toEqual({ accessibilityLabel: label, accessibilityRole: 'radiogroup' });
   });
 });

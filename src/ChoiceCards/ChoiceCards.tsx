@@ -36,14 +36,25 @@ export interface ChoiceCardsProps<T extends string> {
   value: T;
   onChange: (value: T) => void;
   accessibilityLabel: string;
+  accessibilityHint?: string;
   testID: string;
 }
 
+export interface ChoiceCardsGroupA11y {
+  accessibilityLabel: string;
+  accessibilityHint?: string;
+  accessibilityRole: 'radiogroup';
+}
+
+/** The accessibility props of the card group; the hint is set only when given. */
+export const choiceCardsGroupA11y = (accessibilityLabel: string, accessibilityHint?: string): ChoiceCardsGroupA11y =>
+  accessibilityHint === undefined ? { accessibilityLabel, accessibilityRole: 'radiogroup' } : { accessibilityLabel, accessibilityHint, accessibilityRole: 'radiogroup' };
+
 /** A radio group drawn as cards side by side: icon, title and one line each, the chosen card outlined strong. */
-export const ChoiceCards = <T extends string>({ options, value, onChange, accessibilityLabel, testID }: ChoiceCardsProps<T>): React.ReactElement => {
+export const ChoiceCards = <T extends string>({ options, value, onChange, accessibilityLabel, accessibilityHint, testID }: ChoiceCardsProps<T>): React.ReactElement => {
   const { theme } = useUi();
   return (
-    <View accessibilityLabel={accessibilityLabel} accessibilityRole="radiogroup" style={styles.row} testID={testID}>
+    <View {...choiceCardsGroupA11y(accessibilityLabel, accessibilityHint)} style={styles.row} testID={testID}>
       {options.map((option) => {
         const on = option.value === value;
         const edge = on ? { borderColor: theme.palette.primary['500'], borderWidth: SELECTED_BORDER, padding: PAD_PX - 1 } : { borderColor: option.cautionColor ?? theme.colors.border };
