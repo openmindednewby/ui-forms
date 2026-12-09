@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { MIN_TOUCH_TARGET_PX } from '@dloizides/a11y';
 import { useUi } from '@dloizides/ui-feedback';
 
+import type { FormDensity } from '../ChoiceCards/FormDensity';
 import { useRadioKeyboard } from '../ChipSelector/hooks/useRadioKeyboard';
 
 import { segmentTone } from './segmentTone';
@@ -13,6 +14,7 @@ const RADIUS_PX = 8;
 const BAR_PX = 3;
 const PAD_H_PX = 8;
 const LABEL_SIZE = 13;
+const COMPACT_ROW_PX = 44;
 const TICK = '✓ ';
 
 const styles = StyleSheet.create({
@@ -26,6 +28,8 @@ const styles = StyleSheet.create({
     minHeight: MIN_TOUCH_TARGET_PX,
     paddingHorizontal: PAD_H_PX,
   },
+  compactSegment: { minHeight: COMPACT_ROW_PX },
+  compactLabel: { fontSize: LABEL_SIZE },
 });
 
 export interface SegmentedOption<T> {
@@ -41,6 +45,8 @@ export interface SegmentedChoiceProps<T> {
   optionAccessibilityHint: string;
   testID: string;
   disabled?: boolean;
+  /** `compact` draws 44 px segments with 13 px text; default `regular`. */
+  density?: FormDensity;
 }
 
 /** A two- or three-way radio group drawn as equal touch-floor segments; the picked one is tinted, ticked and underlined. */
@@ -52,8 +58,10 @@ export const SegmentedChoice = <T extends string | number>({
   optionAccessibilityHint,
   testID,
   disabled = false,
+  density = 'regular',
 }: SegmentedChoiceProps<T>): React.ReactElement => {
   const { theme } = useUi();
+  const compact = density === 'compact';
   const radio = useRadioKeyboard({
     enabled: true,
     disabled,
@@ -82,12 +90,12 @@ export const SegmentedChoice = <T extends string | number>({
             accessibilityState={{ checked: selected, disabled }}
             aria-checked={selected}
             disabled={disabled}
-            style={[styles.segment, { backgroundColor: tone.fill, borderBottomColor: tone.bar }]}
+            style={[styles.segment, compact ? styles.compactSegment : null, { backgroundColor: tone.fill, borderBottomColor: tone.bar }]}
             tabIndex={radio.tabIndexFor(index)}
             testID={`${testID}-${String(option.value)}`}
             onPress={() => onChange(option.value)}
           >
-            <Text style={[styles.label, { color: tone.ink }]}>{selected ? `${TICK}${option.label}` : option.label}</Text>
+            <Text style={[styles.label, compact ? styles.compactLabel : null, { color: tone.ink }]}>{selected ? `${TICK}${option.label}` : option.label}</Text>
           </Pressable>
         );
       })}
