@@ -9,13 +9,18 @@ import { FormCheckbox } from '../FormCheckbox/FormCheckbox';
 
 const ROW_PAD_PX = 6;
 const COMPACT_ROW_PX = 44;
+const COMPACT_HINT_PAD_PX = 8;
 
 const styles = StyleSheet.create({
   row: { marginBottom: 0, minHeight: MIN_TOUCH_TARGET_PX, paddingVertical: ROW_PAD_PX },
   compactRow: { marginBottom: 0, minHeight: COMPACT_ROW_PX, paddingVertical: 0 },
+  compactHintRow: { marginBottom: 0, minHeight: COMPACT_ROW_PX, paddingVertical: COMPACT_HINT_PAD_PX },
 });
 
-const ROW_STYLE: Record<FormDensity, typeof styles.row> = { regular: styles.row, compact: styles.compactRow };
+const rowStyle = (density: FormDensity, hasHint: boolean): typeof styles.row => {
+  if (density === 'regular') return styles.row;
+  return hasHint ? styles.compactHintRow : styles.compactRow;
+};
 
 export interface CheckOptionProps {
   label: string;
@@ -26,7 +31,7 @@ export interface CheckOptionProps {
   /** Short line under the label, e.g. what the option costs. */
   hint?: string;
   disabled?: boolean;
-  /** `compact` drops the row padding so a one-line row is exactly 44 px; default `regular`. */
+  /** `compact`: a one-line row is exactly 44 px; with a hint the row grows so the hint line sits inside it. Default `regular`. */
   density?: FormDensity;
 }
 
@@ -34,7 +39,7 @@ export interface CheckOptionProps {
 export const CheckOption = ({ label, checked, onToggle, accessibilityHint, testID, hint, disabled, density = 'regular' }: CheckOptionProps): React.ReactElement => (
   <FormCheckbox
     accessibilityHint={accessibilityHint}
-    containerStyle={ROW_STYLE[density]}
+    containerStyle={rowStyle(density, hint !== undefined && hint !== '')}
     disabled={disabled}
     hint={hint}
     label={label}
