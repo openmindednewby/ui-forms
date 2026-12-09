@@ -56,6 +56,8 @@ export interface ChoiceCardsProps<T extends string> {
   density?: FormDensity;
   /** Stacks the cards in one full-width column instead of side by side; default `false`. */
   stacked?: boolean;
+  /** Font size in px of the line under each title; default 12 (regular) or 13 (compact). */
+  lineSize?: number;
   testID: string;
 }
 
@@ -70,9 +72,10 @@ export const choiceCardsGroupA11y = (accessibilityLabel: string, accessibilityHi
   accessibilityHint === undefined ? { accessibilityLabel, accessibilityRole: 'radiogroup' } : { accessibilityLabel, accessibilityHint, accessibilityRole: 'radiogroup' };
 
 /** A radio group drawn as cards side by side: icon, title and one line each, the chosen card outlined strong. */
-export const ChoiceCards = <T extends string>({ options, value, onChange, accessibilityLabel, accessibilityHint, density = 'regular', stacked = false, testID }: ChoiceCardsProps<T>): React.ReactElement => {
+export const ChoiceCards = <T extends string>({ options, value, onChange, accessibilityLabel, accessibilityHint, density = 'regular', stacked = false, lineSize, testID }: ChoiceCardsProps<T>): React.ReactElement => {
   const { theme } = useUi();
   const compact = density === 'compact';
+  const lineFont = lineSize === undefined ? null : { fontSize: lineSize };
   return (
     <View {...choiceCardsGroupA11y(accessibilityLabel, accessibilityHint)} style={[styles.row, compact ? styles.compactRow : null, stacked ? styles.stack : null]} testID={testID}>
       {options.map((option) => {
@@ -96,7 +99,7 @@ export const ChoiceCards = <T extends string>({ options, value, onChange, access
               <Text style={[styles.title, compact ? styles.compactTitle : null, ink]}>{option.title}</Text>
             </View>
             {compact && option.line === '' ? null : (
-              <Text style={[styles.line, compact ? styles.compactLine : null, { color: theme.colors.textSecondary }]}>{option.line}</Text>
+              <Text style={[styles.line, compact ? styles.compactLine : null, lineFont, { color: theme.colors.textSecondary }]}>{option.line}</Text>
             )}
           </Pressable>
         );

@@ -1,8 +1,9 @@
 import React from 'react';
 
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { MIN_TOUCH_TARGET_PX } from '@dloizides/a11y';
+import { useUi } from '@dloizides/ui-feedback';
 
 import type { FormDensity } from '../ChoiceCards/FormDensity';
 import { FormCheckbox, type CheckboxTextStyles } from '../FormCheckbox/FormCheckbox';
@@ -12,6 +13,10 @@ const COMPACT_ROW_PX = 44;
 const COMPACT_HINT_PAD_PX = 6;
 const COMPACT_LABEL_LINE_PX = 20.3;
 const COMPACT_HINT_LINE_PX = 17.4;
+const CARD_MIN_PX = 56;
+const CARD_RADIUS_PX = 10;
+const CARD_PAD_X_PX = 12;
+const CARD_PAD_Y_PX = 5;
 
 const styles = StyleSheet.create({
   row: { marginBottom: 0, minHeight: MIN_TOUCH_TARGET_PX, paddingVertical: ROW_PAD_PX },
@@ -20,6 +25,7 @@ const styles = StyleSheet.create({
   compactBareHintRow: { alignItems: 'center', marginBottom: 0, minHeight: COMPACT_ROW_PX, paddingVertical: 0 },
   compactLabel: { lineHeight: COMPACT_LABEL_LINE_PX },
   compactHint: { lineHeight: COMPACT_HINT_LINE_PX, marginTop: 0 },
+  card: { borderRadius: CARD_RADIUS_PX, borderWidth: 1, minHeight: CARD_MIN_PX, paddingHorizontal: CARD_PAD_X_PX, paddingVertical: CARD_PAD_Y_PX },
 });
 
 const COMPACT_TEXT: CheckboxTextStyles = { label: styles.compactLabel, hint: styles.compactHint };
@@ -28,6 +34,20 @@ const rowStyle = (density: FormDensity, hasHint: boolean, hintPadding: boolean):
   if (density === 'regular') return styles.row;
   if (!hasHint) return styles.compactRow;
   return hintPadding ? styles.compactHintRow : styles.compactBareHintRow;
+};
+
+interface CheckCardProps {
+  checked: boolean;
+  disabled: boolean;
+  style: StyleProp<ViewStyle>;
+  testID: string;
+  children: React.ReactNode;
+}
+
+const CheckCard = ({ checked, disabled, style, testID, children }: CheckCardProps): React.ReactElement => {
+  const { theme } = useUi();
+  const edge = { backgroundColor: disabled ? theme.colors.background : theme.colors.surface, borderColor: checked && !disabled ? theme.palette.primary['500'] : theme.colors.border };
+  return <View style={[styles.card, edge, style]} testID={testID}>{children}</View>;
 };
 
 export interface CheckOptionProps {
@@ -43,12 +63,15 @@ export interface CheckOptionProps {
   density?: FormDensity;
   /** Compact with a hint only: `false` drops the padding and centres the lines in the 44 px floor. Default `true`. */
   hintPadding?: boolean;
+  /** Draws the row in a bordered 56 px card with a theme edge when checked; testID `<testID>-card`. */
+  bordered?: boolean;
+  cardStyle?: StyleProp<ViewStyle>;
 }
 
 /** One option row in an OptionGroup: a touch-floor checkbox row with a label and an optional hint, no own margin. */
-export const CheckOption = ({ label, checked, onToggle, accessibilityHint, testID, hint, disabled, density = 'regular', hintPadding = true }: CheckOptionProps): React.ReactElement => {
+export const CheckOption = ({ label, checked, onToggle, accessibilityHint, testID, hint, disabled, density = 'regular', hintPadding = true, bordered = false, cardStyle }: CheckOptionProps): React.ReactElement => {
   const hasHint = hint !== undefined && hint !== '';
-  return (
+  const row = (
     <FormCheckbox
       accessibilityHint={accessibilityHint}
       containerStyle={rowStyle(density, hasHint, hintPadding)}
@@ -61,4 +84,6 @@ export const CheckOption = ({ label, checked, onToggle, accessibilityHint, testI
       onValueChange={onToggle}
     />
   );
+  if (!bordered) return row;
+  return <CheckCard checked={checked} disabled={disabled === true} style={cardStyle} testID={`${testID}-card`}>{row}</CheckCard>;
 };
