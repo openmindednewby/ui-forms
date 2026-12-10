@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.84.1
+
+- `CheckOption` `bordered` + `disabled`: the card fills with the theme muted surface (`palette.surfaceMuted`), falling back to the page background.
+
 ## 1.84.0
 
 - `CheckOption` `bordered`: a checked (or locked) card now draws a strong border and a 3 px bright bar inside its left edge, the same mark as `ChoiceCards` `selectedMark="bar"`; new export `checkCardEdge` returns that edge.
