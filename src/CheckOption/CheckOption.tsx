@@ -65,11 +65,13 @@ export interface CheckOptionProps {
   hintPadding?: boolean;
   /** Draws the row in a bordered 56 px card with a theme edge when checked; testID `<testID>-card`. */
   bordered?: boolean;
+  /** Held on by another option: not pressable, drawn ticked at full contrast with the checked edge. */
+  locked?: boolean;
   cardStyle?: StyleProp<ViewStyle>;
 }
 
 /** One option row in an OptionGroup: a touch-floor checkbox row with a label and an optional hint, no own margin. */
-export const CheckOption = ({ label, checked, onToggle, accessibilityHint, testID, hint, disabled, density = 'regular', hintPadding = true, bordered = false, cardStyle }: CheckOptionProps): React.ReactElement => {
+export const CheckOption = ({ label, checked, onToggle, accessibilityHint, testID, hint, disabled, density = 'regular', hintPadding = true, bordered = false, locked = false, cardStyle }: CheckOptionProps): React.ReactElement => {
   const hasHint = hint !== undefined && hint !== '';
   const row = (
     <FormCheckbox
@@ -77,6 +79,7 @@ export const CheckOption = ({ label, checked, onToggle, accessibilityHint, testI
       containerStyle={rowStyle(density, hasHint, hintPadding)}
       disabled={disabled}
       hint={hint}
+      locked={locked}
       label={label}
       testID={testID}
       textStyles={density === 'compact' && hasHint ? COMPACT_TEXT : undefined}

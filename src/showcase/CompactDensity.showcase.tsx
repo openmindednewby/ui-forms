@@ -19,7 +19,7 @@ const SEGMENTS = [
   { value: 'b', label: 'showcase.compact.optionB' },
 ];
 
-/** Showcase story: compact ChoiceCards (46.3 px title only, 67.7 px with a line, 12 px gaps) side by side and stacked, a compact 44 px SegmentedChoice, and compact checkbox rows without a hint, with a padded hint (49.7 px) an unpadded hint, a 12 px card line and bordered check cards. */
+/** Showcase story: compact ChoiceCards (46.3 px title only, 67.7 px with a line, 12 px gaps) side by side and stacked, a compact 44 px SegmentedChoice, and compact checkbox rows without a hint, with a padded hint (49.7 px) an unpadded hint, a 12 px card line and bordered check cards, one locked on. */
 export const CompactDensityShowcase = (): React.ReactElement => (
   <View testID="showcase-compact-density">
     <ChoiceCards accessibilityLabel="showcase.compact.group" density="compact" options={OPTIONS} testID="showcase-compact-cards" value="a" onChange={noop} />
@@ -33,5 +33,6 @@ export const CompactDensityShowcase = (): React.ReactElement => (
     <CheckOption accessibilityHint="showcase.compact.checkHint" checked={false} density="compact" hint="showcase.compact.checkHintLine" hintPadding={false} label="showcase.compact.checkFour" testID="showcase-compact-check-4" onToggle={noop} />
     <CheckOption bordered checked accessibilityHint="showcase.compact.checkHint" density="compact" hint="showcase.compact.checkHintLine" hintPadding={false} label="showcase.compact.checkFive" testID="showcase-compact-check-5" onToggle={noop} />
     <CheckOption bordered accessibilityHint="showcase.compact.checkHint" checked={false} density="compact" label="showcase.compact.checkSix" testID="showcase-compact-check-6" onToggle={noop} />
+    <CheckOption bordered checked locked accessibilityHint="showcase.compact.checkHint" density="compact" label="showcase.compact.checkSeven" testID="showcase-compact-check-7" onToggle={noop} />
   </View>
 );
