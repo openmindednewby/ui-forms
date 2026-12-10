@@ -1,6 +1,22 @@
 import { render, screen } from '@testing-library/react';
 
-import { CheckOption } from './CheckOption';
+import { CheckOption, checkCardEdge } from './CheckOption';
+
+const COLORS = { strong: 'rgb(10, 122, 172)', bright: 'rgb(56, 189, 248)', rest: 'rgb(213, 220, 230)' };
+
+describe('checkCardEdge', () => {
+  it('with a checked card, draws a strong border and a 3 px bright bar inside the left edge', () => {
+    const edge = checkCardEdge({ on: true, colors: COLORS });
+
+    expect(edge).toEqual({ borderColor: COLORS.strong, boxShadow: `inset 3px 0 0 ${COLORS.bright}` });
+  });
+
+  it('with an unchecked card, draws only the resting border and no bar', () => {
+    const edge = checkCardEdge({ on: false, colors: COLORS });
+
+    expect(edge).toEqual({ borderColor: COLORS.rest });
+  });
+});
 
 describe('CheckOption bordered', () => {
   it('with no bordered prop, renders no card around the row', () => {

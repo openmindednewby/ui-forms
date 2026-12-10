@@ -17,6 +17,7 @@ const CARD_MIN_PX = 56;
 const CARD_RADIUS_PX = 10;
 const CARD_PAD_X_PX = 12;
 const CARD_PAD_Y_PX = 5;
+const CARD_BAR_PX = 3;
 
 const styles = StyleSheet.create({
   row: { marginBottom: 0, minHeight: MIN_TOUCH_TARGET_PX, paddingVertical: ROW_PAD_PX },
@@ -44,9 +45,19 @@ interface CheckCardProps {
   children: React.ReactNode;
 }
 
+interface CardEdgeInput {
+  on: boolean;
+  colors: { strong: string; bright: string; rest: string };
+}
+
+/** The edge of a bordered option card: a checked card gets a strong border and a 3 px bright bar inside its left edge. */
+export const checkCardEdge = ({ on, colors }: CardEdgeInput): { borderColor: string; boxShadow?: string } =>
+  on ? { borderColor: colors.strong, boxShadow: `inset ${CARD_BAR_PX}px 0 0 ${colors.bright}` } : { borderColor: colors.rest };
+
 const CheckCard = ({ checked, disabled, style, testID, children }: CheckCardProps): React.ReactElement => {
   const { theme } = useUi();
-  const edge = { backgroundColor: disabled ? theme.colors.background : theme.colors.surface, borderColor: checked && !disabled ? theme.palette.primary['500'] : theme.colors.border };
+  const colors = { strong: theme.palette.primary['700'] ?? theme.palette.primary['500'], bright: theme.palette.primary['500'], rest: theme.colors.border };
+  const edge = { backgroundColor: disabled ? theme.colors.background : theme.colors.surface, ...checkCardEdge({ on: checked && !disabled, colors }) };
   return <View style={[styles.card, edge, style]} testID={testID}>{children}</View>;
 };
 
@@ -63,7 +74,7 @@ export interface CheckOptionProps {
   density?: FormDensity;
   /** Compact with a hint only: `false` drops the padding and centres the lines in the 44 px floor. Default `true`. */
   hintPadding?: boolean;
-  /** Draws the row in a bordered 56 px card with a theme edge when checked; testID `<testID>-card`. */
+  /** Draws the row in a bordered 56 px card; checked = strong edge plus a 3 px bright left bar; testID `<testID>-card`. */
   bordered?: boolean;
   /** Held on by another option: not pressable, drawn ticked at full contrast with the checked edge. */
   locked?: boolean;

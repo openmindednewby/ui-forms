@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.84.0
+
+- `CheckOption` `bordered`: a checked (or locked) card now draws a strong border and a 3 px bright bar inside its left edge, the same mark as `ChoiceCards` `selectedMark="bar"`; new export `checkCardEdge` returns that edge.
+
 ## 1.74.0
 
 - New run-option parts (D-CF1-87 "Run / Re-run options = dialog"), colours from the theme, labels, hints and testIDs through props: `OptionGroup` (titled group with a rule above, `divided` off for the first group), `CheckOption` (touch-floor checkbox row with label and hint, no own margin), `SegmentedChoice` (equal-width radio segments, picked one tinted, ticked and underlined, arrow keys), `ChoiceChips` (single-pick outline chip row with radio semantics, built on `ChipSelector`), `DependencyNote` (icon slot plus wrapping note text).
