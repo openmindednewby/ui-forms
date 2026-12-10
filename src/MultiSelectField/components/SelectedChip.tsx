@@ -40,10 +40,11 @@ export interface SelectedChipProps {
   removeHint: string;
   onRemove: (value: string) => void;
   testID: string;
+  leading?: React.ReactNode;
 }
 
 /** One chosen option inside a multi-select box; pressing it removes the option. */
-export function SelectedChip({ option, colors, removeLabel, removeHint, onRemove, testID }: SelectedChipProps): React.ReactElement {
+export function SelectedChip({ option, colors, removeLabel, removeHint, onRemove, testID, leading }: SelectedChipProps): React.ReactElement {
   return (
     <Pressable
       accessibilityHint={removeHint}
@@ -54,6 +55,7 @@ export function SelectedChip({ option, colors, removeLabel, removeHint, onRemove
       testID={testID}
       onPress={() => onRemove(option.value)}
     >
+      {leading}
       <Text numberOfLines={1} style={[styles.text, { color: colors.text }]}>{option.label}</Text>
       <Text aria-hidden style={[styles.text, { color: colors.text }]}>{REMOVE_GLYPH}</Text>
     </Pressable>

@@ -180,6 +180,8 @@ export { CountryFlag, FlagShapeKind, flagShapes, isFallbackFlag, FLAG_WIDTH, FLA
 export type { CountryFlagProps, FlagShape } from './CountryFlag';
 export { CountryField } from './CountryField';
 export type { CountryFieldProps } from './CountryField';
+export { CountryMultiField } from './CountryMultiField';
+export type { CountryMultiFieldLabels, CountryMultiFieldProps } from './CountryMultiField';
 export { COUNTRIES, countryOptions, countryFieldOptions, countryFlag, toCountryValue } from './countries';
 export type { Country } from './countries';
 
