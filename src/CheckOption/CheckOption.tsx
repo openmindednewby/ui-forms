@@ -57,7 +57,7 @@ export const checkCardEdge = ({ on, colors }: CardEdgeInput): { borderColor: str
 const CheckCard = ({ checked, disabled, style, testID, children }: CheckCardProps): React.ReactElement => {
   const { theme } = useUi();
   const colors = { strong: theme.palette.primary['700'] ?? theme.palette.primary['500'], bright: theme.palette.primary['500'], rest: theme.colors.border };
-  const edge = { backgroundColor: disabled ? theme.colors.background : theme.colors.surface, ...checkCardEdge({ on: checked && !disabled, colors }) };
+  const edge = { backgroundColor: disabled ? (theme.palette.surfaceMuted?.['500'] ?? theme.colors.background) : theme.colors.surface, ...checkCardEdge({ on: checked && !disabled, colors }) };
   return <View style={[styles.card, edge, style]} testID={testID}>{children}</View>;
 };
 
