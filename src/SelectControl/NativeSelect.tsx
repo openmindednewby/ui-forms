@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { useUi } from '@dloizides/ui-feedback';
 
 import { controlStyles as s } from '../controls/controlStyles';
-import { controlBorderOf } from './controlBorder';
+import { controlBorderOf } from '@dloizides/design-tokens';
 
 import type { SelectControlProps } from './SelectControl';
 import { chevronDataUri, selectThemeInk, useSelectLookMetrics, type SelectLookMetrics } from './selectLook';

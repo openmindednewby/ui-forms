@@ -26,7 +26,7 @@ import { AnchoredMenu } from '../AnchoredMenu/AnchoredMenu';
 import { listboxDomId, optionDomId } from '../AnchoredMenu/components/OptionRow';
 import { controlStyles as s } from '../controls/controlStyles';
 import type { ControlOption } from '../controls/controlTypes';
-import { controlBorderOf } from './controlBorder';
+import { controlBorderOf } from '@dloizides/design-tokens';
 import { NativeSelect } from './NativeSelect';
 import { SelectChevron } from './SelectChevron';
 import { selectThemeInk, useSelectLookMetrics, type SelectLookMetrics, type SelectThemeColors } from './selectLook';
