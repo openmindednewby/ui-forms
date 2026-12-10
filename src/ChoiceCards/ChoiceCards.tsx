@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
+import type { ChoiceMark } from './ChoiceMark';
 import type { FormDensity } from './FormDensity';
 
 const GAP_PX = 10;
@@ -12,7 +13,9 @@ const PAD_PX = 12;
 const RADIUS_PX = 10;
 const TITLE_SIZE = 15;
 const LINE_SIZE = 12;
-const SELECTED_RING_PX = 1;
+const SELECTED_RING_PX = 2;
+const SELECTED_BAR_PX = 4;
+const BAR_PAD_X = 14;
 const ICON_GAP = 8;
 const COMPACT_PAD_Y = 12;
 const COMPACT_GAP_PX = 12;
@@ -34,6 +37,7 @@ const styles = StyleSheet.create({
   compactLine: { fontSize: COMPACT_TEXT_SIZE, lineHeight: COMPACT_LINE_LINE_PX },
   stack: { flexDirection: 'column', flexWrap: 'nowrap' },
   stackCard: { flexBasis: 'auto', flexGrow: 0 },
+  barCard: { paddingHorizontal: BAR_PAD_X },
 });
 
 export interface ChoiceCardOption<T extends string> {
@@ -58,8 +62,24 @@ export interface ChoiceCardsProps<T extends string> {
   stacked?: boolean;
   /** Font size in px of the line under each title; default 12 (regular) or 13 (compact). */
   lineSize?: number;
+  /** How the chosen card is marked: `ring` (default) or `bar`, a bright left bar with 14 px side padding on every card. */
+  selectedMark?: ChoiceMark;
   testID: string;
 }
+
+interface EdgeInput {
+  on: boolean;
+  mark: ChoiceMark;
+  caution: string | undefined;
+  colors: { strong: string; bright: string; rest: string };
+}
+
+/** The edge colour and inset mark of one card; a caution card keeps its caution edge when chosen. */
+export const choiceCardEdge = ({ on, mark, caution, colors }: EdgeInput): { borderColor: string; boxShadow?: string } => {
+  if (!on) return { borderColor: caution ?? colors.rest };
+  const shadow = mark === 'bar' ? `inset ${SELECTED_BAR_PX}px 0 0 ${colors.bright}` : `inset 0 0 0 ${SELECTED_RING_PX}px ${colors.strong}`;
+  return { borderColor: caution ?? colors.strong, boxShadow: shadow };
+};
 
 export interface ChoiceCardsGroupA11y {
   accessibilityLabel: string;
@@ -72,15 +92,17 @@ export const choiceCardsGroupA11y = (accessibilityLabel: string, accessibilityHi
   accessibilityHint === undefined ? { accessibilityLabel, accessibilityRole: 'radiogroup' } : { accessibilityLabel, accessibilityHint, accessibilityRole: 'radiogroup' };
 
 /** A radio group drawn as cards side by side: icon, title and one line each, the chosen card ringed inside its border so no card moves. */
-export const ChoiceCards = <T extends string>({ options, value, onChange, accessibilityLabel, accessibilityHint, density = 'regular', stacked = false, lineSize, testID }: ChoiceCardsProps<T>): React.ReactElement => {
+export const ChoiceCards = <T extends string>({ options, value, onChange, accessibilityLabel, accessibilityHint, density = 'regular', stacked = false, lineSize, selectedMark = 'ring', testID }: ChoiceCardsProps<T>): React.ReactElement => {
   const { theme } = useUi();
   const compact = density === 'compact';
   const lineFont = lineSize === undefined ? null : { fontSize: lineSize };
+  const colors = { strong: theme.palette.primary['700'] ?? theme.palette.primary['500'], bright: theme.palette.primary['500'], rest: theme.colors.border };
+  const barPad = selectedMark === 'bar' ? styles.barCard : null;
   return (
     <View {...choiceCardsGroupA11y(accessibilityLabel, accessibilityHint)} style={[styles.row, compact ? styles.compactRow : null, stacked ? styles.stack : null]} testID={testID}>
       {options.map((option) => {
         const on = option.value === value;
-        const edge = on ? { borderColor: theme.palette.primary['500'], boxShadow: `inset 0 0 0 ${SELECTED_RING_PX}px ${theme.palette.primary['500']}` } : { borderColor: option.cautionColor ?? theme.colors.border };
+        const edge = choiceCardEdge({ on, mark: selectedMark, caution: option.cautionColor, colors });
         const dashed = option.cautionColor === undefined ? null : { borderStyle: 'dashed' as const };
         const ink = { color: option.cautionColor ?? theme.colors.text };
         return (
@@ -90,7 +112,7 @@ export const ChoiceCards = <T extends string>({ options, value, onChange, access
             accessibilityLabel={option.title}
             accessibilityRole="radio"
             aria-checked={on}
-            style={[styles.card, compact ? styles.compactCard : null, stacked ? styles.stackCard : null, { backgroundColor: theme.colors.surface }, edge, dashed]}
+            style={[styles.card, compact ? styles.compactCard : null, stacked ? styles.stackCard : null, barPad, { backgroundColor: theme.colors.surface }, edge, dashed]}
             testID={`${testID}-${option.value}`}
             onPress={() => onChange(option.value)}
           >
