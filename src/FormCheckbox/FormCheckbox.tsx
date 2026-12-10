@@ -113,6 +113,8 @@ export interface FormCheckboxProps {
   hint?: string;
   description?: string;
   disabled?: boolean;
+  /** Held on by another choice: not pressable, but drawn at full contrast. */
+  locked?: boolean;
   containerStyle?: ViewStyle;
   testID?: string;
   accessibilityLabel?: string;
@@ -135,6 +137,7 @@ export const FormCheckbox = ({
   hint,
   description,
   disabled = false,
+  locked = false,
   containerStyle,
   testID = 'form-checkbox',
   accessibilityLabel,
@@ -152,6 +155,7 @@ export const FormCheckbox = ({
   const gapOwned = useIsGapOwned();
 
   const [focused, setFocused] = React.useState(false);
+  const inert = disabled || locked;
 
   const themeStyles = React.useMemo(() => {
     const boxOn: ViewStyle = checkboxBoxColors(colors, brand, true);
@@ -170,7 +174,7 @@ export const FormCheckbox = ({
   };
 
   const handleKeyDown = (event: { key?: string; preventDefault?: () => void }): void => {
-    if (disabled) return;
+    if (inert) return;
     const key = event.key ?? '';
     if (!ACTIVATION_KEYS.includes(key)) return;
     if (typeof event.preventDefault === 'function') event.preventDefault();
@@ -184,11 +188,11 @@ export const FormCheckbox = ({
       accessibilityHint={accessibilityHint ?? label}
       accessibilityLabel={accessibilityLabel ?? label}
       accessibilityRole="checkbox"
-      accessibilityState={{ checked: value, disabled }}
+      accessibilityState={{ checked: value, disabled: inert }}
       // RN-web maps this to the ARIA `role="checkbox"` + `aria-checked` a screen reader announces.
       aria-checked={value}
       aria-describedby={hasHint ? hintId : undefined}
-      disabled={disabled}
+      disabled={inert}
       onBlur={() => setFocused(false)}
       onFocus={() => setFocused(true)}
       onPress={toggle}
