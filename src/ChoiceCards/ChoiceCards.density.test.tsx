@@ -36,12 +36,12 @@ describe('ChoiceCards density', () => {
     expect(getComputedStyle(card).paddingBottom).toBe('12px');
   });
 
-  it('with compact density and the card selected, pads 11 px inside the 2 px border', () => {
+  it('with compact density and the card selected, keeps the 12 px padding', () => {
     render(<ChoiceCards accessibilityLabel="Run as" density="compact" options={OPTIONS} testID="kind" value="test" onChange={jest.fn()} />);
 
     const card = screen.getByTestId('kind-test');
 
-    expect(getComputedStyle(card).paddingTop).toBe('11px');
+    expect(getComputedStyle(card).paddingTop).toBe('12px');
   });
 
   it('with compact density, sets the title and line heights of the 46.3 and 67.7 px cards', () => {

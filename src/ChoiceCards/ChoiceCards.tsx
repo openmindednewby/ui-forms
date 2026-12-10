@@ -12,7 +12,7 @@ const PAD_PX = 12;
 const RADIUS_PX = 10;
 const TITLE_SIZE = 15;
 const LINE_SIZE = 12;
-const SELECTED_BORDER = 2;
+const SELECTED_RING_PX = 1;
 const ICON_GAP = 8;
 const COMPACT_PAD_Y = 12;
 const COMPACT_GAP_PX = 12;
@@ -71,7 +71,7 @@ export interface ChoiceCardsGroupA11y {
 export const choiceCardsGroupA11y = (accessibilityLabel: string, accessibilityHint?: string): ChoiceCardsGroupA11y =>
   accessibilityHint === undefined ? { accessibilityLabel, accessibilityRole: 'radiogroup' } : { accessibilityLabel, accessibilityHint, accessibilityRole: 'radiogroup' };
 
-/** A radio group drawn as cards side by side: icon, title and one line each, the chosen card outlined strong. */
+/** A radio group drawn as cards side by side: icon, title and one line each, the chosen card ringed inside its border so no card moves. */
 export const ChoiceCards = <T extends string>({ options, value, onChange, accessibilityLabel, accessibilityHint, density = 'regular', stacked = false, lineSize, testID }: ChoiceCardsProps<T>): React.ReactElement => {
   const { theme } = useUi();
   const compact = density === 'compact';
@@ -80,7 +80,7 @@ export const ChoiceCards = <T extends string>({ options, value, onChange, access
     <View {...choiceCardsGroupA11y(accessibilityLabel, accessibilityHint)} style={[styles.row, compact ? styles.compactRow : null, stacked ? styles.stack : null]} testID={testID}>
       {options.map((option) => {
         const on = option.value === value;
-        const edge = on ? { borderColor: theme.palette.primary['500'], borderWidth: SELECTED_BORDER, padding: PAD_PX - 1, ...(compact ? { paddingVertical: COMPACT_PAD_Y - 1 } : null) } : { borderColor: option.cautionColor ?? theme.colors.border };
+        const edge = on ? { borderColor: theme.palette.primary['500'], boxShadow: `inset 0 0 0 ${SELECTED_RING_PX}px ${theme.palette.primary['500']}` } : { borderColor: option.cautionColor ?? theme.colors.border };
         const dashed = option.cautionColor === undefined ? null : { borderStyle: 'dashed' as const };
         const ink = { color: option.cautionColor ?? theme.colors.text };
         return (
