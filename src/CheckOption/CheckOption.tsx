@@ -55,10 +55,21 @@ interface CardEdgeInput {
 export const checkCardEdge = ({ on, colors }: CardEdgeInput): { borderColor: string; boxShadow?: string } =>
   on ? { borderColor: colors.strong, boxShadow: `inset ${CARD_BAR_PX}px 0 0 ${colors.bright}` } : { borderColor: colors.rest };
 
+type Scale = Readonly<Record<string, string | undefined>>;
+
+/** The bar colour of a checked card: the theme's bright accent, else the light primary step. */
+export const checkCardBright = (palette: { primary: Scale; accent?: Scale }): string =>
+  palette.accent?.['500'] ?? palette.primary['400'] ?? palette.primary['500'] ?? '';
+
+/** The card ground: muted only while locked or disabled, so a checked card never looks locked. */
+export const checkCardGround = ({ muted, grounds }: { muted: boolean; grounds: { card: string; muted: string } }): string =>
+  muted ? grounds.muted : grounds.card;
+
 const CheckCard = ({ checked, disabled, locked, style, testID, children }: CheckCardProps): React.ReactElement => {
   const { theme } = useUi();
-  const colors = { strong: theme.palette.primary['700'] ?? theme.palette.primary['500'], bright: theme.palette.primary['400'] ?? theme.palette.primary['500'], rest: theme.colors.border };
-  const edge = { backgroundColor: disabled || locked ? (theme.palette.surfaceMuted?.['500'] ?? theme.colors.background) : theme.colors.surface, ...checkCardEdge({ on: checked && (locked || !disabled), colors }) };
+  const colors = { strong: theme.palette.primary['700'] ?? theme.palette.primary['500'], bright: checkCardBright(theme.palette), rest: theme.colors.border };
+  const ground = checkCardGround({ muted: disabled || locked, grounds: { card: theme.colors.surface, muted: theme.palette.surfaceMuted?.['500'] ?? theme.colors.background } });
+  const edge = { backgroundColor: ground, ...checkCardEdge({ on: checked && (locked || !disabled), colors }) };
   return <View style={[styles.card, edge, style]} testID={testID}>{children}</View>;
 };
 
