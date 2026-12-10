@@ -228,7 +228,7 @@ export const Field = ({
       // The optional marker is an aside, so it sits a step back from the label's own ink.
       optionalMark: { color: colors.textSecondary },
       hintText: { color: colors.textSecondary },
-      errorText: { color: errorColor },
+      errorText: { color: errorColor, fontWeight: '600' },
     }),
     [colors.textSecondary, errorColor],
   );

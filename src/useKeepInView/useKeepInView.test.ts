@@ -13,6 +13,16 @@ describe('useKeepInView', () => {
     expect(scrollIntoView).toHaveBeenCalledWith({ block: 'nearest' });
   });
 
+  it('with a block position, scrolls the view to that position', () => {
+    const scrollIntoView = jest.fn();
+    const { result, rerender } = renderHook(({ trigger }: { trigger?: number }) => useKeepInView(trigger, 'center'), { initialProps: {} });
+    Object.assign(result.current, { current: { scrollIntoView } });
+
+    rerender({ trigger: 1 });
+
+    expect(scrollIntoView).toHaveBeenCalledWith({ block: 'center' });
+  });
+
   it('with no trigger value, does not scroll', () => {
     const scrollIntoView = jest.fn();
     const { result, rerender } = renderHook(({ trigger }: { trigger?: string; tick: number }) => useKeepInView(trigger), { initialProps: { tick: 0 } });

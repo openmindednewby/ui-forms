@@ -56,6 +56,16 @@ describe('CheckOption bordered', () => {
     expect(getComputedStyle(screen.getByTestId('co-card')).borderTopColor).toBe(offEdge);
   });
 
+  it('with bordered, checked and locked, fills the card like a disabled card', () => {
+    render(<CheckOption bordered checked disabled accessibilityHint="Added with MRZ" label="AML screening" testID="off" onToggle={jest.fn()} />);
+    const mutedFill = getComputedStyle(screen.getByTestId('off-card')).backgroundColor;
+    render(<CheckOption bordered checked locked accessibilityHint="Added with MRZ" label="AML screening" testID="aml" onToggle={jest.fn()} />);
+
+    const lockedFill = getComputedStyle(screen.getByTestId('aml-card')).backgroundColor;
+
+    expect(lockedFill).toBe(mutedFill);
+  });
+
   it('with bordered and a card style, applies the layout style to the card', () => {
     render(<CheckOption bordered accessibilityHint="Turns monitoring on" cardStyle={{ width: '100%' }} checked={false} label="Monitoring" testID="co" onToggle={jest.fn()} />);
 

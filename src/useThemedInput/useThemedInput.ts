@@ -136,7 +136,7 @@ export function useThemedInput(options: UseThemedInputOptions = {}): ThemedInput
   const style = useMemo<TextStyle>(() => {
     const restBorder = hasError ? errorColor : colors.border;
     const focusBorder = hasError ? errorColor : primary;
-    const editableBorder = isFocused ? focusBorder : isHovered ? withAlpha(colors.text, HOVER_BORDER_ALPHA) : restBorder;
+    const editableBorder = isFocused ? focusBorder : isHovered && !hasError ? withAlpha(colors.text, HOVER_BORDER_ALPHA) : restBorder;
     const borderColor = editable ? editableBorder : restBorder;
     const editableFill = isFocused || isFieldLook ? colors.surface : colors.surfaceElevated;
     const backgroundColor = editable ? editableFill : colors.surface;

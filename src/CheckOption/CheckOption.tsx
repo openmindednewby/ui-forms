@@ -40,6 +40,7 @@ const rowStyle = (density: FormDensity, hasHint: boolean, hintPadding: boolean):
 interface CheckCardProps {
   checked: boolean;
   disabled: boolean;
+  locked: boolean;
   style: StyleProp<ViewStyle>;
   testID: string;
   children: React.ReactNode;
@@ -54,10 +55,10 @@ interface CardEdgeInput {
 export const checkCardEdge = ({ on, colors }: CardEdgeInput): { borderColor: string; boxShadow?: string } =>
   on ? { borderColor: colors.strong, boxShadow: `inset ${CARD_BAR_PX}px 0 0 ${colors.bright}` } : { borderColor: colors.rest };
 
-const CheckCard = ({ checked, disabled, style, testID, children }: CheckCardProps): React.ReactElement => {
+const CheckCard = ({ checked, disabled, locked, style, testID, children }: CheckCardProps): React.ReactElement => {
   const { theme } = useUi();
-  const colors = { strong: theme.palette.primary['700'] ?? theme.palette.primary['500'], bright: theme.palette.primary['500'], rest: theme.colors.border };
-  const edge = { backgroundColor: disabled ? (theme.palette.surfaceMuted?.['500'] ?? theme.colors.background) : theme.colors.surface, ...checkCardEdge({ on: checked && !disabled, colors }) };
+  const colors = { strong: theme.palette.primary['700'] ?? theme.palette.primary['500'], bright: theme.palette.primary['400'] ?? theme.palette.primary['500'], rest: theme.colors.border };
+  const edge = { backgroundColor: disabled || locked ? (theme.palette.surfaceMuted?.['500'] ?? theme.colors.background) : theme.colors.surface, ...checkCardEdge({ on: checked && (locked || !disabled), colors }) };
   return <View style={[styles.card, edge, style]} testID={testID}>{children}</View>;
 };
 
@@ -76,7 +77,7 @@ export interface CheckOptionProps {
   hintPadding?: boolean;
   /** Draws the row in a bordered 56 px card; checked = strong edge plus a 3 px bright left bar; testID `<testID>-card`. */
   bordered?: boolean;
-  /** Held on by another option: not pressable, drawn ticked at full contrast with the checked edge. */
+  /** Held on by another option: not pressable, drawn ticked at full contrast with the checked edge; a bordered card keeps the muted fill. */
   locked?: boolean;
   cardStyle?: StyleProp<ViewStyle>;
 }
@@ -99,5 +100,5 @@ export const CheckOption = ({ label, checked, onToggle, accessibilityHint, testI
     />
   );
   if (!bordered) return row;
-  return <CheckCard checked={checked} disabled={disabled === true} style={cardStyle} testID={`${testID}-card`}>{row}</CheckCard>;
+  return <CheckCard checked={checked} disabled={disabled === true} locked={locked} style={cardStyle} testID={`${testID}-card`}>{row}</CheckCard>;
 };

@@ -37,6 +37,8 @@ export const CompactDensityShowcase = (): React.ReactElement => (
     <CheckOption accessibilityHint="showcase.compact.checkHint" checked={false} density="compact" label="showcase.compact.checkTwo" testID="showcase-compact-check-2" onToggle={noop} />
     <CheckOption accessibilityHint="showcase.compact.checkHint" checked={false} density="compact" hint="showcase.compact.checkHintLine" label="showcase.compact.checkThree" testID="showcase-compact-check-3" onToggle={noop} />
     <CheckOption accessibilityHint="showcase.compact.checkHint" checked={false} density="compact" hint="showcase.compact.checkHintLine" hintPadding={false} label="showcase.compact.checkFour" testID="showcase-compact-check-4" onToggle={noop} />
+    <CheckOption bordered checked accessibilityHint="showcase.compact.checkHint" density="compact" label="showcase.compact.checkOne" testID="showcase-compact-check-card" onToggle={noop} />
+    <CheckOption bordered checked locked accessibilityHint="showcase.compact.checkHint" density="compact" label="showcase.compact.checkTwo" testID="showcase-compact-check-locked" onToggle={noop} />
     <CheckOption bordered checked accessibilityHint="showcase.compact.checkHint" density="compact" hint="showcase.compact.checkHintLine" hintPadding={false} label="showcase.compact.checkFive" testID="showcase-compact-check-5" onToggle={noop} />
     <CheckOption bordered accessibilityHint="showcase.compact.checkHint" checked={false} density="compact" label="showcase.compact.checkSix" testID="showcase-compact-check-6" onToggle={noop} />
     <CheckOption bordered checked locked accessibilityHint="showcase.compact.checkHint" density="compact" label="showcase.compact.checkSeven" testID="showcase-compact-check-7" onToggle={noop} />
