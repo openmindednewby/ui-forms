@@ -36,6 +36,7 @@ const IS_WEB = Platform.OS === 'web';
 
 const CHEVRON_DOWN = '▾';
 const CHEVRON_UP = '▴';
+const DISABLED_OPACITY = 0.5;
 
 /** Opts in to a menu that stays on screen with focus on the trigger, for screen edges and focus-trapped sheets. */
 export interface SelectMenuAnchor {
@@ -77,6 +78,8 @@ export interface SelectControlProps {
   testID: string;
   /** Web only: render a real `<select>` (plain `testID`); `'fit'` sizes it to its longest option instead of the full width. */
   native?: boolean | 'fit';
+  /** Locks the control: dimmed, announced as disabled, no menu, no keyboard change. */
+  disabled?: boolean;
 }
 
 function lookTriggerBox(m: SelectLookMetrics | undefined): ViewStyle | undefined {
@@ -123,6 +126,7 @@ function MenuSelectControl({
   menuAnchor,
   style,
   testID,
+  disabled = false,
 }: SelectControlProps): React.ReactElement {
   const { theme } = useUi();
   const { colors, palette } = theme;
@@ -148,7 +152,7 @@ function MenuSelectControl({
   const ink = triggerInk(metrics, { ...colors, controlBorder: controlBorderOf(theme) }, value === '');
   const listbox = useSelectListbox({ options, isOpen, open, toggle, select });
   const isListbox = menuAnchor !== undefined;
-  const captureKeys: Record<string, unknown> = isListbox ? { onKeyDownCapture: listbox.onKeyDown } : {};
+  const captureKeys: Record<string, unknown> = isListbox && !disabled ? { onKeyDownCapture: listbox.onKeyDown } : {};
   const triggerAria = isListbox ? listboxTriggerAria(testID, isOpen && options.length > 0, listbox.highlighted) : {};
 
   return (
@@ -158,13 +162,15 @@ function MenuSelectControl({
         accessibilityRole={isListbox ? undefined : 'button'}
         accessibilityLabel={accessibilityLabel}
         accessibilityHint={accessibilityHint}
-        accessibilityState={{ expanded: isOpen }}
+        accessibilityState={{ expanded: isOpen, disabled }}
+        aria-disabled={disabled}
         aria-expanded={isOpen}
+        disabled={disabled}
         aria-haspopup={isListbox ? 'listbox' : 'menu'}
         aria-labelledby={labelledById}
         onBlur={isListbox ? close : undefined}
         onPress={toggle}
-        style={[s.selectTrigger, lookTriggerBox(metrics), { borderColor: ink.border, backgroundColor: ink.background }]}
+        style={[s.selectTrigger, lookTriggerBox(metrics), { borderColor: ink.border, backgroundColor: ink.background }, disabled ? { opacity: DISABLED_OPACITY } : null]}
         testID={`${testID}-trigger`}
       >
         <Text numberOfLines={1} style={[s.selectTriggerText, metrics === undefined ? undefined : { fontSize: metrics.fontSize }, { color: ink.text }]}>
@@ -174,7 +180,7 @@ function MenuSelectControl({
           ? <Text aria-hidden style={[s.chevron, { color: ink.chevron }]}>{isOpen ? CHEVRON_UP : CHEVRON_DOWN}</Text>
           : <SelectChevron color={ink.chevron} open={isOpen} />}
       </Pressable>
-      {isOpen ? (
+      {isOpen && !disabled ? (
         <AnchoredMenu
           options={options}
           selectedValue={value}

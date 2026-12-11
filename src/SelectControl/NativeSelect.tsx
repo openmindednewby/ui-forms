@@ -22,6 +22,7 @@ const FIT_SELECT_BOX: React.CSSProperties = { width: 'auto', maxWidth: 'none' };
 const ONE_LINE_BOX: React.CSSProperties = { maxWidth: '100%', minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' };
 
 const CHEVRON_INSET = 10;
+const DISABLED_OPACITY = 0.5;
 
 interface NativeSelectColors {
   border: string;
@@ -91,6 +92,7 @@ export function NativeSelect({
   style,
   testID,
   native,
+  disabled = false,
 }: SelectControlProps): React.ReactElement {
   const { theme } = useUi();
   const { colors } = theme;
@@ -109,8 +111,10 @@ export function NativeSelect({
       <select
         aria-label={accessibilityLabel}
         aria-labelledby={labelledById}
+        aria-disabled={disabled}
         data-testid={testID}
-        style={selectStyle}
+        disabled={disabled}
+        style={disabled ? { ...selectStyle, opacity: DISABLED_OPACITY } : selectStyle}
         title={accessibilityHint}
         value={value}
         onChange={handleChange}
