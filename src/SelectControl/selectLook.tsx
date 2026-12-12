@@ -2,22 +2,24 @@ import React, { createContext, useContext, useMemo } from 'react';
 
 import { useWindowDimensions, type TextStyle } from 'react-native';
 
+import { CONTROL_HEIGHT_PX } from '@dloizides/design-tokens';
+
 import { PHONE_MAX_WIDTH } from '../SearchSelect/utils/searchSelectMotion';
 
 /**
- * Select look: `default` = kit box (touch-target floor, 14 px text, glyph chevron); `field` = 44 px wide-screen box
- * (44 px on a phone), 13 px text, drawn chevron, one-line ellipsis; `chip` = 44 px content-width toolbar chip
- * (touch-target floor on every width), 13 px text, label and chevron side by side, for a picker sitting in a header or toolbar band.
+ * Select look: `default` = kit box (touch-target floor, 14 px text, glyph chevron); `field` = wide-screen box at the shared `CONTROL_HEIGHT_PX`
+ * (44 px on a phone), 13 px text, drawn chevron, one-line ellipsis; `chip` = content-width toolbar chip at `CONTROL_HEIGHT_PX`
+ * (44 px on a phone), 13 px text, label and chevron side by side, for a picker sitting in a header or toolbar band.
  */
 export type SelectLook = 'default' | 'field' | 'chip';
 
-const FIELD_DESKTOP_HEIGHT = 44;
+const FIELD_DESKTOP_HEIGHT = CONTROL_HEIGHT_PX;
 const FIELD_PHONE_HEIGHT = 44;
 const FIELD_PAD_H = 10;
 const FIELD_FONT = 13;
 const FIELD_RADIUS = 8;
 const FIELD_CHEVRON_ROOM = 30;
-const CHIP_DESKTOP_HEIGHT = 44;
+const CHIP_DESKTOP_HEIGHT = CONTROL_HEIGHT_PX;
 const CHIP_GAP = 6;
 export const CHEVRON_BOX = 16;
 

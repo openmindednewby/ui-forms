@@ -3,6 +3,8 @@ import React, { useState, type CSSProperties } from 'react';
 import { MIN_TOUCH_TARGET_PX } from '@dloizides/a11y';
 import { useUi } from '@dloizides/ui-feedback';
 
+import { useSelectLookMetrics } from '../SelectControl/selectLook';
+
 const FIELD_FONT = 14;
 const FIELD_RADIUS = 8;
 const FIELD_PAD_H = 12;
@@ -19,13 +21,14 @@ export interface WebFileFieldProps {
 export function WebFileField({ inputProps, placeholder, onFiles }: WebFileFieldProps): React.ReactElement {
   const { theme } = useUi();
   const { colors } = theme;
+  const lookHeight = useSelectLookMetrics()?.height;
   const [names, setNames] = useState('');
   const chosen = names !== '';
   const box: CSSProperties = {
     position: 'relative',
     display: 'flex',
     alignItems: 'center',
-    minHeight: MIN_TOUCH_TARGET_PX,
+    minHeight: lookHeight ?? MIN_TOUCH_TARGET_PX,
     paddingInline: FIELD_PAD_H,
     borderRadius: FIELD_RADIUS,
     border: `1px solid ${colors.border}`,
