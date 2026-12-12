@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 
 import { SelectField } from './SelectField';
 
@@ -47,5 +47,13 @@ describe('SelectField', () => {
     const label = screen.getByText('Status');
 
     expect(getComputedStyle(label)).toMatchObject({ fontSize: '12px', textTransform: 'uppercase' });
+  });
+
+  it('with disabled set, locks the control so a press opens no menu', () => {
+    render(<SelectField disabled accessibilityHint="Pick" label="Status" options={OPTIONS} testID="status" value="paid" onChange={jest.fn()} />);
+
+    fireEvent.click(screen.getByTestId('status-trigger'));
+
+    expect([screen.queryByTestId('status-menu'), screen.getByTestId('status-trigger').getAttribute('aria-disabled')]).toEqual([null, 'true']);
   });
 });

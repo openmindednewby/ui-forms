@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.85.0
+
+- `SelectField` `disabled`: locks the dropdown (dimmed, announced as disabled, no menu, no keyboard change), passed through to `SelectControl`.
+
 ## 1.84.1
 
 - `CheckOption` `bordered` + `disabled`: the card fills with the theme muted surface (`palette.surfaceMuted`), falling back to the page background.

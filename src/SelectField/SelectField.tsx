@@ -14,6 +14,8 @@ export interface SelectFieldProps {
   onChange: (value: string) => void;
   testID: string;
   labelVariant?: FieldLabelVariant;
+  /** Locks the control: dimmed, announced as disabled, no menu, no keyboard change. */
+  disabled?: boolean;
 }
 
 export const SelectField = ({
@@ -24,6 +26,7 @@ export const SelectField = ({
   onChange,
   testID,
   labelVariant,
+  disabled = false,
 }: SelectFieldProps): React.ReactElement => {
   const selected = options.find((option) => option.value === value)?.label ?? '';
   return (
@@ -32,6 +35,7 @@ export const SelectField = ({
         <SelectControl
           accessibilityHint={accessibilityHint}
           accessibilityLabel={`${label}: ${selected}`}
+          disabled={disabled}
           labelledById={labelId}
           options={options}
           testID={testID}
