@@ -1,3 +1,4 @@
+import { CONTROL_HEIGHT_PX } from '@dloizides/design-tokens';
 import { render, screen } from '@testing-library/react';
 
 import { SelectControl } from './SelectControl';
@@ -20,12 +21,12 @@ describe('selectLookMetrics', () => {
     expect(metrics).toBeUndefined();
   });
 
-  it('with the field look on a wide window, returns a 44 px box with 13 px text', () => {
+  it('with the field look on a wide window, returns a CONTROL_HEIGHT_PX box with 13 px text', () => {
     const config = { look: 'field' as const };
 
     const metrics = selectLookMetrics(config, 1280);
 
-    expect(metrics).toMatchObject({ height: 44, fontSize: 13, paddingHorizontal: 10, paddingVertical: 0 });
+    expect(metrics).toMatchObject({ height: CONTROL_HEIGHT_PX, fontSize: 13, paddingHorizontal: 10, paddingVertical: 0 });
   });
 
   it('with the field look on a phone window, returns a 44 px box', () => {
@@ -38,12 +39,12 @@ describe('selectLookMetrics', () => {
 });
 
 describe('selectLookMetrics chip look', () => {
-  it('with the chip look on a wide window, returns a 44 px content-width box with a 6 px gap', () => {
+  it('with the chip look on a wide window, returns a CONTROL_HEIGHT_PX content-width box with a 6 px gap', () => {
     const config = { look: 'chip' as const };
 
     const metrics = selectLookMetrics(config, 1280);
 
-    expect(metrics).toMatchObject({ height: 44, fontSize: 13, paddingHorizontal: 10, borderRadius: 8, hug: true, gap: 6 });
+    expect(metrics).toMatchObject({ height: CONTROL_HEIGHT_PX, fontSize: 13, paddingHorizontal: 10, borderRadius: 8, hug: true, gap: 6 });
   });
 
   it('with the chip look on a phone window, keeps the 44 px touch floor', () => {

@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { CONTROL_HEIGHT_PX } from '@dloizides/design-tokens';
 
 import { AlignToControl } from '../AlignToControl/AlignToControl';
 import { Field } from '../Field/Field';
@@ -18,12 +19,12 @@ describe('fieldSizeBox', () => {
     expect(box).toBeUndefined();
   });
 
-  it('with compact on a wide mouse screen, returns a 44 px box', () => {
+  it('with compact on a wide mouse screen, returns a CONTROL_HEIGHT_PX box', () => {
     const size = 'compact';
 
     const box = fieldSizeBox(size, { width: DESKTOP, isTouch: false });
 
-    expect(box).toMatchObject({ height: 44, minHeight: 44 });
+    expect(box).toMatchObject({ height: CONTROL_HEIGHT_PX, minHeight: CONTROL_HEIGHT_PX });
   });
 
   it('with compact on a phone, keeps the 44 px tap height', () => {
