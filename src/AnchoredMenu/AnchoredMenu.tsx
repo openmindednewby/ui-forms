@@ -144,8 +144,8 @@ export function AnchoredMenu({
   // Web + usePortal: track the anchor rect so the fixed, portalled menu stays glued to the trigger.
   const rect = useAnchorRect(placement?.positionRef ?? anchorRef, usePortal);
   const viewportBottom = useVisualViewportBottom(usePortal);
-  const { width: windowWidth } = useWindowDimensions();
-  const portalStyle = rect !== null ? buildPortalPopoverStyle(rect, viewportBottom ?? undefined, placement !== undefined ? windowWidth : undefined) : null;
+  const { width: windowWidth, height: windowHeight } = useWindowDimensions();
+  const portalStyle = rect !== null ? buildPortalPopoverStyle(rect, viewportBottom ?? undefined, placement !== undefined ? windowWidth : undefined, windowHeight) : null;
   const menuWidth = rect?.width ?? windowWidth;
   const isListbox = listbox !== undefined;
   const statusText = listbox?.statusText;

@@ -73,15 +73,33 @@ export function readAnchorRect(ref: RefObject<RNView | null>): AnchorRect | null
  * `document.body`, so `fixed` positions it against the viewport and it tracks the trigger via the
  * measured rect (recomputed on scroll/resize/reflow) — clipped by nothing, above everything.
  */
-export function buildPortalPopoverStyle(rect: AnchorRect, viewportBottom?: number, viewportWidth?: number): ViewStyle {
+export function buildPortalPopoverStyle(rect: AnchorRect, viewportBottom?: number, viewportWidth?: number, layoutHeight?: number): ViewStyle {
   return {
-    ...(viewportBottom !== undefined ? { maxHeight: menuMaxHeight(rect.bottom, viewportBottom) } : null),
+    ...verticalPlacement(rect, viewportBottom, layoutHeight ?? viewportBottom),
     // RN's ViewStyle union omits 'fixed', but react-native-web honours it at runtime.
     // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- web-only position value
     position: 'fixed' as unknown as ViewStyle['position'],
-    top: rect.bottom + MENU_TOP_GAP,
     ...horizontalPlacement(rect, viewportWidth),
     zIndex: MENU_PORTAL_Z_INDEX,
+  };
+}
+
+interface VerticalPlacement {
+  top?: number;
+  bottom?: number;
+  maxHeight?: number;
+}
+
+function verticalPlacement(rect: AnchorRect, viewportBottom: number | undefined, layoutHeight: number | undefined): VerticalPlacement {
+  const under = rect.bottom + MENU_TOP_GAP;
+  if (viewportBottom === undefined || layoutHeight === undefined) return { top: under };
+  const roomUnder = roomUnderAnchor(rect.bottom, viewportBottom);
+  const roomAbove = rect.top - MENU_TOP_GAP - VIEWPORT_MARGIN;
+  if (roomUnder >= MENU_MIN_HEIGHT || roomUnder >= roomAbove) return { top: under, maxHeight: menuMaxHeight(rect.bottom, viewportBottom) };
+  const menuBottomEdge = Math.min(rect.top - MENU_TOP_GAP, viewportBottom - VIEWPORT_MARGIN);
+  return {
+    bottom: layoutHeight - menuBottomEdge,
+    maxHeight: Math.min(MENU_MAX_HEIGHT, Math.max(MENU_MIN_HEIGHT, menuBottomEdge - VIEWPORT_MARGIN)),
   };
 }
 
