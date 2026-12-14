@@ -85,7 +85,7 @@ export function buildPortalPopoverStyle(rect: AnchorRect, viewportBottom?: numbe
 }
 
 interface VerticalPlacement {
-  top?: number;
+  top?: number | 'auto';
   bottom?: number;
   maxHeight?: number;
 }
@@ -98,6 +98,7 @@ function verticalPlacement(rect: AnchorRect, viewportBottom: number | undefined,
   if (roomUnder >= MENU_MIN_HEIGHT || roomUnder >= roomAbove) return { top: under, maxHeight: menuMaxHeight(rect.bottom, viewportBottom) };
   const menuBottomEdge = Math.min(rect.top - MENU_TOP_GAP, viewportBottom - VIEWPORT_MARGIN);
   return {
+    top: 'auto',
     bottom: layoutHeight - menuBottomEdge,
     maxHeight: Math.min(MENU_MAX_HEIGHT, Math.max(MENU_MIN_HEIGHT, menuBottomEdge - VIEWPORT_MARGIN)),
   };
