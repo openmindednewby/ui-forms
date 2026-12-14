@@ -1,7 +1,13 @@
 import React from 'react';
 
+import { StyleSheet } from 'react-native';
+
 import { ChipSelector } from '../ChipSelector';
-import type { ChipOption } from '../ChipSelector';
+import type { ChipOption, ChipVariant } from '../ChipSelector';
+
+const styles = StyleSheet.create({
+  hiddenLabel: { position: 'absolute', width: 1, height: 1, overflow: 'hidden', opacity: 0 },
+});
 
 export interface ChoiceChipsProps<T> {
   label: string;
@@ -11,9 +17,11 @@ export interface ChoiceChipsProps<T> {
   optionAccessibilityHint: string;
   testID: string;
   disabled?: boolean;
+  variant?: ChipVariant;
+  labelHidden?: boolean;
 }
 
-/** A single-pick row of touch-floor outline chips with radio semantics and arrow keys; the picked chip shows a tick. */
+/** A single-pick row of touch-floor chips (outline by default, `variant` solid fills the pick) with radio semantics and arrow keys; `labelHidden` keeps the label for assistive tech only. */
 export const ChoiceChips = <T extends string | number>({
   label,
   options,
@@ -22,18 +30,21 @@ export const ChoiceChips = <T extends string | number>({
   optionAccessibilityHint,
   testID,
   disabled,
+  variant = 'outline',
+  labelHidden = false,
 }: ChoiceChipsProps<T>): React.ReactElement => (
   <ChipSelector
     chipTestIDPrefix={testID}
     disabled={disabled}
     label={label}
+    labelStyle={labelHidden ? styles.hiddenLabel : undefined}
     optionAccessibilityHint={optionAccessibilityHint}
     options={options}
     singleSelectRole="radio"
     spacing="gap"
     testID={testID}
     value={value}
-    variant="outline"
+    variant={variant}
     onChange={onChange}
   />
 );
