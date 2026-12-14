@@ -1,3 +1,6 @@
+import { StyleSheet, type ViewStyle } from 'react-native';
+
+import { controlStyles } from '../controls/controlStyles';
 import { buildPortalPopoverStyle } from './menuPortal';
 
 const EDGE_TRIGGER = { top: 60, left: 248, width: 96, bottom: 104 };
@@ -41,7 +44,7 @@ describe('buildPortalPopoverStyle vertical placement', () => {
 
     const { top, bottom, maxHeight } = buildPortalPopoverStyle(belowFold, VIEWPORT_BOTTOM);
 
-    expect({ top, bottom, maxHeight }).toEqual({ top: undefined, bottom: 8, maxHeight: 260 });
+    expect({ top, bottom, maxHeight }).toEqual({ top: 'auto', bottom: 8, maxHeight: 260 });
   });
 
   it('with too little room under the trigger and more above it, opens the menu above the trigger', () => {
@@ -49,7 +52,7 @@ describe('buildPortalPopoverStyle vertical placement', () => {
 
     const { top, bottom, maxHeight } = buildPortalPopoverStyle(nearBottom, VIEWPORT_BOTTOM);
 
-    expect({ top, bottom, maxHeight }).toEqual({ top: undefined, bottom: 104, maxHeight: 260 });
+    expect({ top, bottom, maxHeight }).toEqual({ top: 'auto', bottom: 104, maxHeight: 260 });
   });
 
   it('with room under the trigger, opens the menu under it', () => {
@@ -58,5 +61,13 @@ describe('buildPortalPopoverStyle vertical placement', () => {
     const { top, bottom, maxHeight } = buildPortalPopoverStyle(roomy, VIEWPORT_BOTTOM);
 
     expect({ top, bottom, maxHeight }).toEqual({ top: 144, bottom: undefined, maxHeight: 260 });
+  });
+
+  it('with the menu pinned to the viewport bottom over the in-tree menu style, drops the in-tree top of 100%', () => {
+    const belowFold = { top: 1170, left: 283, width: 300, bottom: 1210 };
+
+    const merged: ViewStyle = StyleSheet.flatten([controlStyles.menu, buildPortalPopoverStyle(belowFold, VIEWPORT_BOTTOM)]);
+
+    expect({ top: merged.top, bottom: merged.bottom }).toEqual({ top: 'auto', bottom: 8 });
   });
 });
