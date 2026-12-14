@@ -32,3 +32,31 @@ describe('buildPortalPopoverStyle', () => {
     expect({ left, width }).toEqual({ left: 248, width: 96 });
   });
 });
+
+describe('buildPortalPopoverStyle vertical placement', () => {
+  const VIEWPORT_BOTTOM = 800;
+
+  it('with the trigger measured below the viewport bottom, pins the menu inside the viewport', () => {
+    const belowFold = { top: 1170, left: 283, width: 300, bottom: 1210 };
+
+    const { top, bottom, maxHeight } = buildPortalPopoverStyle(belowFold, VIEWPORT_BOTTOM);
+
+    expect({ top, bottom, maxHeight }).toEqual({ top: undefined, bottom: 8, maxHeight: 260 });
+  });
+
+  it('with too little room under the trigger and more above it, opens the menu above the trigger', () => {
+    const nearBottom = { top: 700, left: 16, width: 300, bottom: 740 };
+
+    const { top, bottom, maxHeight } = buildPortalPopoverStyle(nearBottom, VIEWPORT_BOTTOM);
+
+    expect({ top, bottom, maxHeight }).toEqual({ top: undefined, bottom: 104, maxHeight: 260 });
+  });
+
+  it('with room under the trigger, opens the menu under it', () => {
+    const roomy = { top: 100, left: 16, width: 300, bottom: 140 };
+
+    const { top, bottom, maxHeight } = buildPortalPopoverStyle(roomy, VIEWPORT_BOTTOM);
+
+    expect({ top, bottom, maxHeight }).toEqual({ top: 144, bottom: undefined, maxHeight: 260 });
+  });
+});
