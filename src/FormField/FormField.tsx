@@ -11,7 +11,7 @@
  */
 import React from 'react';
 
-import { type TextInput, type TextInputProps, type ViewStyle } from 'react-native';
+import { type StyleProp, type TextInput, type TextInputProps, type TextStyle, type ViewStyle } from 'react-native';
 
 import { Field } from '../Field/Field';
 import { FieldIcon, ICON_ROOM } from './FieldIcon';
@@ -63,6 +63,8 @@ export interface FormFieldProps extends Omit<TextInputProps, 'style'> {
   labelVariant?: FieldLabelVariant;
   /** A decorative icon drawn inside the start of the input (a search glyph); not used with `recentKey`. */
   icon?: React.ReactNode;
+  /** Opt-in box of the input (height, padding, radius), drawn over the shared box; not used with `recentKey`. */
+  inputStyle?: StyleProp<TextStyle>;
 }
 
 type PlainFormFieldProps = Omit<FormFieldProps, 'autoGrowMinRows'>;
@@ -80,6 +82,7 @@ const PlainFormField = ({
   inputRef,
   labelVariant,
   icon,
+  inputStyle,
   ...textInputProps
 }: PlainFormFieldProps): React.ReactElement => (
   <Field
@@ -110,10 +113,10 @@ const PlainFormField = ({
       return recentKey !== undefined && recentKey !== '' ? (
         <RecentInputField label={label} recentKey={recentKey} recentMax={recentMax} {...inputProps} />
       ) : icon === undefined ? (
-        <ThemedTextInput ref={inputRef} {...inputProps} />
+        <ThemedTextInput ref={inputRef} style={inputStyle} {...inputProps} />
       ) : (
         <FieldIcon icon={icon}>
-          <ThemedTextInput ref={inputRef} style={iconRoom} {...inputProps} />
+          <ThemedTextInput ref={inputRef} style={[iconRoom, inputStyle]} {...inputProps} />
         </FieldIcon>
       );
     }}
