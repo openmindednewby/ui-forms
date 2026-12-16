@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
+import { ControlTapArea } from '../ControlTapArea/ControlTapArea';
 import { controlStyles as s } from '../controls/controlStyles';
 import { controlBorderOf } from '@dloizides/design-tokens';
 
@@ -108,6 +109,7 @@ export function NativeSelect({
 
   return (
     <View style={[s.anchor, fit ? fitStyles.anchor : undefined, metrics === undefined ? undefined : fitStyles.oneLine, style]}>
+      <ControlTapArea slop={metrics?.tapSlop}>
       <select
         aria-label={accessibilityLabel}
         aria-labelledby={labelledById}
@@ -122,6 +124,7 @@ export function NativeSelect({
         {hasMatch ? null : <option disabled value={value}>{placeholder}</option>}
         {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
+      </ControlTapArea>
     </View>
   );
 }

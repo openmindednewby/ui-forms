@@ -2,6 +2,7 @@ import React from 'react';
 
 import { StyleSheet, type TextStyle } from 'react-native';
 
+import { ControlTapArea } from '../../ControlTapArea/ControlTapArea';
 import { controlStyles } from '../../controls/controlStyles';
 import { lookInputBox, useSelectLookMetrics } from '../../SelectControl/selectLook';
 import { useThemedInput } from '../../useThemedInput/useThemedInput';
@@ -38,7 +39,8 @@ export function buildNativeInputStyle(themed: TextStyle, look?: TextStyle): Reac
 export function WebDateInput({ fieldProps, context, webInputType }: WebDateInputProps): React.ReactElement {
   const { label, value, onChange, onSubmit, accessibilityHint, testID, required, disabled = false, min, max } = fieldProps;
   const { style, focusBind, hoverBind } = useThemedInput({ hasError: context.hasError, editable: !disabled });
-  const look = lookInputBox(useSelectLookMetrics());
+  const metrics = useSelectLookMetrics();
+  const look = lookInputBox(metrics);
   const webA11y = webFieldA11y({
     describedById: context.describedById,
     hasError: context.hasError,
@@ -54,6 +56,7 @@ export function WebDateInput({ fieldProps, context, webInputType }: WebDateInput
   };
 
   return (
+    <ControlTapArea slop={metrics?.tapSlop}>
     <input
       {...(webA11y as React.InputHTMLAttributes<HTMLInputElement>)}
       {...(hoverBind as React.InputHTMLAttributes<HTMLInputElement>)}
@@ -71,5 +74,6 @@ export function WebDateInput({ fieldProps, context, webInputType }: WebDateInput
       onChange={handleChange}
       onKeyDown={handleKeyDown}
     />
+    </ControlTapArea>
   );
 }

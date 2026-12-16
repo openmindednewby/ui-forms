@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { CalendarButton } from './CalendarButton';
 import { buildNativeInputStyle } from './WebDateInput';
+import { ControlTapArea } from '../../ControlTapArea/ControlTapArea';
 import { PickerSurface } from '../../DatePicker/components/PickerSurface';
 import { lookInputBox, useSelectLookMetrics } from '../../SelectControl/selectLook';
 import { SingleCalendar } from '../../DatePicker/components/SingleCalendar';
@@ -75,6 +76,7 @@ export function DatePickerInput({ fieldProps, context, onTypedError }: DatePicke
 
   return (
     <View ref={anchorRef} style={[anchorStyles.wrap, { minWidth: cappedFieldMinWidth(typed.display, ICON_ROOM) }]} testID={`${testID}-anchor`}>
+      <ControlTapArea slop={metrics?.tapSlop}>
       <input
         {...(webA11y as React.InputHTMLAttributes<HTMLInputElement>)}
         {...(hoverBind as React.InputHTMLAttributes<HTMLInputElement>)}
@@ -102,8 +104,9 @@ export function DatePickerInput({ fieldProps, context, onTypedError }: DatePicke
         onCut={edit.onCut}
         onPaste={edit.onPaste}
       />
+      </ControlTapArea>
       <div style={ICON_SLOT}>
-        <CalendarButton boxHeight={metrics?.height} disabled={disabled} hint={labels.openCalendarHint} label={labels.openCalendar} testID={`${testID}-calendar`} onPress={() => setOpen((current) => !current)} />
+        <CalendarButton boxHeight={metrics?.height} tapSlop={metrics?.tapSlop} disabled={disabled} hint={labels.openCalendarHint} label={labels.openCalendar} testID={`${testID}-calendar`} onPress={() => setOpen((current) => !current)} />
       </div>
       {open ? (
         <PickerSurface anchorRef={anchorRef} label={labels.dialog} minWidth={SINGLE_PICKER_WIDTH} phone={phone} testID={`${testID}-picker`} onDismiss={close}>

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.89.0
+
+- `SelectLookProvider` `phoneHeight="control"` (opt-in): on a phone every control that follows the look (selects, searchable selects, date and typeahead fields, file fields, and text inputs under `FieldLookProvider size="compact"`) keeps the shared 32 px control height, so it lines up with a 32 px button; transparent padding keeps its tap area at 44 px. Nested providers take it from the outer one. Unset, nothing changes: 44 px boxes on a phone.
+
 ## 1.88.2
 
 - `SearchSelect` and `CountryField`: the field box follows the nearest `SelectLookProvider` (height, padding, font, fill, chevron), so it lines up with the selects, inputs and date fields beside it (FORM-ALIGN-1). Outside a provider, or with `renderTrigger`, nothing changes.

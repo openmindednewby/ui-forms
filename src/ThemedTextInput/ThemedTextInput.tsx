@@ -26,10 +26,12 @@
  */
 import React from 'react';
 
-import { StyleSheet, TextInput, type TextInputProps } from 'react-native';
+import { StyleSheet, TextInput, type TextInputProps, type TextStyle, type ViewStyle } from 'react-native';
 
 import { controlStyles } from '../controls/controlStyles';
-import { useFieldSizeBox } from '../FieldLook/fieldLook';
+import { ControlTapArea } from '../ControlTapArea/ControlTapArea';
+import { useFieldSizeMetrics } from '../FieldLook/fieldLook';
+import { lookInputBox } from '../SelectControl/selectLook';
 import { useThemedInput } from '../useThemedInput/useThemedInput';
 import { webFieldA11y } from '../webFieldA11y/webFieldA11y';
 
@@ -46,6 +48,16 @@ const boxStyles = StyleSheet.create({
     textAlignVertical: 'top',
   },
 });
+
+interface SplitStyle {
+  outer: ViewStyle;
+  inner: TextStyle;
+}
+
+function splitRowStyle(style: TextInputProps['style']): SplitStyle {
+  const { flex, flexGrow, flexShrink, flexBasis, alignSelf, width, minWidth, maxWidth, ...inner } = StyleSheet.flatten(style) ?? {};
+  return { outer: { flex, flexGrow, flexShrink, flexBasis, alignSelf, width, minWidth, maxWidth }, inner };
+}
 
 export interface ThemedTextInputProps extends TextInputProps {
   /** Render with the error border colour (matches `FormField`'s error treatment). */
@@ -99,10 +111,13 @@ export const ThemedTextInput = React.forwardRef<TextInput, ThemedTextInputProps>
   const boxStyle = unstyledBox ? null : controlStyles.input;
   const isMultiline = rest.multiline === true;
   const multilineStyle = isMultiline && !unstyledBox ? boxStyles.multiline : null;
-  const sizeBox = useFieldSizeBox();
-  const compactStyle = isMultiline || unstyledBox ? null : sizeBox;
+  const sizeMetrics = useFieldSizeMetrics();
+  const metrics = isMultiline || unstyledBox ? undefined : sizeMetrics;
+  const slop = metrics?.tapSlop;
+  const split = slop === undefined ? undefined : splitRowStyle(style);
 
   return (
+    <ControlTapArea slop={slop} style={split?.outer}>
     <TextInput
       ref={ref}
       placeholderTextColor={placeholderTextColor ?? themedPlaceholder}
@@ -111,7 +126,8 @@ export const ThemedTextInput = React.forwardRef<TextInput, ThemedTextInputProps>
       {...hoverBind}
       onFocus={focusBind.onFocus}
       onBlur={focusBind.onBlur}
-      style={[boxStyle, multilineStyle, compactStyle, style, themedStyle]}
+      style={[boxStyle, multilineStyle, lookInputBox(metrics), split?.inner ?? style, themedStyle]}
     />
+    </ControlTapArea>
   );
 });

@@ -13,6 +13,9 @@ import { PHONE_MAX_WIDTH } from '../SearchSelect/utils/searchSelectMotion';
  */
 export type SelectLook = 'default' | 'field' | 'chip';
 
+/** The box height on a phone: `tap` is 44 px; `control` is `CONTROL_HEIGHT_PX` inside a 44 px tap area. */
+export type SelectPhoneHeight = 'tap' | 'control';
+
 const FIELD_DESKTOP_HEIGHT = CONTROL_HEIGHT_PX;
 const FIELD_PHONE_HEIGHT = 44;
 const FIELD_PAD_H = 10;
@@ -34,6 +37,8 @@ export interface SelectLookMetrics {
   /** `true` when the trigger hugs its label (chevron beside it) instead of filling the row. */
   hug: boolean;
   gap?: number;
+  /** Tap padding above and below the box; set only under `phoneHeight` `control`. */
+  tapSlop?: number;
   borderColor?: string;
   backgroundColor?: string;
   textColor?: string;
@@ -42,6 +47,8 @@ export interface SelectLookMetrics {
 /** A select look plus optional theme colours for the box border, fill and ink (text and chevron). */
 export interface SelectLookConfig {
   look: SelectLook;
+  /** Opt-in phone height of the controls below; unset takes the outer provider's, then `tap`. */
+  phoneHeight?: SelectPhoneHeight;
   borderColor?: string;
   backgroundColor?: string;
   textColor?: string;
@@ -52,9 +59,15 @@ const DEFAULT_CONFIG: SelectLookConfig = { look: 'default' };
 const SelectLookContext = createContext<SelectLookConfig>(DEFAULT_CONFIG);
 
 /** Sets the look of every `SelectControl` and `SelectField` below it; outside one, selects keep the `default` look. */
-export function SelectLookProvider({ look, borderColor, backgroundColor, textColor, children }: SelectLookConfig & { children: React.ReactNode }): React.ReactElement {
-  const value = useMemo(() => ({ look, borderColor, backgroundColor, textColor }), [look, borderColor, backgroundColor, textColor]);
+export function SelectLookProvider({ look, phoneHeight, borderColor, backgroundColor, textColor, children }: SelectLookConfig & { children: React.ReactNode }): React.ReactElement {
+  const outer = useContext(SelectLookContext).phoneHeight;
+  const height = phoneHeight ?? outer;
+  const value = useMemo(() => ({ look, phoneHeight: height, borderColor, backgroundColor, textColor }), [look, height, borderColor, backgroundColor, textColor]);
   return <SelectLookContext.Provider value={value}>{children}</SelectLookContext.Provider>;
+}
+
+function phoneSlop(isPhone: boolean, height: number): number {
+  return isPhone ? (FIELD_PHONE_HEIGHT - height) / 2 : 0;
 }
 
 /**
@@ -62,15 +75,17 @@ export function SelectLookProvider({ look, borderColor, backgroundColor, textCol
  * @param config the look and its optional border colour
  * @param windowWidth the current window width in px
  */
-export function selectLookMetrics({ look, borderColor, backgroundColor, textColor }: SelectLookConfig, windowWidth: number): SelectLookMetrics | undefined {
+export function selectLookMetrics({ look, phoneHeight, borderColor, backgroundColor, textColor }: SelectLookConfig, windowWidth: number): SelectLookMetrics | undefined {
   if (look === 'default') {
     return undefined;
   }
   const isPhone = windowWidth < PHONE_MAX_WIDTH;
   const isChip = look === 'chip';
+  const keepsControl = phoneHeight === 'control';
   const desktopHeight = isChip ? CHIP_DESKTOP_HEIGHT : FIELD_DESKTOP_HEIGHT;
   return {
-    height: isPhone ? FIELD_PHONE_HEIGHT : desktopHeight,
+    height: isPhone && !keepsControl ? FIELD_PHONE_HEIGHT : desktopHeight,
+    tapSlop: keepsControl ? phoneSlop(isPhone, desktopHeight) : undefined,
     paddingHorizontal: FIELD_PAD_H,
     paddingVertical: 0,
     fontSize: FIELD_FONT,
@@ -106,6 +121,11 @@ export function selectThemeInk(m: SelectLookMetrics | undefined, colors: SelectT
 /** The look of the nearest `SelectLookProvider`; `default` outside one. */
 export function useSelectLook(): SelectLook {
   return useContext(SelectLookContext).look;
+}
+
+/** The phone height the nearest `SelectLookProvider` asks for. */
+export function useSelectPhoneHeight(): SelectPhoneHeight | undefined {
+  return useContext(SelectLookContext).phoneHeight;
 }
 
 /** The metrics of the nearest provider's look at the current window width; `undefined` for `default`. */

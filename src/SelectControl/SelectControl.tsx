@@ -24,6 +24,7 @@ import { useUi } from '@dloizides/ui-feedback';
 
 import { AnchoredMenu } from '../AnchoredMenu/AnchoredMenu';
 import { listboxDomId, optionDomId } from '../AnchoredMenu/components/OptionRow';
+import { TriggerTapArea } from '../ControlTapArea/ControlTapArea';
 import { controlStyles as s } from '../controls/controlStyles';
 import type { ControlOption } from '../controls/controlTypes';
 import { controlBorderOf } from '@dloizides/design-tokens';
@@ -167,6 +168,7 @@ function MenuSelectControl({
         style={[s.selectTrigger, lookTriggerBox(metrics), { borderColor: ink.border, backgroundColor: ink.background }, disabled ? { opacity: DISABLED_OPACITY } : null]}
         testID={`${testID}-trigger`}
       >
+        <TriggerTapArea slop={metrics?.tapSlop} />
         <Text numberOfLines={1} style={[s.selectTriggerText, metrics === undefined ? undefined : { fontSize: metrics.fontSize }, { color: ink.text }]}>
           {selectedLabel}
         </Text>

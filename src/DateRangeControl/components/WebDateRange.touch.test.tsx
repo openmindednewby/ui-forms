@@ -43,6 +43,16 @@ describe('WebDateRange touch target', () => {
     expect({ height: box.height, boxPadding: parseFloat(box.paddingBlock), inputMargin: from.style.marginBlock }).toEqual({ height: '44px', boxPadding: 0, inputMargin: '-1px' });
   });
 
+  it('at 360 with the control phone height, the box is 32 px high and each input keeps a 44 px tap height', () => {
+    jest.mocked(useWindowDimensions).mockReturnValue({ width: PHONE_WIDTH, height: VIEWPORT_HEIGHT, scale: 1, fontScale: 1 });
+    render(<SelectLookProvider look="field" phoneHeight="control"><DateRangeControl fromLabel="From" testID={TID} toLabel="To" value={{ from: '', to: '' }} onChange={jest.fn()} /></SelectLookProvider>);
+    const from = screen.getByTestId(`${TID}-from`);
+
+    const box = { height: (from.parentElement as HTMLElement).style.height, inputMinHeight: from.style.minHeight, inputMargin: from.style.marginBlock };
+
+    expect(box).toEqual({ height: '32px', inputMinHeight: '44px', inputMargin: '-7px' });
+  });
+
   it('at 1280 in the field look, the box keeps the look height and the inputs carry its vertical padding', () => {
     const metrics = selectLookMetrics({ look: 'field' }, DESKTOP_WIDTH);
     const [from] = renderAt(DESKTOP_WIDTH, true);

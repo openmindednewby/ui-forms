@@ -21,14 +21,15 @@ export interface WebFileFieldProps {
 export function WebFileField({ inputProps, placeholder, onFiles }: WebFileFieldProps): React.ReactElement {
   const { theme } = useUi();
   const { colors } = theme;
-  const lookHeight = useSelectLookMetrics()?.height;
+  const metrics = useSelectLookMetrics();
+  const slop = metrics?.tapSlop ?? 0;
   const [names, setNames] = useState('');
   const chosen = names !== '';
   const box: CSSProperties = {
     position: 'relative',
     display: 'flex',
     alignItems: 'center',
-    minHeight: lookHeight ?? MIN_TOUCH_TARGET_PX,
+    minHeight: metrics?.height ?? MIN_TOUCH_TARGET_PX,
     paddingInline: FIELD_PAD_H,
     borderRadius: FIELD_RADIUS,
     border: `1px solid ${colors.border}`,
@@ -50,7 +51,7 @@ export function WebFileField({ inputProps, placeholder, onFiles }: WebFileFieldP
   return (
     <div data-testid={`${inputProps['data-testid']}-field`} style={box}>
       <span data-testid={`${inputProps['data-testid']}-name`} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{chosen ? names : placeholder}</span>
-      <input {...inputProps} style={HIDDEN_INPUT} type="file" onChange={handleChange} />
+      <input {...inputProps} style={slop === 0 ? HIDDEN_INPUT : { ...HIDDEN_INPUT, inset: `${String(-slop)}px 0`, height: `calc(100% + ${String(slop + slop)}px)` }} type="file" onChange={handleChange} />
     </div>
   );
 }

@@ -99,7 +99,7 @@ export type { SelectControlProps, SelectMenuAnchor } from './SelectControl/Selec
 export { FieldLookProvider, fieldSizeBox, isTouchScreen, useFieldLook, useFieldSizeBox } from './FieldLook';
 export type { FieldLookConfig, FieldSize } from './FieldLook';
 export { SelectLookProvider, lookInputBox, selectLookMetrics, useSelectLookMetrics } from './SelectControl/selectLook';
-export type { SelectLook, SelectLookConfig, SelectLookMetrics } from './SelectControl/selectLook';
+export type { SelectLook, SelectLookConfig, SelectLookMetrics, SelectPhoneHeight } from './SelectControl/selectLook';
 export { nextHighlight } from './controls/nextHighlight';
 
 export { SelectField } from './SelectField/SelectField';

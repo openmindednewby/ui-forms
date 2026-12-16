@@ -12,12 +12,12 @@ import { Glyph } from '../../DatePicker/components/Glyph';
 import { GlyphName } from '../../DatePicker/components/GlyphName';
 import { PickerSurface } from '../../DatePicker/components/PickerSurface';
 import { RangeCalendar } from '../../DatePicker/components/RangeCalendar';
-import { lookInputBox, useSelectLookMetrics } from '../../SelectControl/selectLook';
+import { lookInputBox, useSelectLookMetrics, type SelectLookMetrics } from '../../SelectControl/selectLook';
 import { useDatePickerConfig } from '../../DatePicker/hooks/useDatePickerConfig';
 import { useIsPhone } from '../../DatePicker/hooks/useIsPhone';
 import { useReturnFocus } from '../../DatePicker/hooks/useReturnFocus';
 import { useTypedDate, type TypedDate } from '../../DatePicker/hooks/useTypedDate';
-import { useFieldSizeBox } from '../../FieldLook/fieldLook';
+import { useFieldSizeMetrics } from '../../FieldLook/fieldLook';
 import { datePattern } from '../../DatePicker/utils/datePattern';
 import { typedEditBind } from '../../DatePicker/utils/typedEdit';
 import { formatShort } from '../../DatePicker/utils/formatDate';
@@ -46,6 +46,12 @@ const PLACEHOLDER_ROOM_CH = 1;
 const SEGMENT: CSSProperties = { flex: 1, border: 'none', background: 'transparent', color: 'inherit', font: 'inherit', outline: 'none', paddingInlineStart: 0, paddingInlineEnd: 0, alignSelf: 'stretch', boxSizing: 'border-box' };
 const ARROW: CSSProperties = { alignSelf: 'center' };
 
+function phoneSegment(border: number, metrics: SelectLookMetrics | undefined): CSSProperties {
+  const slop = metrics?.tapSlop;
+  if (metrics === undefined || slop === undefined) return { minHeight: MIN_TOUCH_TARGET_PX, marginBlock: -border };
+  return { minHeight: metrics.height + slop + slop, marginBlock: -(slop + border) };
+}
+
 function orNone(value: string): string | undefined {
   return value !== '' ? value : undefined;
 }
@@ -54,13 +60,14 @@ function orNone(value: string): string | undefined {
 export function WebDateRange({ value, onChange, onSubmit, fromLabel, toLabel, hint, testID, context, onTypedError }: WebDateRangeProps): React.ReactElement {
   const { labels, locale } = useDatePickerConfig();
   const placeholder = labels.datePlaceholder !== '' ? labels.datePlaceholder : datePattern(locale);
-  const selectBox = lookInputBox(useSelectLookMetrics());
-  const sizeBox = useFieldSizeBox();
-  const look = selectBox ?? sizeBox;
+  const selectMetrics = useSelectLookMetrics();
+  const fieldMetrics = useFieldSizeMetrics();
+  const metrics = selectMetrics ?? fieldMetrics;
+  const look = lookInputBox(metrics);
   const phone = useIsPhone();
   const { style, focusBind, hoverBind } = useThemedInput({ hasError: context.hasError, editable: true });
   const { paddingInline: fieldInset, ...boxStyle } = buildNativeInputStyle(style, look);
-  const segmentStyle: CSSProperties = { ...SEGMENT, minWidth: `${placeholder.length + PLACEHOLDER_ROOM_CH}ch`, paddingBlock: boxStyle.paddingBlock, ...(phone ? { minHeight: MIN_TOUCH_TARGET_PX, marginBlock: -Number(boxStyle.borderWidth ?? 0) } : {}) };
+  const segmentStyle: CSSProperties = { ...SEGMENT, minWidth: `${placeholder.length + PLACEHOLDER_ROOM_CH}ch`, paddingBlock: boxStyle.paddingBlock, ...(phone ? phoneSegment(Number(boxStyle.borderWidth ?? 0), metrics) : {}) };
   const [open, setOpen] = useState(false);
   const [fromError, setFromError] = useState<string | undefined>(undefined);
   const [toError, setToError] = useState<string | undefined>(undefined);

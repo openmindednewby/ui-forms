@@ -6,6 +6,7 @@ import { MIN_TOUCH_TARGET_PX } from '@dloizides/a11y';
 import { ACTIVE_OPACITY, DISABLED_OPACITY, useFocusRing } from '@dloizides/ui-buttons';
 import { useUi } from '@dloizides/ui-feedback';
 
+import { TriggerTapArea } from '../../ControlTapArea/ControlTapArea';
 import { Glyph } from '../../DatePicker/components/Glyph';
 import { GlyphName } from '../../DatePicker/components/GlyphName';
 
@@ -60,11 +61,12 @@ export interface CalendarButtonProps {
   testID: string;
   disabled: boolean;
   boxHeight?: number;
+  tapSlop?: number;
   onPress: () => void;
 }
 
 /** The ghost calendar button inside a date input; it stretches to the input's height in every look and state. */
-export function CalendarButton({ label, hint, testID, disabled, boxHeight, onPress }: CalendarButtonProps): React.ReactElement {
+export function CalendarButton({ label, hint, testID, disabled, boxHeight, tapSlop, onPress }: CalendarButtonProps): React.ReactElement {
   const { theme } = useUi();
   const ring = useFocusRing(BUTTON_RADIUS);
   const hostRef = useRef<View>(null);
@@ -85,6 +87,7 @@ export function CalendarButton({ label, hint, testID, disabled, boxHeight, onPre
       onFocus={ring.onFocus}
       onPress={onPress}
     >
+      <TriggerTapArea slop={tapSlop} />
       <Glyph color={theme.colors.textSecondary} name={GlyphName.Calendar} />
     </Pressable>
   );

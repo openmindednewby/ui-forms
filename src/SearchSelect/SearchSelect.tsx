@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-na
 
 import { useUi } from '@dloizides/ui-feedback';
 
+import { TriggerTapArea } from '../ControlTapArea/ControlTapArea';
 import { controlStyles as s } from '../controls/controlStyles';
 import type { ControlOption } from '../controls/controlTypes';
 import { SelectChevron } from '../SelectControl/SelectChevron';
@@ -72,6 +73,7 @@ export function SearchSelect(props: SearchSelectProps): React.ReactElement {
         onBlur={onTriggerBlur}
         onPress={onPress}
       >
+        {renderTrigger === undefined ? <TriggerTapArea slop={metrics?.tapSlop} /> : null}
         {renderTrigger !== undefined ? renderTrigger({ open: state.open, selected, onPress, ref: triggerRef }) : (
           <FieldBoxContent chevron={metrics === undefined ? null : <SelectChevron color={metrics.textColor ?? ink.chevron} open={state.open} />} colors={{ text: metrics?.textColor ?? colors.text, textSecondary: colors.textSecondary }} fontSize={metrics?.fontSize} placeholder={labels.placeholder} renderDetail={renderDetail} renderLeading={renderLeading} selected={selected} />
         )}

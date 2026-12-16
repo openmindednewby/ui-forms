@@ -18,6 +18,7 @@ import { TextInput, Text, View, type StyleProp, type ViewStyle } from 'react-nat
 import { useUi } from '@dloizides/ui-feedback';
 
 import { AnchoredMenu } from '../AnchoredMenu/AnchoredMenu';
+import { ControlTapArea } from '../ControlTapArea/ControlTapArea';
 import { lookInputBox, useSelectLookMetrics } from '../SelectControl/selectLook';
 import { listboxDomId, optionDomId } from '../AnchoredMenu/components/OptionRow';
 import { useKeepAnchorInRoom } from '../AnchoredMenu/menuPortal';
@@ -96,6 +97,7 @@ function TypeaheadControlImpl(props: (TypeaheadControlProps | TypeaheadSearchPro
 
   return (
     <View ref={anchorRef} style={[s.anchor, style]}>
+      <ControlTapArea slop={look?.tapSlop}>
       <TextInput
         ref={ref}
         id={id}
@@ -119,6 +121,7 @@ function TypeaheadControlImpl(props: (TypeaheadControlProps | TypeaheadSearchPro
         style={[s.input, { borderColor: hasError ? fieldErrorInk(theme) : colors.border, backgroundColor: colors.surface, color: colors.text }, lookInputBox(look)]}
         testID={search?.inputTestID ?? `${testID}-input`}
       />
+      </ControlTapArea>
       {showMenu ? (
         <AnchoredMenu
           accessibilityLabel={accessibilityLabel}

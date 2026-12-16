@@ -3,7 +3,7 @@ import React, { createContext, useContext, useMemo } from 'react';
 import { Platform, useWindowDimensions, type TextStyle } from 'react-native';
 
 import type { FieldLabelVariant } from '../Field/labelVariants';
-import { lookInputBox, selectLookMetrics } from '../SelectControl/selectLook';
+import { lookInputBox, selectLookMetrics, useSelectPhoneHeight, type SelectLookMetrics } from '../SelectControl/selectLook';
 
 /** Field size: `default` = kit box (44 px floor); `compact` = 44 px wide-screen box, never under 44 px on a phone or touch screen. */
 export type FieldSize = 'default' | 'compact';
@@ -47,9 +47,16 @@ export function isTouchScreen(): boolean {
   return window.matchMedia('(pointer: coarse)').matches;
 }
 
+/** The box metrics of the nearest provider's size, at the phone height of the nearest `SelectLookProvider`. */
+export function useFieldSizeMetrics(): SelectLookMetrics | undefined {
+  const { size } = useFieldLook();
+  const phoneHeight = useSelectPhoneHeight();
+  const { width } = useWindowDimensions();
+  if (size !== 'compact') return undefined;
+  return selectLookMetrics({ look: 'field', phoneHeight }, isTouchScreen() ? TOUCH_AS_PHONE_WIDTH : width);
+}
+
 /** The single-line text-input box of the nearest provider's size at the current window. */
 export function useFieldSizeBox(): TextStyle | undefined {
-  const { size } = useFieldLook();
-  const { width } = useWindowDimensions();
-  return fieldSizeBox(size, { width, isTouch: isTouchScreen() });
+  return lookInputBox(useFieldSizeMetrics());
 }
