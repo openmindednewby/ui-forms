@@ -43,6 +43,14 @@ describe('WebDateRange field size', () => {
     expect({ boxStart: parseFloat(box.paddingInlineStart || '0'), boxInline: box.paddingInline, fromStart: from.paddingInlineStart, toStart: parseFloat(to.paddingInlineStart || '0') }).toEqual({ boxStart: 0, boxInline: '', fromStart: `${compact?.paddingHorizontal}px`, toStart: 0 });
   });
 
+  it('at 1280 inside a compact FieldLookProvider, the calendar button is as tall as the range box, so its icon stays centred', () => {
+    renderCompactAt(DESKTOP_WIDTH);
+
+    const button = screen.getByTestId(`${TID}-calendar`);
+
+    expect({ height: getComputedStyle(button).height, minHeight: getComputedStyle(button).minHeight }).toEqual({ height: '100%', minHeight: expect.not.stringMatching(/^[1-9]/u) });
+  });
+
   it('at 360 inside a compact FieldLookProvider, each date input is >= 44 px tall', () => {
     const { from, to } = renderCompactAt(PHONE_WIDTH);
 

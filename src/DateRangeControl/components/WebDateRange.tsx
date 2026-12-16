@@ -3,13 +3,11 @@ import React, { useCallback, useEffect, useRef, useState, type CSSProperties, ty
 import { View } from 'react-native';
 
 import { MIN_TOUCH_TARGET_PX } from '@dloizides/a11y';
-import { IconButton } from '@dloizides/ui-buttons';
 
 import { RangeSide } from './RangeSide';
+import { CalendarButton } from '../../DateField/components/CalendarButton';
 import { anchorStyles, ICON_ROOM, ICON_SLOT, type FocusHandlers } from '../../DateField/components/DatePickerInput';
 import { buildNativeInputStyle } from '../../DateField/components/WebDateInput';
-import { Glyph } from '../../DatePicker/components/Glyph';
-import { GlyphName } from '../../DatePicker/components/GlyphName';
 import { PickerSurface } from '../../DatePicker/components/PickerSurface';
 import { RangeCalendar } from '../../DatePicker/components/RangeCalendar';
 import { lookInputBox, useSelectLookMetrics, type SelectLookMetrics } from '../../SelectControl/selectLook';
@@ -135,7 +133,7 @@ export function WebDateRange({ value, onChange, onSubmit, fromLabel, toLabel, hi
         {segment(RangeSide.To, to)}
       </div>
       <div style={ICON_SLOT}>
-        <IconButton accessibilityHint={labels.openCalendarHint} accessibilityLabel={labels.openCalendar} appearance="ghost" renderIcon={(color) => <Glyph color={color} name={GlyphName.Calendar} />} testID={`${testID}-calendar`} onPress={() => setOpen((current) => !current)} />
+        <CalendarButton boxHeight={metrics?.height} disabled={false} hint={labels.openCalendarHint} label={labels.openCalendar} tapSlop={metrics?.tapSlop} testID={`${testID}-calendar`} onPress={() => setOpen((current) => !current)} />
       </div>
       {open ? (
         <PickerSurface anchorRef={anchorRef} label={labels.rangeDialog} minWidth={RANGE_PICKER_WIDTH} phone={phone} testID={`${testID}-picker`} onDismiss={close}>
