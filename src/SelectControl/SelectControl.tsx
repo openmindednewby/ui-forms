@@ -29,7 +29,7 @@ import type { ControlOption } from '../controls/controlTypes';
 import { controlBorderOf } from '@dloizides/design-tokens';
 import { NativeSelect } from './NativeSelect';
 import { SelectChevron } from './SelectChevron';
-import { selectThemeInk, useSelectLookMetrics, type SelectLookMetrics, type SelectThemeColors } from './selectLook';
+import { lookTriggerBox, selectThemeInk, useSelectLookMetrics, type SelectLookMetrics, type SelectThemeColors } from './selectLook';
 import { useSelectListbox } from './useSelectListbox';
 
 const IS_WEB = Platform.OS === 'web';
@@ -80,12 +80,6 @@ export interface SelectControlProps {
   native?: boolean | 'fit';
   /** Locks the control: dimmed, announced as disabled, no menu, no keyboard change. */
   disabled?: boolean;
-}
-
-function lookTriggerBox(m: SelectLookMetrics | undefined): ViewStyle | undefined {
-  if (m === undefined) return undefined;
-  const hug: ViewStyle | undefined = m.hug ? { justifyContent: 'flex-start', alignSelf: 'flex-start', gap: m.gap } : undefined;
-  return { minHeight: m.height, height: m.height, paddingHorizontal: m.paddingHorizontal, paddingVertical: m.paddingVertical, borderRadius: m.borderRadius, ...hug };
 }
 
 interface TriggerInk { border: string; background: string; text: string; chevron: string }

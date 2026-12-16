@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.88.2
+
+- `SearchSelect` and `CountryField`: the field box follows the nearest `SelectLookProvider` (height, padding, font, fill, chevron), so it lines up with the selects, inputs and date fields beside it (FORM-ALIGN-1). Outside a provider, or with `renderTrigger`, nothing changes.
+
 ## 1.85.0
 
 - `SelectField` `disabled`: locks the dropdown (dimmed, announced as disabled, no menu, no keyboard change), passed through to `SelectControl`.

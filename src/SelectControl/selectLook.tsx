@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useMemo } from 'react';
 
-import { useWindowDimensions, type TextStyle } from 'react-native';
+import { useWindowDimensions, type TextStyle, type ViewStyle } from 'react-native';
 
 import { CONTROL_HEIGHT_PX } from '@dloizides/design-tokens';
 
@@ -122,6 +122,13 @@ export function useSelectLookMetrics(): SelectLookMetrics | undefined {
 export function lookInputBox(m: SelectLookMetrics | undefined): TextStyle | undefined {
   if (m === undefined) return undefined;
   return { minHeight: m.height, height: m.height, paddingHorizontal: m.paddingHorizontal, paddingVertical: m.paddingVertical, fontSize: m.fontSize, borderRadius: m.borderRadius };
+}
+
+/** The trigger box of a look, shared by every select that opens a list; `undefined` (the `default` look) returns no override. */
+export function lookTriggerBox(m: SelectLookMetrics | undefined): ViewStyle | undefined {
+  if (m === undefined) return undefined;
+  const hug: ViewStyle | undefined = m.hug ? { justifyContent: 'flex-start', alignSelf: 'flex-start', gap: m.gap } : undefined;
+  return { minHeight: m.height, height: m.height, paddingHorizontal: m.paddingHorizontal, paddingVertical: m.paddingVertical, borderRadius: m.borderRadius, ...hug };
 }
 
 /**
