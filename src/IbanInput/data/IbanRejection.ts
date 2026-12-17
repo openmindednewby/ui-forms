@@ -1,4 +1,4 @@
-/** Why an IBAN was refused; member names match `Finreg.Core.Banking.IbanRejection`. */
+/** Why an IBAN was refused; member names match the server validator. */
 export enum IbanRejection {
   None = 'None',
   Missing = 'Missing',

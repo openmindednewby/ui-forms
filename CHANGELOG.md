@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.89.1
+
+- `DateRangeControl` (web): the calendar icon is centred in a range box lower than 44 px.
+
 ## 1.89.0
 
 - `SelectLookProvider` `phoneHeight="control"` (opt-in): on a phone every control that follows the look (selects, searchable selects, date and typeahead fields, file fields, and text inputs under `FieldLookProvider size="compact"`) keeps the shared 32 px control height, so it lines up with a 32 px button; transparent padding keeps its tap area at 44 px. Nested providers take it from the outer one. Unset, nothing changes: 44 px boxes on a phone.
@@ -109,22 +113,22 @@
 ## [Unreleased]
 
 ### Changed
-- `FormSwitch`: the consumer `testID` now lands on the whole label + switch row (the pressable, at least 44 px tall) instead of RN-web's 40x20 switch wrapper, so a probe or e2e tap on `testID` hits the full target; the native switch is `${testID}-switch`, the old `${testID}-row` id is gone (D-FUNDS-18 in FINREG-FUNDS-1 "Tenant funds, deal gate, blocking roles").
+- `FormSwitch`: the consumer `testID` now lands on the whole label + switch row (the pressable, at least 44 px tall) instead of RN-web's 40x20 switch wrapper, so a probe or e2e tap on `testID` hits the full target; the native switch is `${testID}-switch`, the old `${testID}-row` id is gone.
 
 ### Added
 - `DecisionPanel` organism: one decision surface in three variants (`sticky-bar`, `choose-then-submit`, `checks-drive`), a note required per configured outcome, an optional checklist gate, `defaultDecisionVariant(width)` on the shared form breakpoint; a rejected `onSubmit` shows `labels.submitError`, a new **required** label (MODC-1 "Module C unified console" AC-UI-5, AC-MC-10).
 - `GatedChecklist` molecule + `isChecklistComplete`: the children slot (the action) stays disabled until every item is ticked.
 - `RadioList` molecule + `radioRowIdentity`: labelled radiogroup of rows with an optional description, arrow keys, native checked state.
 - `ActionBar` + `actionBarPosition`: action row with an optional status line, sticky on web.
-- `LineItems`: repeating lines as one labelled card each ("Line N" + a header slot such as a Debit/Credit switch + Remove), cells through `renderCell({ item, index, columnKey, wide })`; at 1280 px and wider the column headers show once and each line is one aligned row, below that the cells stack in a `FormGrid`; Add line, `minItems` (default 1), `isLineItemsWide`, `canRemoveLine` exported (D-JL-5 "Journal line layout" in FINREG-JOURNAL-LINES-1 "Journal lines read as lines").
-- `SearchSelect.renderTrigger({ open, selected, onPress, ref })`: draw your own trigger (a chip, a button) in place of the field box; the package keeps the pressable, its label, hint, expanded state, testID, the 44 px hit box and the focus return on close. A dropdown from a narrow trigger opens at least 240 px wide inside the viewport (`fitDropdownWidth`) (D-INPUTS-19 in FINREG-INPUTS-1 "Searchable dropdowns, shared country field, formatted IBAN/BIC inputs").
+- `LineItems`: repeating lines as one labelled card each ("Line N" + a header slot such as a Debit/Credit switch + Remove), cells through `renderCell({ item, index, columnKey, wide })`; at 1280 px and wider the column headers show once and each line is one aligned row, below that the cells stack in a `FormGrid`; Add line, `minItems` (default 1), `isLineItemsWide`, `canRemoveLine` exported.
+- `SearchSelect.renderTrigger({ open, selected, onPress, ref })`: draw your own trigger (a chip, a button) in place of the field box; the package keeps the pressable, its label, hint, expanded state, testID, the 44 px hit box and the focus return on close. A dropdown from a narrow trigger opens at least 240 px wide inside the viewport (`fitDropdownWidth`).
 - `IbanInput` / `BicInput` take `onBlur` (called after the leave verdict, so forms validate on blur); `BicInput` takes `placeholder`.
 - `CountryField.noneLabel`: an optional "no country" choice (stores `''`), flags and code column kept; `countryFieldOptions` exported.
 - `ChipOption.labelWrap` (`ChipLabelWrap.None | Wrap | Truncate`, a `const enum`, default `None` = unchanged): `wrap` and `truncate` cap a chip at its container width so a long label never runs past its card at 360 px; the internal `chipLabelLayout` helper is no longer exported (D-LD-7 in LIST-DEFAULTS-1 "Operator-set default watchlists", TEXT-FIT-1).
-- `SearchSelect`: type to filter by name and detail, Recent then All, arrow keys + Enter + Esc, phone sheet / computer unfold, reduced motion = no slide (FINREG-INPUTS-1 "Searchable dropdowns, shared country field, formatted IBAN/BIC inputs").
+- `SearchSelect`: type to filter by name and detail, Recent then All, arrow keys + Enter + Esc, phone sheet / computer unfold, reduced motion = no slide.
 - `CountryField` + `COUNTRIES` (ISO 3166-1 alpha-2, 249): drawn SVG flag (`CountryFlag`, needs peer `react-native-svg >=13.0.0`), name, grey code; stores the code only.
 - `SearchSelect`: `renderDetail` slot, typing highlights the first match, web outside press closes the dropdown; `IbanInput` keeps the caret through regrouping.
-- `IbanInput` / `BicInput` + pure `validateIban` / `validateBic` / `draftIban` / `draftBic`, same verdicts as `Finreg.Core.Banking` on a shared fixture list.
+- `IbanInput` / `BicInput` + pure `validateIban` / `validateBic` / `draftIban` / `draftBic`, same verdicts as the server validators on a shared fixture list.
 
 ### Changed
 - `suggestOptions` also matches an option's `detail` (ranked last).
@@ -138,7 +142,7 @@ KEFI-LAUNCH-1 "Do every open Kefi task" (UI-COMPOSE-1 extraction from kefi-web l
 
 ## 1.30.0
 
-FINREG-DATE-2 "Every FinReg date field uses the shared input".
+Every date field uses the shared input.
 
 - `DateRangeControl` renders the shared `DateField` for From and To (DATE-INPUT-1): on web each side is a real `type="date"` input. Props and testIDs unchanged.
 - `DateField` / `DateTimeField` accept an optional `placeholder` (native text input only).
@@ -147,7 +151,7 @@ FINREG-DATE-2 "Every FinReg date field uses the shared input".
 
 ## 1.29.0
 
-FINREG-BRAND-1 "Logo without its background and one palette from the logo": error and status TEXT reads `semanticText` when the theme provides it, readable in dark mode. Unchanged without it.
+Error and status TEXT reads `semanticText` when the theme provides it, readable in dark mode. Unchanged without it.
 
 ## 1.28.2
 
@@ -486,8 +490,7 @@ before the fix.
 
 ## 1.7.0
 
-Additive wave implementing the shared cross-stack forms contract now written down at
-`PROOViD/AMLService/AMLService/wwwroot/shared/FORMS.md`. **Nothing in this release moves a pixel
+Additive wave implementing the shared cross-stack forms contract. **Nothing in this release moves a pixel
 for an existing consumer**: every addition is opt-in and every default is the previous behaviour.
 `CONTAINER_MARGIN_BOTTOM` and `ChipSelector`'s compensating `marginBottom: -CHIP_GUTTER` are
 deliberately untouched — they are load-bearing and move together in a later, visual-QA-gated wave.

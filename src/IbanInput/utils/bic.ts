@@ -17,7 +17,7 @@ export interface BicVerdict {
 
 const refused = (rejection: BicRejection): BicVerdict => ({ rejection, electronic: null });
 
-/** Validates a BIC with the same rules as `Finreg.Core.Banking.Bic.Validate`. */
+/** Validates a BIC with the same rules as the server validator. */
 export function validateBic(raw: string | null | undefined): BicVerdict {
   if (raw === null || raw === undefined || raw.trim() === '') return refused(BicRejection.Missing);
   const trimmed = raw.trim();

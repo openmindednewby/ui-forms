@@ -1,4 +1,4 @@
-/** Why a BIC was refused; member names match `Finreg.Core.Banking.BicRejection`. */
+/** Why a BIC was refused; member names match the server validator. */
 export enum BicRejection {
   None = 'None',
   Missing = 'Missing',

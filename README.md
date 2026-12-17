@@ -119,8 +119,7 @@ implementation for every control rather than one per control:
 </Field>
 ```
 
-`labelVariant="control"` is the 11/700/uppercase voice from
-[`FORMS.md`](../../../PROOViD/AMLService/AMLService/wwwroot/shared/FORMS.md) — the voice for
+`labelVariant="control"` is the 11/700/uppercase voice, the one for
 labels that are SCANNED (filter bars, toolbars) rather than READ.
 
 ### Every string is pre-localized

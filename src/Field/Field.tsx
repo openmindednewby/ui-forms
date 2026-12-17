@@ -1,22 +1,4 @@
-/**
- * Field — the generic "label over a control, hint + error under it" wrapper.
- *
- * `FormField` is hard-wired to a text input, so any NON-text control (a dropdown, a date picker,
- * a chip selector) had no shared way to get a label — and ended up visually misaligned next to
- * its `FormField` siblings: its box started a label-row higher, and it missed the container's
- * bottom margin so wrapped rows lost their vertical rhythm.
- *
- * `Field` is that label row + spacing, control-agnostic. Its metrics are the single source of
- * truth: `FormField` composes `Field` internally, so the two can never drift apart.
- *
- * Children may be a plain node (the common case — just wrap your control) or a render function
- * receiving `{ describedById, hasError }`, so a custom control can wire the hint AND error lines
- * into its own `aria-describedby` / invalid state exactly the way `FormField` does.
- *
- * The anatomy (label → control → hint → error), the two label voices, the mutually-exclusive
- * required/optional markers and the collapsing error slot all implement the shared cross-stack
- * contract in `PROOViD/AMLService/AMLService/wwwroot/shared/FORMS.md`.
- */
+/** The label row, hint and error around any control; `FormField` composes it, so the two never drift apart. */
 import React from 'react';
 
 import { StyleSheet, View, Text, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';

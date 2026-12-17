@@ -56,7 +56,7 @@ function mod97(iban: string): number {
   return remainder;
 }
 
-/** Validates an IBAN with the same rules as `Finreg.Core.Banking.Iban.Validate`. */
+/** Validates an IBAN with the same rules as the server validator. */
 export function validateIban(raw: string | null | undefined): IbanVerdict {
   if (raw === null || raw === undefined || raw.trim() === '') return refused(IbanRejection.Missing);
   const normalised = stripSeparators(raw);

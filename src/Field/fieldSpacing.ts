@@ -1,35 +1,4 @@
-/**
- * `Field`'s TWO spacing models — the F3 fix, shipped as an OPT-IN rather than a breaking change.
- *
- * ## The defect
- *
- * `Field` hard-coded a 16px bottom margin on its container and 4px margins on its label / hint /
- * error. That is the pre-flexbox model: the CHILD owns the space after itself. In a `gap`-laid-out
- * parent — which is how every modern form row in this fleet is written — the child's margin STACKS
- * on the parent's gap, so the consumer has to cancel it by hand. aml-v2 alone carries 13
- * `marginBottom: 0` cancels, each with an apologetic comment; the fleet carries 16.
- *
- * AML v1 got this right in CSS: `.ui-field { display: flex; flex-direction: column; gap: 6px; }` —
- * internal gap only, and the parent grid owns the space BETWEEN fields. That contract is written up
- * in `PROOViD/AMLService/AMLService/wwwroot/shared/FORMS.md` ("The gap is owned by the container,
- * never by margins on the children").
- *
- * ## Why opt-in and not a 2.0.0
- *
- * Switching every `Field` to the gap model at once moves pixels on every form in seven portals in a
- * single publish — which is exactly the change you cannot visually QA, because there is no app you
- * can look at that is still on the old behaviour to compare against. The two models are therefore
- * both implemented, selected per field:
- *
- *  - `stack` (DEFAULT) — the historical margins, byte-identical to 1.8.0. Every existing consumer
- *    is untouched, including the 16 that currently cancel the margin.
- *  - `gap` — the FORMS.md contract: no bottom margin at all, uniform 6px internal gap. The parent
- *    owns the rhythm.
- *
- * A `Field` inside a `FormGrid` resolves to `gap` automatically, so adopting the shared grid IS the
- * opt-in — the consumer deletes its hand-rolled `grid`/`field` styles and its margin cancel in the
- * same edit, and the fleet migrates one app at a time behind visual QA.
- */
+/** Who owns the space around a field: the field itself (default) or the gap of its container (opt-in). */
 import { StyleSheet, type TextStyle, type ViewStyle } from 'react-native';
 
 /**
