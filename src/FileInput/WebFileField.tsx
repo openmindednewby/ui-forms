@@ -9,7 +9,8 @@ const FIELD_FONT = 14;
 const FIELD_RADIUS = 8;
 const FIELD_PAD_H = 12;
 const DISABLED_OPACITY = 0.5;
-const HIDDEN_INPUT: CSSProperties = { position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer' };
+const INVISIBLE_YET_TARGETABLE_OPACITY = 0.001;
+const HIDDEN_INPUT: CSSProperties = { position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: INVISIBLE_YET_TARGETABLE_OPACITY, cursor: 'pointer' };
 
 export interface WebFileFieldProps {
   inputProps: React.InputHTMLAttributes<HTMLInputElement> & { 'data-testid': string };

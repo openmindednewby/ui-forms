@@ -96,4 +96,12 @@ describe('FileInput styled web field', () => {
 
     expect([screen.getByTestId('doc-upload-name').textContent, onFiles.mock.calls.length]).toEqual(['Choose a file', 0]);
   });
+
+  it('with a placeholder, keeps the testID input not fully transparent so a tour step can target it', () => {
+    renderInput({ placeholder: 'Choose a file' });
+
+    const opacity = window.getComputedStyle(screen.getByTestId('doc-upload')).opacity;
+
+    expect([opacity !== '0', Number(opacity) < 0.01]).toEqual([true, true]);
+  });
 });
