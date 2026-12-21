@@ -15,7 +15,7 @@ import { useFieldIds } from '../Field/Field';
 import { useIsGapOwned } from '../FormGrid/formGridContext';
 
 import { checkboxBoxColors, checkboxTickColor } from './checkboxColors';
-import { CHECKBOX_TEXT_COLUMN, useCheckboxLookBox } from './checkboxLook';
+import { CHECKBOX_TEXT_COLUMN, useCheckboxLookBox, useCheckboxLookTick } from './checkboxLook';
 
 /**
  * Web-only keydown prop react-native-web's `Pressable` forwards but RN's types omit. A
@@ -146,6 +146,7 @@ export const FormCheckbox = ({
   textStyles,
 }: FormCheckboxProps): React.ReactElement => {
   const lookBox = useCheckboxLookBox();
+  const lookTick = useCheckboxLookTick();
   const { theme } = useUi();
   const { colors, palette } = theme;
   const brand = palette.primary['500'];
@@ -214,7 +215,7 @@ export const FormCheckbox = ({
           <View pointerEvents="none" style={[styles.focusRing, themeStyles.ring]} testID={`${testID}-focus-ring`} />
         ) : null}
         {value ? (
-          <View accessibilityElementsHidden pointerEvents="none" style={[styles.tick, themeStyles.tick]} testID={`${testID}-tick`} />
+          <View accessibilityElementsHidden pointerEvents="none" style={[styles.tick, lookTick, themeStyles.tick]} testID={`${testID}-tick`} />
         ) : null}
       </View>
       {labelHidden ? null : (

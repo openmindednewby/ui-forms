@@ -18,6 +18,7 @@ const CARD_RADIUS_PX = 10;
 const CARD_PAD_X_PX = 12;
 const CARD_PAD_Y_PX = 5;
 const CARD_BAR_PX = 3;
+const ROOMY_PAD_Y_PX = 8;
 
 const styles = StyleSheet.create({
   row: { marginBottom: 0, minHeight: MIN_TOUCH_TARGET_PX, paddingVertical: ROW_PAD_PX },
@@ -28,6 +29,9 @@ const styles = StyleSheet.create({
   compactHint: { lineHeight: COMPACT_HINT_LINE_PX, marginTop: 0 },
   card: { borderRadius: CARD_RADIUS_PX, borderWidth: 1, minHeight: CARD_MIN_PX, paddingHorizontal: CARD_PAD_X_PX, paddingVertical: CARD_PAD_Y_PX },
 });
+
+/** Card padding of 8 / 12 px for a bordered option (pass as `cardStyle`); the default card keeps 5 / 12 px. */
+export const CHECK_CARD_ROOMY_PAD: ViewStyle = { paddingHorizontal: CARD_PAD_X_PX, paddingVertical: ROOMY_PAD_Y_PX };
 
 const COMPACT_TEXT: CheckboxTextStyles = { label: styles.compactLabel, hint: styles.compactHint };
 

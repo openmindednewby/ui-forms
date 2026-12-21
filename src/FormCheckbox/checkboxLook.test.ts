@@ -1,4 +1,4 @@
-import { checkboxLookBox, CHECKBOX_TEXT_COLUMN } from './checkboxLook';
+import { checkboxLookBox, checkboxLookTick, CHECKBOX_TEXT_COLUMN } from './checkboxLook';
 
 describe('checkboxLookBox', () => {
   it('with the compact look, returns a 16 px box with a 1.5 px border', () => {
@@ -39,5 +39,33 @@ describe('CHECKBOX_TEXT_COLUMN width', () => {
     const column = CHECKBOX_TEXT_COLUMN as Record<string, unknown>;
 
     expect(column.overflowWrap).toBe('anywhere');
+  });
+});
+
+describe('checkboxLookBox medium', () => {
+  it('with the medium look, returns an 18 px box with a 2 px border', () => {
+    const look = 'medium';
+
+    const box = checkboxLookBox(look);
+
+    expect(box).toEqual({ width: 18, height: 18, borderRadius: 4, borderWidth: 2 });
+  });
+});
+
+describe('checkboxLookTick', () => {
+  it('with the medium look, returns a 5 x 9 px tick that fits the 18 px box', () => {
+    const look = 'medium';
+
+    const tick = checkboxLookTick(look);
+
+    expect(tick).toEqual({ width: 5, height: 9 });
+  });
+
+  it('with the default look, returns no override so the 6 x 10 px tick stays', () => {
+    const look = 'default';
+
+    const tick = checkboxLookTick(look);
+
+    expect(tick).toBeUndefined();
   });
 });
