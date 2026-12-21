@@ -50,6 +50,7 @@ function lookSelectStyle(fit: boolean, m: SelectLookMetrics, colors: NativeSelec
     borderWidth: 1,
     borderRadius: m.borderRadius,
     fontSize: m.fontSize,
+    fontWeight: m.textWeight,
     paddingBlock: m.paddingVertical,
     paddingInlineStart: m.paddingHorizontal,
     paddingInlineEnd: m.chevronRoom,

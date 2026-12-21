@@ -42,6 +42,7 @@ export interface SelectLookMetrics {
   borderColor?: string;
   backgroundColor?: string;
   textColor?: string;
+  textWeight?: TextStyle['fontWeight'];
 }
 
 /** A select look plus optional theme colours for the box border, fill and ink (text and chevron). */
@@ -52,6 +53,8 @@ export interface SelectLookConfig {
   borderColor?: string;
   backgroundColor?: string;
   textColor?: string;
+  /** Weight of the picked label in a `SelectControl`; unset keeps the regular weight. */
+  textWeight?: TextStyle['fontWeight'];
 }
 
 const DEFAULT_CONFIG: SelectLookConfig = { look: 'default' };
@@ -59,10 +62,10 @@ const DEFAULT_CONFIG: SelectLookConfig = { look: 'default' };
 const SelectLookContext = createContext<SelectLookConfig>(DEFAULT_CONFIG);
 
 /** Sets the look of every `SelectControl` and `SelectField` below it; outside one, selects keep the `default` look. */
-export function SelectLookProvider({ look, phoneHeight, borderColor, backgroundColor, textColor, children }: SelectLookConfig & { children: React.ReactNode }): React.ReactElement {
+export function SelectLookProvider({ look, phoneHeight, borderColor, backgroundColor, textColor, textWeight, children }: SelectLookConfig & { children: React.ReactNode }): React.ReactElement {
   const outer = useContext(SelectLookContext).phoneHeight;
   const height = phoneHeight ?? outer;
-  const value = useMemo(() => ({ look, phoneHeight: height, borderColor, backgroundColor, textColor }), [look, height, borderColor, backgroundColor, textColor]);
+  const value = useMemo(() => ({ look, phoneHeight: height, borderColor, backgroundColor, textColor, textWeight }), [look, height, borderColor, backgroundColor, textColor, textWeight]);
   return <SelectLookContext.Provider value={value}>{children}</SelectLookContext.Provider>;
 }
 
@@ -75,7 +78,7 @@ function phoneSlop(isPhone: boolean, height: number): number {
  * @param config the look and its optional border colour
  * @param windowWidth the current window width in px
  */
-export function selectLookMetrics({ look, phoneHeight, borderColor, backgroundColor, textColor }: SelectLookConfig, windowWidth: number): SelectLookMetrics | undefined {
+export function selectLookMetrics({ look, phoneHeight, borderColor, backgroundColor, textColor, textWeight }: SelectLookConfig, windowWidth: number): SelectLookMetrics | undefined {
   if (look === 'default') {
     return undefined;
   }
@@ -96,6 +99,7 @@ export function selectLookMetrics({ look, phoneHeight, borderColor, backgroundCo
     borderColor,
     backgroundColor,
     textColor,
+    textWeight,
   };
 }
 

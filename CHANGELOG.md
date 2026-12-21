@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.91.0
+
+- `CountryMultiField` `look={CountryListLook.Spaced}` (opt-in): a 16 px check box edged in the secondary text ink, 20 px between box and flag, 8 px row corners and a 44 px search box with a search icon before its text; rows stay 48 px. `listMaxHeight` sets the list's height (default 288). Without them nothing changes.
+- Default look change, `CountryMultiField`: a long country name takes a second line instead of being cut; a one-line row looks as before.
+- `SelectLookProvider` `textWeight` (opt-in): the weight of a `SelectControl`'s picked label, for example 600 for a borderless picker inside a sentence.
+
 ## 1.89.1
 
 - `DateRangeControl` (web): the calendar icon is centred in a range box lower than 44 px.

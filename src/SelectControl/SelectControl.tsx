@@ -169,7 +169,7 @@ function MenuSelectControl({
         testID={`${testID}-trigger`}
       >
         <TriggerTapArea slop={metrics?.tapSlop} />
-        <Text numberOfLines={1} style={[s.selectTriggerText, metrics === undefined ? undefined : { fontSize: metrics.fontSize }, { color: ink.text }]}>
+        <Text numberOfLines={1} style={[s.selectTriggerText, metrics === undefined ? undefined : { fontSize: metrics.fontSize, fontWeight: metrics.textWeight }, { color: ink.text }]}>
           {selectedLabel}
         </Text>
         {metrics === undefined
