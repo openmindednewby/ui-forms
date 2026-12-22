@@ -123,7 +123,7 @@ export interface ChipProps<T> {
   /** Resolved hint for this chip — localized by the consumer, or the built-in English default. */
   accessibilityHint: string;
   /**
-   * Web-only toggle state for a MULTI-select chip; `undefined` for single-select.
+   * Web-only toggle state of a BUTTON chip, single or multi-select; `undefined` for a radio chip.
    *
    * Why `aria-pressed` on a button and not `role="checkbox"`: react-native-web renders
    * `accessibilityRole="button"` as a real `<button>`, but ANY other role as a plain `<div>`.

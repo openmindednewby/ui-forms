@@ -206,9 +206,20 @@ describe('chipIdentity — testID and pressed state', () => {
     expect(chipIdentity(OPTION, false, cfg).ariaPressed).toBe(false);
   });
 
-  it('leaves a single-select chip without a pressed state — it is a choice, not a toggle', () => {
+  it('with a single-select button chip, marks it pressed exactly when it is picked', () => {
     const cfg = { prefix: 'roles', multiple: false };
-    expect(chipIdentity(OPTION, true, cfg).ariaPressed).toBeUndefined();
+
+    const states = [chipIdentity(OPTION, true, cfg).ariaPressed, chipIdentity(OPTION, false, cfg).ariaPressed];
+
+    expect(states).toEqual([true, false]);
+  });
+
+  it('with a single-select radio chip, leaves the pressed state off', () => {
+    const cfg = { prefix: 'roles', multiple: false, radio: true };
+
+    const identity = chipIdentity(OPTION, true, cfg);
+
+    expect(identity.ariaPressed).toBeUndefined();
   });
 });
 
@@ -230,9 +241,12 @@ describe('ChipSelector multi-select toggle semantics', () => {
     expect(screen.getByTestId('chip-selector-chip-b').getAttribute('aria-pressed')).toBe('false');
   });
 
-  it('leaves a SINGLE-select chip unpressed — it is a choice, not a toggle', () => {
+  it('with a SINGLE-select button group, marks the picked chip pressed and the others unpressed', () => {
     render(<ChipSelector options={OPTIONS} value="a" onChange={noop} />);
-    expect(screen.getByTestId('chip-selector-chip-a').getAttribute('aria-pressed')).toBeNull();
+
+    const states = ['a', 'b'].map((v) => screen.getByTestId(`chip-selector-chip-${v}`).getAttribute('aria-pressed'));
+
+    expect(states).toEqual(['true', 'false']);
   });
 
   it('keeps a multi chip keyboard-activatable', () => {
