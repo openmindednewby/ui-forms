@@ -20,7 +20,7 @@ export function chipIdentity<T>(
     // The English default is retained verbatim: erevna/katalogos assert the exact string
     // `Selects Red`. Consumers that localize pass `optionAccessibilityHint`.
     accessibilityHint: config.hint ?? `Selects ${option.label}`,
-    ariaPressed: config.multiple ? selected : undefined,
+    ariaPressed: isRadio ? undefined : selected,
     accessibilityRole: isRadio ? 'radio' : 'button',
     ariaChecked: isRadio ? selected : undefined,
   };
