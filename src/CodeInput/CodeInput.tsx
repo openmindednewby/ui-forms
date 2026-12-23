@@ -10,7 +10,6 @@ import { useCodeInput } from './useCodeInput';
 
 const DEFAULT_LENGTH = 6;
 const BOX_HEIGHT = 52;
-const BOX_MIN_WIDTH = 44;
 const BOX_FONT_SIZE = 22;
 const GAP = 6;
 const SEPARATOR_WIDTH = 10;
@@ -20,7 +19,7 @@ const HALF = 2;
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: GAP },
-  box: { flex: 1, minWidth: BOX_MIN_WIDTH, height: BOX_HEIGHT, padding: 0, textAlign: 'center', fontSize: BOX_FONT_SIZE, fontVariant: ['tabular-nums'] },
+  box: { flex: 1, minWidth: 0, height: BOX_HEIGHT, padding: 0, textAlign: 'center', fontSize: BOX_FONT_SIZE, fontVariant: ['tabular-nums'] },
   separator: { width: SEPARATOR_WIDTH, height: SEPARATOR_HEIGHT },
 });
 
