@@ -187,6 +187,8 @@ export type { Country } from './countries';
 
 export { IbanInput, BicInput, IbanRejection, BicRejection, IBAN_MAX_LENGTH, IBAN_REGISTERED_COUNTRY_COUNT, ibanLengthFor, validateIban, validateBic, draftIban, draftBic, groupInFours, ibanCounter, useBlurVerdict, rejectionMessage } from './IbanInput';
 export type { IbanInputProps, BicInputProps, IbanVerdict, BicVerdict, IbanDraft, BicDraft, BlurVerdict, IbanRejectionLabels, BicRejectionLabels } from './IbanInput';
+export { CodeInput, applyBackspace, applyEntry, digitsOf } from './CodeInput';
+export type { CodeInputProps, CodeEntry } from './CodeInput';
 
 export { ActionBar, actionBarPosition } from './FixBar/ActionBar';
 export type { ActionBarProps } from './FixBar/ActionBar';
