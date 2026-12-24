@@ -33,6 +33,7 @@ export function BicInput({ value, onChange, onVerdict, accessibilityLabel, acces
   const draft = useMemo(() => draftBic(value), [value]);
   const validate = useCallback(() => validateBic(value), [value]);
   const { verdict, onEdit, onLeave } = useBlurVerdict(validate);
+  const showsPlaceholder = draft.value === '' && placeholder !== undefined && placeholder !== '';
   const message = value === '' ? null : rejectionMessage(verdict?.rejection ?? null, BicRejection.None, rejectionLabels);
 
   const onChangeText = useCallback((text: string) => {
@@ -53,8 +54,8 @@ export function BicInput({ value, onChange, onVerdict, accessibilityLabel, acces
         <View style={g.field}>
           <Text aria-hidden style={[g.mono, g.layer]}>
             <Text style={g.hidden}>{draft.value}</Text>
-            <Text style={{ color: colors.textSecondary }}>{draft.ghost}</Text>
-            <Text style={[g.branch, { color: colors.textSecondary }]}>{draft.branchGhost}</Text>
+            <Text style={{ color: colors.textSecondary }}>{showsPlaceholder ? '' : draft.ghost}</Text>
+            <Text style={[g.branch, { color: colors.textSecondary }]}>{showsPlaceholder ? '' : draft.branchGhost}</Text>
           </Text>
           <TextInput
             accessibilityHint={accessibilityHint}
@@ -62,7 +63,7 @@ export function BicInput({ value, onChange, onVerdict, accessibilityLabel, acces
             autoCapitalize="characters"
             autoComplete="off"
             autoCorrect={false}
-            placeholder={draft.value === '' ? placeholder : undefined}
+            placeholder={showsPlaceholder ? placeholder : undefined}
             placeholderTextColor={colors.textSecondary}
             spellCheck={false}
             style={[g.mono, g.input, { color: colors.text }]}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.93.1
+
+- `BicInput`: an empty box with example text shows only the example; the `X` mask no longer draws over it. Without example text, or partly typed, the mask shows as before.
+
 ## 1.93.0
 
 - `MoneyField`: a decimal money box that keeps the amount as a string (never a float), 2 places by default or 4 for unit prices, cleans typed text (`draftMoney`) and pads on leave (`settleMoney`); right-aligned tabular figures; showcase story `MoneyFieldShowcase` (FINREG-BILLING-1 "Metered charges per tenant, user and lead", F1).
