@@ -189,6 +189,8 @@ export { IbanInput, BicInput, IbanRejection, BicRejection, IBAN_MAX_LENGTH, IBAN
 export type { IbanInputProps, BicInputProps, IbanVerdict, BicVerdict, IbanDraft, BicDraft, BlurVerdict, IbanRejectionLabels, BicRejectionLabels } from './IbanInput';
 export { CodeInput, applyBackspace, applyEntry, digitsOf } from './CodeInput';
 export type { CodeInputProps, CodeEntry } from './CodeInput';
+export { MoneyField, draftMoney, settleMoney } from './MoneyField';
+export type { MoneyFieldProps } from './MoneyField';
 
 export { ActionBar, actionBarPosition } from './FixBar/ActionBar';
 export type { ActionBarProps } from './FixBar/ActionBar';

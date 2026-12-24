@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.93.0
+
+- `MoneyField`: a decimal money box that keeps the amount as a string (never a float), 2 places by default or 4 for unit prices, cleans typed text (`draftMoney`) and pads on leave (`settleMoney`); right-aligned tabular figures; showcase story `MoneyFieldShowcase` (FINREG-BILLING-1 "Metered charges per tenant, user and lead", F1).
+
 ## 1.91.0
 
 - `CountryMultiField` `look={CountryListLook.Spaced}` (opt-in): a 16 px check box edged in the secondary text ink, 20 px between box and flag, 8 px row corners and a 44 px search box with a search icon before its text; rows stay 48 px. `listMaxHeight` sets the list's height (default 288). Without them nothing changes.
