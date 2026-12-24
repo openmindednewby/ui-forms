@@ -51,12 +51,12 @@ describe('SelectLookProvider phoneHeight', () => {
     expect(found).toEqual({ heights: all('44px'), tapAreas: 0 });
   });
 
-  it.each([[PHONE], [DESKTOP]])('with control at %i px, draws every control of the row at the 44 px touch height', (width) => {
+  it.each([[PHONE, '44px'], [DESKTOP, '32px']])('with control at %i px, draws every control of the row %s high', (width, height) => {
     renderRow(width, 'control');
 
     const found = heights();
 
-    expect(found).toEqual(all('44px'));
+    expect(found).toEqual(all(height));
   });
 
   it('with control set on an outer provider, a nested provider keeps it', () => {

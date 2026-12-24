@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { useWindowDimensions } from 'react-native';
 
+import { CONTROL_HEIGHT_PX } from '@dloizides/design-tokens';
 
 import { SelectControl } from '../SelectControl/SelectControl';
 import { SelectLookProvider, type SelectLook } from '../SelectControl/selectLook';
@@ -33,7 +34,7 @@ function renderPair(look: SelectLook, width: number): void {
 }
 
 describe('SearchSelect look', () => {
-  it.each([[DESKTOP, '44px'], [PHONE, '44px']])('under the field look at %i px, draws a %s box', (width, height) => {
+  it.each([[DESKTOP, `${CONTROL_HEIGHT_PX}px`], [PHONE, '44px']])('under the field look at %i px, draws a %s box', (width, height) => {
     renderPair('field', width);
 
     const box = boxOf('search');

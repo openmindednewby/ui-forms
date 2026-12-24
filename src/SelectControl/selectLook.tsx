@@ -7,16 +7,17 @@ import { CONTROL_HEIGHT_PX } from '@dloizides/design-tokens';
 import { PHONE_MAX_WIDTH } from '../SearchSelect/utils/searchSelectMotion';
 
 /**
- * Select look: `default` = kit box (touch-target floor, 14 px text, glyph chevron); `field` = 44 px touch-height box at every width, 13 px text, drawn chevron, one-line ellipsis; `chip` = content-width toolbar chip at `CONTROL_HEIGHT_PX`
+ * Select look: `default` = kit box (touch-target floor, 14 px text, glyph chevron); `field` = wide-screen box at the shared `CONTROL_HEIGHT_PX`
+ * (44 px on a phone), 13 px text, drawn chevron, one-line ellipsis; `chip` = content-width toolbar chip at `CONTROL_HEIGHT_PX`
  * (44 px on a phone), 13 px text, label and chevron side by side, for a picker sitting in a header or toolbar band.
  */
 export type SelectLook = 'default' | 'field' | 'chip';
 
-/** The box height on a phone: `tap` is 44 px; `control` is `CONTROL_HEIGHT_PX` inside a 44 px tap area. */
+/** The box height on a phone: `tap` is 44 px; `control` keeps a `field` box at 44 px and a `chip` at `CONTROL_HEIGHT_PX` inside a 44 px tap area. */
 export type SelectPhoneHeight = 'tap' | 'control';
 
+const FIELD_DESKTOP_HEIGHT = CONTROL_HEIGHT_PX;
 const FIELD_PHONE_HEIGHT = 44;
-const FIELD_DESKTOP_HEIGHT = FIELD_PHONE_HEIGHT;
 const FIELD_PAD_H = 10;
 const FIELD_FONT = 13;
 const FIELD_RADIUS = 8;
@@ -85,9 +86,10 @@ export function selectLookMetrics({ look, phoneHeight, borderColor, backgroundCo
   const isChip = look === 'chip';
   const keepsControl = phoneHeight === 'control';
   const desktopHeight = isChip ? CHIP_DESKTOP_HEIGHT : FIELD_DESKTOP_HEIGHT;
+  const height = isPhone && (!keepsControl || !isChip) ? FIELD_PHONE_HEIGHT : desktopHeight;
   return {
-    height: isPhone && !keepsControl ? FIELD_PHONE_HEIGHT : desktopHeight,
-    tapSlop: keepsControl ? phoneSlop(isPhone, desktopHeight) : undefined,
+    height,
+    tapSlop: keepsControl ? phoneSlop(isPhone, height) : undefined,
     paddingHorizontal: FIELD_PAD_H,
     paddingVertical: 0,
     fontSize: FIELD_FONT,
