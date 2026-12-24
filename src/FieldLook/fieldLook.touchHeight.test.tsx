@@ -29,12 +29,12 @@ function renderReasonAt(width: number): CSSStyleDeclaration {
 }
 
 describe('selectLookMetrics touch height', () => {
-  it('with the field look and a control phone height at 360 px, draws a 44 px box', () => {
+  it('with the field look and a control phone height at 360 px, draws the control box inside a 44 px tap area', () => {
     const width = PHONE;
 
     const metrics = selectLookMetrics(CONTROL, width);
 
-    expect(metrics?.height).toBe(44);
+    expect({ height: metrics?.height, tapBox: (metrics?.height ?? 0) + 2 * (metrics?.tapSlop ?? 0) }).toEqual({ height: CONTROL_HEIGHT_PX, tapBox: 44 });
   });
 
   it('with the field look and a control phone height at 1280 px, keeps the compact desktop box', () => {
@@ -47,8 +47,9 @@ describe('selectLookMetrics touch height', () => {
 });
 
 describe('FormField touch height', () => {
-  it.each([[PHONE, '44px'], [DESKTOP, `${CONTROL_HEIGHT_PX}px`]])('under the console field look at %i px, draws a single-line input %s tall', (width, height) => {
+  it.each([[PHONE], [DESKTOP]])('under the console field look at %i px, draws a single-line input at the control height', (width) => {
     const input = renderReasonAt(width);
+    const height = `${CONTROL_HEIGHT_PX}px`;
 
     const box = { height: input.height, minHeight: input.minHeight };
 

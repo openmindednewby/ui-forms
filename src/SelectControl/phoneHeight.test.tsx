@@ -51,12 +51,12 @@ describe('SelectLookProvider phoneHeight', () => {
     expect(found).toEqual({ heights: all('44px'), tapAreas: 0 });
   });
 
-  it.each([[PHONE, '44px'], [DESKTOP, '32px']])('with control at %i px, draws every control of the row %s high', (width, height) => {
+  it.each([[PHONE], [DESKTOP]])('with control at %i px, draws every control of the row 32 px high', (width) => {
     renderRow(width, 'control');
 
     const found = heights();
 
-    expect(found).toEqual(all(height));
+    expect(found).toEqual(all('32px'));
   });
 
   it('with control set on an outer provider, a nested provider keeps it', () => {
@@ -64,15 +64,15 @@ describe('SelectLookProvider phoneHeight', () => {
 
     const found = heights();
 
-    expect(found).toEqual(all('44px'));
+    expect(found).toEqual(all('32px'));
   });
 
-  it.each([['native'], ['text'], ['date']])('with control on a phone, wraps the %s control in a tap area with no extra padding', (id) => {
+  it.each([['native'], ['text'], ['date']])('with control on a phone, wraps the %s control in a 44 px tap area that takes 32 px of layout', (id) => {
     renderRow(PHONE, 'control');
 
     const area = getComputedStyle(screen.getByTestId(id).parentElement ?? document.body);
 
-    expect([area.paddingTop, area.paddingBottom, area.marginTop, area.marginBottom]).toEqual(['0px', '0px', '0px', '0px']);
+    expect([area.paddingTop, area.paddingBottom, area.marginTop, area.marginBottom]).toEqual(['6px', '6px', '-6px', '-6px']);
   });
 
   it.each([['native'], ['text'], ['date']])('with control on a phone, pressing the tap area beside the %s control focuses it', (id) => {
@@ -84,13 +84,14 @@ describe('SelectLookProvider phoneHeight', () => {
     expect(document.activeElement).toBe(control);
   });
 
-  it.each([['menu-trigger', 'menu-menu'], ['search', 'search-panel']])('with control on a phone, the %s trigger is tall enough to open %s with no extra tap layer', (id, list) => {
+  it.each([['menu-trigger', 'menu-menu'], ['search', 'search-panel']])('with control on a phone, pressing the tap area around %s opens %s', (id, list) => {
     renderRow(PHONE, 'control');
-    const trigger = screen.getByTestId(id);
+    const area = screen.getByTestId(id).querySelector('[data-testid="control-tap-area"]') ?? document.body;
+    const edges = [getComputedStyle(area).top, getComputedStyle(area).bottom];
 
-    fireEvent.click(trigger);
+    fireEvent.click(area);
 
-    expect({ layers: trigger.querySelectorAll('[data-testid="control-tap-area"]').length, lists: screen.queryAllByTestId(list).length }).toEqual({ layers: 0, lists: 1 });
+    expect({ edges, lists: screen.queryAllByTestId(list).length }).toEqual({ edges: ['-7px', '-7px'], lists: 1 });
   });
 
   it('with control, a text input in a row keeps the width share its style asks for', () => {
