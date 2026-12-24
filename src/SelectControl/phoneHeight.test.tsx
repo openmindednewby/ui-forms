@@ -51,12 +51,12 @@ describe('SelectLookProvider phoneHeight', () => {
     expect(found).toEqual({ heights: all('44px'), tapAreas: 0 });
   });
 
-  it.each([[PHONE], [DESKTOP]])('with control at %i px, draws every control of the row 32 px high', (width) => {
+  it.each([[PHONE], [DESKTOP]])('with control at %i px, draws every control of the row at the 44 px touch height', (width) => {
     renderRow(width, 'control');
 
     const found = heights();
 
-    expect(found).toEqual(all('32px'));
+    expect(found).toEqual(all('44px'));
   });
 
   it('with control set on an outer provider, a nested provider keeps it', () => {
@@ -64,15 +64,15 @@ describe('SelectLookProvider phoneHeight', () => {
 
     const found = heights();
 
-    expect(found).toEqual(all('32px'));
+    expect(found).toEqual(all('44px'));
   });
 
-  it.each([['native'], ['text'], ['date']])('with control on a phone, wraps the %s control in a 44 px tap area that takes 32 px of layout', (id) => {
+  it.each([['native'], ['text'], ['date']])('with control on a phone, wraps the %s control in a tap area with no extra padding', (id) => {
     renderRow(PHONE, 'control');
 
     const area = getComputedStyle(screen.getByTestId(id).parentElement ?? document.body);
 
-    expect([area.paddingTop, area.paddingBottom, area.marginTop, area.marginBottom]).toEqual(['6px', '6px', '-6px', '-6px']);
+    expect([area.paddingTop, area.paddingBottom, area.marginTop, area.marginBottom]).toEqual(['0px', '0px', '0px', '0px']);
   });
 
   it.each([['native'], ['text'], ['date']])('with control on a phone, pressing the tap area beside the %s control focuses it', (id) => {
@@ -84,14 +84,13 @@ describe('SelectLookProvider phoneHeight', () => {
     expect(document.activeElement).toBe(control);
   });
 
-  it.each([['menu-trigger', 'menu-menu'], ['search', 'search-panel']])('with control on a phone, pressing the tap area around %s opens %s', (id, list) => {
+  it.each([['menu-trigger', 'menu-menu'], ['search', 'search-panel']])('with control on a phone, the %s trigger is tall enough to open %s with no extra tap layer', (id, list) => {
     renderRow(PHONE, 'control');
-    const area = screen.getByTestId(id).querySelector('[data-testid="control-tap-area"]') ?? document.body;
-    const edges = [getComputedStyle(area).top, getComputedStyle(area).bottom];
+    const trigger = screen.getByTestId(id);
 
-    fireEvent.click(area);
+    fireEvent.click(trigger);
 
-    expect({ edges, lists: screen.queryAllByTestId(list).length }).toEqual({ edges: ['-7px', '-7px'], lists: 1 });
+    expect({ layers: trigger.querySelectorAll('[data-testid="control-tap-area"]').length, lists: screen.queryAllByTestId(list).length }).toEqual({ layers: 0, lists: 1 });
   });
 
   it('with control, a text input in a row keeps the width share its style asks for', () => {
