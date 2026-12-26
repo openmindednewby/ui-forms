@@ -1,8 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 import { useDatePickerConfig } from '../../DatePicker/hooks/useDatePickerConfig';
 import { useIncompleteFlag } from '../../DatePicker/hooks/useIncompleteFlag';
-import { isWithinBounds, parseIso } from '../../DatePicker/utils/isoDate';
+import { useOutsideChange } from '../../DatePicker/hooks/useOutsideChange';
+import { TypedOutcome } from '../../DatePicker/utils/TypedOutcome';
+import { parseIso } from '../../DatePicker/utils/isoDate';
+import { readTyped, type ReadDate } from '../../DatePicker/utils/readTyped';
 
 import type { DateFieldProps } from '../types';
 
@@ -12,77 +15,90 @@ const DATE_LENGTH = 'YYYY-MM-DD'.length;
 interface Draft {
   text: string;
   valueThen: string;
+  partMissing: boolean;
 }
 
 export interface DraftDateArgs {
   fieldProps: DateFieldProps;
   withTime: boolean;
   onError?: (message: string | undefined) => void;
+  /** Runs after a value from outside replaced the held text. */
+  onDropped?: () => void;
 }
 
 export interface DraftDate {
   text: string;
   /** Takes the typed text; `partMissing` when the browser says a part of the date is still empty. */
   onText: (next: string, partMissing?: boolean) => void;
-  /** Checks the text when the field is left or submitted; false when it is not a usable date. */
-  settle: (partMissing?: boolean) => boolean;
+  /** Reads the held text under the bounds of now when the field is left or submitted. */
+  settle: (partMissing?: boolean) => TypedOutcome;
 }
 
-function isCompleteDate(text: string, withTime: boolean): boolean {
+function completeDate(text: string, withTime: boolean): string | null {
   const time = text.slice(DATE_LENGTH);
-  return parseIso(text.slice(0, DATE_LENGTH)) !== null && (withTime ? TIME_TEXT.test(time) : time === '');
+  const isComplete = parseIso(text.slice(0, DATE_LENGTH)) !== null && (withTime ? TIME_TEXT.test(time) : time === '');
+  return isComplete ? text : null;
 }
 
 /** Holds an unfinished ISO date on screen and passes on only empty text or a complete, in-bounds date. */
-export function useDraftDate({ fieldProps, withTime, onError }: DraftDateArgs): DraftDate {
+export function useDraftDate({ fieldProps, withTime, onError, onDropped }: DraftDateArgs): DraftDate {
   const { value, onChange, onIncompleteChange, min, max } = fieldProps;
   const flagIncomplete = useIncompleteFlag(onIncompleteChange);
   const { labels } = useDatePickerConfig();
   const [draft, setDraft] = useState<Draft | null>(null);
-  const outdated = draft !== null && draft.valueThen !== value;
-  const text = draft === null || outdated ? value : draft.text;
+  const held = draft !== null && draft.valueThen === value ? draft : null;
+  const text = held?.text ?? value;
 
-  useEffect(() => {
-    if (!outdated) return;
+  const read = (typed: string, partMissing: boolean): ReadDate =>
+    partMissing
+      ? { iso: null, message: labels.invalidDate, complete: false }
+      : readTyped(typed, { parse: (raw) => completeDate(raw, withTime), bounds: { min, max }, invalidDate: labels.invalidDate, outOfRange: labels.outOfRange });
+
+  const release = (): void => {
     setDraft(null);
     onError?.(undefined);
     flagIncomplete(false);
-  }, [outdated, onError, flagIncomplete]);
-
-  const verdict = (typed: string, partMissing: boolean): string | undefined => {
-    if (partMissing) return labels.invalidDate;
-    if (typed === '') return undefined;
-    if (!isCompleteDate(typed, withTime)) return labels.invalidDate;
-    return isWithinBounds(typed, min, max) ? undefined : labels.outOfRange;
-  };
-
-  const hold = (typed: string): void => {
-    setDraft({ text: typed, valueThen: value });
-    flagIncomplete(true);
   };
 
   const onText = (next: string, partMissing = false): void => {
-    const typed = next.trim();
-    if (verdict(typed, partMissing) !== undefined) {
-      hold(next);
+    const { iso } = read(next, partMissing);
+    if (iso === null) {
+      setDraft({ text: next, valueThen: value, partMissing });
+      flagIncomplete(true);
       return;
     }
-    setDraft(null);
-    onError?.(undefined);
-    flagIncomplete(false);
-    onChange(typed);
+    release();
+    onChange(iso);
   };
 
-  const settle = (partMissing = false): boolean => {
-    if (draft === null && !partMissing) return true;
-    const message = verdict(text.trim(), partMissing);
-    if (message === undefined) onText(text);
-    else {
-      if (draft === null) hold('');
+  const settle = (partMissing = false): TypedOutcome => {
+    if (held === null && !partMissing) return TypedOutcome.Ready;
+    const { iso, message } = read(text, partMissing);
+    if (iso === null) {
+      onText(held?.text ?? '', partMissing);
       onError?.(message);
+      return TypedOutcome.Refused;
     }
-    return message === undefined;
+    if (iso === value) {
+      release();
+      return TypedOutcome.Ready;
+    }
+    onText(text);
+    return TypedOutcome.Expanded;
   };
+
+  useOutsideChange({
+    value,
+    bounds: { min, max },
+    onValue: () => {
+      if (draft === null) return;
+      release();
+      onDropped?.();
+    },
+    onBounds: () => {
+      if (held !== null && read(held.text, held.partMissing).iso !== null) onText(held.text);
+    },
+  });
 
   return { text, onText, settle };
 }

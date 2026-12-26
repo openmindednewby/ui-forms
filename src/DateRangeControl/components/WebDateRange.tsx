@@ -72,9 +72,15 @@ export function WebDateRange({ value, onChange, onSubmit, fromLabel, toLabel, hi
   const [toError, setToError] = useState<string | undefined>(undefined);
   const anchorRef = useRef<View>(null);
   const fromRef = useRef<HTMLInputElement>(null);
-  const from = useTypedDate({ value: value.from, onChange: (next) => onChange({ from: next, to: value.to }), bounds: { max: orNone(value.to) }, format: formatShort, onError: setFromError, rangeMessage: labels.rangeOrder, editOnType: true });
-  const to = useTypedDate({ value: value.to, onChange: (next) => onChange({ from: value.from, to: next }), bounds: { min: orNone(value.from) }, format: formatShort, onError: setToError, rangeMessage: labels.rangeOrder, editOnType: true });
-  const submitTyped = useSubmitTyped(onSubmit);
+  const latest = useRef(value);
+  latest.current = value;
+  const changeSide = (side: Partial<DateRangeValue>): void => {
+    latest.current = { ...latest.current, ...side };
+    onChange(latest.current);
+  };
+  const from = useTypedDate({ value: value.from, onChange: (next) => changeSide({ from: next }), bounds: { max: orNone(value.to) }, format: formatShort, onError: setFromError, rangeMessage: labels.rangeOrder, editOnType: true });
+  const to = useTypedDate({ value: value.to, onChange: (next) => changeSide({ to: next }), bounds: { min: orNone(value.from) }, format: formatShort, onError: setToError, rangeMessage: labels.rangeOrder, editOnType: true });
+  const submitTyped = useSubmitTyped(() => [from.settle(), to.settle()], onSubmit);
   const focus = focusBind as unknown as FocusHandlers;
   const webA11y = webFieldA11y({ describedById: context.describedById, hasError: context.hasError });
 
@@ -90,7 +96,7 @@ export function WebDateRange({ value, onChange, onSubmit, fromLabel, toLabel, hi
     }
     if (event.key !== 'Enter' || onSubmit === undefined) return;
     event.preventDefault();
-    submitTyped([from.settle(), to.settle()]);
+    submitTyped();
   };
   const segment = (side: RangeSide, typed: TypedDate): React.ReactElement => {
     const edit = typedEditBind(typed);

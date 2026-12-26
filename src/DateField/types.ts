@@ -27,4 +27,6 @@ export interface DateInputProps {
   fieldProps: DateFieldProps;
   /** The context `Field` hands its render-prop child. */
   context: FieldChildContext;
+  /** Gets the error of a refused date, or `undefined` once it is put right; without it the control draws the error itself. */
+  onTypedError?: (message: string | undefined) => void;
 }

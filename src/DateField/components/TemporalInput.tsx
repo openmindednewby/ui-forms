@@ -5,6 +5,7 @@ import { Platform } from 'react-native';
 import { DatePickerInput } from './DatePickerInput';
 import { WebDateInput } from './WebDateInput';
 import { ThemedTextInput } from '../../ThemedTextInput/ThemedTextInput';
+import { useSubmitTyped } from '../../DatePicker/hooks/useSubmitTyped';
 import { useDraftDate } from '../hooks/useDraftDate';
 
 import type { FieldChildContext } from '../../Field/Field';
@@ -29,9 +30,7 @@ export function TemporalInput({ fieldProps, context, webInputType, onTypedError 
 
 function NativeDateInput({ fieldProps, context, webInputType, onTypedError }: TemporalInputProps): React.ReactElement {
   const draft = useDraftDate({ fieldProps, withTime: webInputType !== DATE_TYPE, onError: onTypedError });
-  const submit = (): void => {
-    if (draft.settle()) fieldProps.onSubmit?.();
-  };
+  const submit = useSubmitTyped(() => [draft.settle()], fieldProps.onSubmit);
   return (
     <ThemedTextInput
       accessibilityHint={fieldProps.accessibilityHint}
