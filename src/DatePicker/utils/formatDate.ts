@@ -2,8 +2,6 @@ import { DatePart } from './DatePart';
 import { isValidParts, parseIso, toIso } from './isoDate';
 
 const SAMPLE_UTC = Date.UTC(2027, 5, 12);
-const TWO_DIGIT_YEAR = 100;
-const CENTURY = 2000;
 const PART_COUNT = 3;
 const PAD = 2;
 const MONDAY = 1;
@@ -65,7 +63,7 @@ export function formatTyped(iso: string, locale?: string): string {
   return typedOrder(locale).map((part) => text[part]).join('/');
 }
 
-/** Reads a typed date (`YYYY-MM-DD` or the locale's numeric order) as `YYYY-MM-DD`, else `null`. */
+/** Reads a typed date (`YYYY-MM-DD` or the locale's numeric order, year in four digits) as `YYYY-MM-DD`, else `null`. */
 export function parseTyped(text: string, locale?: string): string | null {
   const trimmed = text.trim();
   if (ISO_LIKE.test(trimmed)) {
@@ -77,7 +75,6 @@ export function parseTyped(text: string, locale?: string): string | null {
   if (numbers.length !== PART_COUNT) return null;
   const order = typedOrder(locale);
   const read = (part: DatePart): number => numbers[order.indexOf(part)] ?? 0;
-  const rawYear = read(DatePart.Year);
-  const parts = { year: rawYear < TWO_DIGIT_YEAR ? CENTURY + rawYear : rawYear, month: read(DatePart.Month), day: read(DatePart.Day) };
+  const parts = { year: read(DatePart.Year), month: read(DatePart.Month), day: read(DatePart.Day) };
   return isValidParts(parts) ? toIso(parts) : null;
 }

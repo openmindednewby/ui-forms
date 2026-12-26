@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.94.1
+
+- `DateField`, `DateInput`, `DateTimeField` and `DateRangeControl` pass on only a complete date with a year of four real digits (1000 or later). Deleting a digit of the year no longer passes on `0202-03-20`, and typing 2027 no longer passes on 2002 and 2020 on the way. The field keeps its `invalidDate` error; clearing it completely still passes on `''`.
+- Changed: a two-digit year (`12/06/27`) is unfinished now, no longer read as 2027.
+- `DateTimeField` (web) and both fields off the web keep an unfinished date on screen instead of passing it on or emptying the value, show `invalidDate` or `outOfRange` when left, and do not submit it on Enter.
+- `onIncompleteChange` (opt-in) on the date fields: true while the typed text is no usable date, so a form can refuse to save.
+
 ## 1.94.0
 
 - `StepperRail`: a vertical list of numbered steps; long labels wrap, every row is at least 44 px high, the current step carries a side bar.

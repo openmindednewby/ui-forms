@@ -40,14 +40,14 @@ export const anchorStyles = StyleSheet.create({ wrap: { position: 'relative', wi
 
 /** A typeable date with a calendar button; the calendar opens as a sheet on a phone and a dropdown on desktop. */
 export function DatePickerInput({ fieldProps, context, onTypedError }: DatePickerInputProps): React.ReactElement {
-  const { label, value, onChange, onSubmit, accessibilityHint, testID, required, disabled = false, min, max } = fieldProps;
+  const { label, value, onChange, onSubmit, accessibilityHint, testID, required, disabled = false, min, max, onIncompleteChange } = fieldProps;
   const { labels, display, locale } = useDatePickerConfig();
   const phone = useIsPhone();
   const [open, setOpen] = useState(false);
   const anchorRef = useRef<View>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const bounds = { min, max };
-  const typed = useTypedDate({ value, onChange, bounds, format: displayFormatter(display), onError: onTypedError, editOnType: true });
+  const typed = useTypedDate({ value, onChange, bounds, format: displayFormatter(display), onError: onTypedError, onIncompleteChange, editOnType: true });
   const edit = typedEditBind(typed);
   const { style, focusBind, hoverBind } = useThemedInput({ hasError: context.hasError, editable: !disabled });
   const metrics = useSelectLookMetrics();
@@ -59,6 +59,7 @@ export function DatePickerInput({ fieldProps, context, onTypedError }: DatePicke
   useReturnFocus(open, inputRef);
   const commit = (iso: string): void => {
     onTypedError?.(undefined);
+    onIncompleteChange?.(false);
     onChange(iso);
     close();
   };

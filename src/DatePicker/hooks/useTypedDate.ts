@@ -12,6 +12,8 @@ export interface TypedDateArgs {
   bounds: DateBounds;
   format: (iso: string, locale?: string) => string;
   onError?: (message: string | undefined) => void;
+  /** True while the typed text was not emitted because it is no usable date. */
+  onIncompleteChange?: (incomplete: boolean) => void;
   /** Replaces the out-of-bounds error, e.g. a range end order message. */
   rangeMessage?: string;
   /** Keeps the locale display on focus until the user edits (`onEdit` or typing). */
@@ -30,7 +32,7 @@ export interface TypedDate {
 }
 
 /** A typeable date: shows the locale display at rest, the numeric form while editing, emits only valid in-bounds dates. */
-export function useTypedDate({ value, onChange, bounds, format, onError, rangeMessage, editOnType = false }: TypedDateArgs): TypedDate {
+export function useTypedDate({ value, onChange, bounds, format, onError, onIncompleteChange, rangeMessage, editOnType = false }: TypedDateArgs): TypedDate {
   const { labels, locale } = useDatePickerConfig();
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState('');
@@ -60,12 +62,14 @@ export function useTypedDate({ value, onChange, bounds, format, onError, rangeMe
     setText(next);
     if (next.trim() === '') {
       onError?.(undefined);
+      onIncompleteChange?.(false);
       onChange('');
       return;
     }
     const parsed = parseTyped(next, locale);
-    if (parsed === null) return;
     const message = verdict(next);
+    onIncompleteChange?.(message !== undefined);
+    if (parsed === null) return;
     onError?.(message);
     if (message === undefined) onChange(parsed);
   };

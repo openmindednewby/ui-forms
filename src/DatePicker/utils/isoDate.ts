@@ -9,6 +9,7 @@ const MONTHS_IN_YEAR = 12;
 const DAYS_IN_WEEK = 7;
 const PAD = 2;
 const YEAR_PAD = 4;
+const FIRST_FOUR_DIGIT_YEAR = 1000;
 const SUNDAY = 0;
 const MONDAY = 1;
 const MS_PER_DAY = 86_400_000;
@@ -21,7 +22,7 @@ export function daysInMonth(year: number, month: number): number {
 
 export function isValidParts({ year, month, day }: DayParts): boolean {
   const inMonth = month >= 1 && month <= MONTHS_IN_YEAR;
-  return Number.isInteger(year) && year > 0 && inMonth && Number.isInteger(day) && day >= 1 && day <= daysInMonth(year, month);
+  return Number.isInteger(year) && year >= FIRST_FOUR_DIGIT_YEAR && inMonth && Number.isInteger(day) && day >= 1 && day <= daysInMonth(year, month);
 }
 
 export function parseIso(value: string): DayParts | null {
