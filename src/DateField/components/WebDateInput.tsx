@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 
 import { StyleSheet, type TextStyle } from 'react-native';
 
@@ -7,6 +7,7 @@ import { controlStyles } from '../../controls/controlStyles';
 import { lookInputBox, useSelectLookMetrics } from '../../SelectControl/selectLook';
 import { useThemedInput } from '../../useThemedInput/useThemedInput';
 import { webFieldA11y } from '../../webFieldA11y/webFieldA11y';
+import { useSubmitTyped } from '../../DatePicker/hooks/useSubmitTyped';
 import { useDraftDate } from '../hooks/useDraftDate';
 
 import type { FieldChildContext } from '../../Field/Field';
@@ -47,8 +48,13 @@ export function buildNativeInputStyle(themed: TextStyle, look?: TextStyle): Reac
 
 /** A real DOM input: react-native-web's `TextInput` discards a `type` prop, so it cannot open a calendar. */
 export function WebDateInput({ fieldProps, context, webInputType, onTypedError }: WebDateInputProps): React.ReactElement {
-  const { label, onSubmit, accessibilityHint, testID, required, disabled = false, min, max } = fieldProps;
-  const draft = useDraftDate({ fieldProps, withTime: true, onError: onTypedError });
+  const { label, value, onSubmit, accessibilityHint, testID, required, disabled = false, min, max } = fieldProps;
+  const inputRef = useRef<HTMLInputElement>(null);
+  const clearLeftoverParts = (): void => {
+    if (value === '' && inputRef.current !== null) inputRef.current.value = '';
+  };
+  const draft = useDraftDate({ fieldProps, withTime: true, onError: onTypedError, onDropped: clearLeftoverParts });
+  const submitTyped = useSubmitTyped(() => [draft.settle(inputRef.current?.validity.badInput)], onSubmit);
   const { style, focusBind, hoverBind } = useThemedInput({ hasError: context.hasError, editable: !disabled });
   const metrics = useSelectLookMetrics();
   const look = lookInputBox(metrics);
@@ -72,7 +78,7 @@ export function WebDateInput({ fieldProps, context, webInputType, onTypedError }
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>): void => {
     if (event.key !== 'Enter' || onSubmit === undefined) return;
     event.preventDefault();
-    if (draft.settle(isPartMissing(event))) onSubmit();
+    submitTyped();
   };
 
   return (
@@ -81,6 +87,7 @@ export function WebDateInput({ fieldProps, context, webInputType, onTypedError }
       {...(webA11y as React.InputHTMLAttributes<HTMLInputElement>)}
       {...(hoverBind as React.InputHTMLAttributes<HTMLInputElement>)}
       {...(focusBind as unknown as React.InputHTMLAttributes<HTMLInputElement>)}
+      ref={inputRef}
       aria-label={label}
       data-testid={testID}
       disabled={disabled}
