@@ -16,6 +16,8 @@ export interface DateFieldProps {
   disabled?: boolean;
   min?: string;
   max?: string;
+  /** True while the typed text is no usable date (a part missing, a year below 1000, out of bounds), so `onChange` did not get it. */
+  onIncompleteChange?: (incomplete: boolean) => void;
 }
 
 export type DateTimeFieldProps = DateFieldProps;
