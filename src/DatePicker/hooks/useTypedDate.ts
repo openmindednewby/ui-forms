@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { useDatePickerConfig } from './useDatePickerConfig';
 import { useIncompleteFlag } from './useIncompleteFlag';
@@ -19,6 +19,8 @@ export interface TypedDateArgs {
   onIncompleteChange?: (incomplete: boolean) => void;
   /** Replaces the out-of-bounds error, e.g. a range end order message. */
   rangeMessage?: string;
+  /** True when the bounds just changed from outside, e.g. a range its form cleared: the typed text is dropped, not passed on. */
+  areBoundsFromOutside?: () => boolean;
   /** Keeps the locale display on focus until the user edits (`onEdit` or typing). */
   editOnType?: boolean;
 }
@@ -37,12 +39,13 @@ export interface TypedDate {
 }
 
 /** A typeable date: shows the locale display at rest, the numeric form while editing, emits only valid in-bounds dates. */
-export function useTypedDate({ value, onChange, bounds, format, onError, onIncompleteChange, rangeMessage, editOnType = false }: TypedDateArgs): TypedDate {
+export function useTypedDate({ value, onChange, bounds, format, onError, onIncompleteChange, rangeMessage, areBoundsFromOutside, editOnType = false }: TypedDateArgs): TypedDate {
   const { labels, locale } = useDatePickerConfig();
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState('');
   const flagIncomplete = useIncompleteFlag(onIncompleteChange);
   const focused = useRef(false);
+  const passedOn = useRef<string | null>(null);
 
   const read = (typed: string): ReadDate =>
     readTyped(typed, { parse: (raw) => parseTyped(raw, locale), bounds, invalidDate: labels.invalidDate, outOfRange: rangeMessage ?? labels.outOfRange });
@@ -77,6 +80,7 @@ export function useTypedDate({ value, onChange, bounds, format, onError, onIncom
       return TypedOutcome.Refused;
     }
     if (iso !== value) {
+      if (passedOn.current === iso) return TypedOutcome.Expanded;
       onText(settled);
       setEditing(focused.current);
       return TypedOutcome.Expanded;
@@ -86,6 +90,9 @@ export function useTypedDate({ value, onChange, bounds, format, onError, onIncom
     return TypedOutcome.Ready;
   };
 
+  useEffect(() => {
+    passedOn.current = null;
+  });
   useOutsideChange({
     value,
     bounds,
@@ -93,8 +100,13 @@ export function useTypedDate({ value, onChange, bounds, format, onError, onIncom
       if (editing && read(text).iso !== value) reset();
     },
     onBounds: () => {
+      if (editing && areBoundsFromOutside?.() === true) {
+        reset();
+        return;
+      }
       const { iso } = read(text);
       if (!editing || iso === null || iso === value) return;
+      passedOn.current = iso;
       onText(text);
       setEditing(focused.current);
     },
