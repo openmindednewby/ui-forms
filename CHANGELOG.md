@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.94.0
+
+- `StepperRail`: a vertical list of numbered steps; long labels wrap, every row is at least 44 px high, the current step carries a side bar.
+- `StepperNumbers`: a sideways-scrolling row of step numbers, each at least 44 by 44 px, that brings the current one to the middle.
+- Both take `steps` with a `state` of `done`, `todo`, `skipped`, `disabled` or `late`; each state has its own sign (tick, plain number, `»`, `–`, `!`) and its `stateLabel` in the accessible name. A disabled step cannot be pressed. Showcase story `StepperProgressShowcase`.
+
 ## 1.93.1
 
 - `BicInput`: an empty box with example text shows only the example; the `X` mask no longer draws over it. Without example text, or partly typed, the mask shows as before.

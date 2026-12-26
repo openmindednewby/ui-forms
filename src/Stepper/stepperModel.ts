@@ -4,6 +4,22 @@ export interface StepperStep<TKey extends string | number = string> {
   label: string;
 }
 
+export type StepperProgressState = 'done' | 'todo' | 'skipped' | 'disabled' | 'late';
+
+export interface StepperProgressStep<TKey extends string | number = string> extends StepperStep<TKey> {
+  number: number;
+  state: StepperProgressState;
+  stateLabel: string;
+}
+
+export interface StepperProgressProps<TKey extends string | number = string> {
+  steps: readonly StepperProgressStep<TKey>[];
+  current: TKey;
+  onStep: (key: TKey) => void;
+  stepHint: string;
+  testID: string;
+}
+
 export interface StepNeighbours<TKey extends string | number = string> {
   previous: StepperStep<TKey> | null;
   next: StepperStep<TKey> | null;
