@@ -147,7 +147,11 @@ export type { StepperTabsProps } from './Stepper/StepperTabs';
 export { StepperNav } from './Stepper/StepperNav';
 export type { StepperNavProps, StepperNavLabels } from './Stepper/StepperNav';
 export { resolveStepNeighbours } from './Stepper/stepperModel';
-export type { StepperStep, StepNeighbours } from './Stepper/stepperModel';
+export type { StepperProgressState, StepperProgressStep, StepperStep, StepNeighbours } from './Stepper/stepperModel';
+export { StepperRail } from './Stepper/StepperRail';
+export type { StepperRailProps } from './Stepper/StepperRail';
+export { StepperNumbers } from './Stepper/StepperNumbers';
+export type { StepperNumbersProps } from './Stepper/StepperNumbers';
 
 export { FormStatusLine } from './FormStatusLine/FormStatusLine';
 export type { FormStatusLineProps } from './FormStatusLine/FormStatusLine';
