@@ -54,7 +54,7 @@ export function WebDateInput({ fieldProps, context, webInputType, onTypedError }
     if (value === '' && inputRef.current !== null) inputRef.current.value = '';
   };
   const draft = useDraftDate({ fieldProps, withTime: true, onError: onTypedError, onDropped: clearLeftoverParts });
-  const submitTyped = useSubmitTyped(() => [draft.settle(inputRef.current?.validity.badInput)], onSubmit);
+  const submitTyped = useSubmitTyped({ settle: () => [draft.settle(inputRef.current?.validity.badInput)], value, onSubmit });
   const { style, focusBind, hoverBind } = useThemedInput({ hasError: context.hasError, editable: !disabled });
   const metrics = useSelectLookMetrics();
   const look = lookInputBox(metrics);

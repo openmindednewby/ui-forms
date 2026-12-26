@@ -49,7 +49,7 @@ export function DatePickerInput({ fieldProps, context, onTypedError }: DatePicke
   const inputRef = useRef<HTMLInputElement>(null);
   const bounds = { min, max };
   const typed = useTypedDate({ value, onChange, bounds, format: displayFormatter(display), onError: onTypedError, onIncompleteChange, editOnType: true });
-  const submitTyped = useSubmitTyped(() => [typed.settle()], onSubmit);
+  const submitTyped = useSubmitTyped({ settle: () => [typed.settle()], value, onSubmit });
   const edit = typedEditBind(typed);
   const { style, focusBind, hoverBind } = useThemedInput({ hasError: context.hasError, editable: !disabled });
   const metrics = useSelectLookMetrics();

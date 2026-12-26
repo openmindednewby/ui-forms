@@ -74,16 +74,25 @@ export function WebDateRange({ value, onChange, onSubmit, fromLabel, toLabel, hi
   const fromRef = useRef<HTMLInputElement>(null);
   const latest = useRef(value);
   latest.current = value;
+  const sent = useRef<DateRangeValue | null>(null);
+  const send = (range: DateRangeValue): void => {
+    sent.current = range;
+    onChange(range);
+  };
   const changeSide = (side: Partial<DateRangeValue>): void => {
     latest.current = { ...latest.current, ...side };
-    onChange(latest.current);
+    send(latest.current);
   };
-  const from = useTypedDate({ value: value.from, onChange: (next) => changeSide({ from: next }), bounds: { max: orNone(value.to) }, format: formatShort, onError: setFromError, rangeMessage: labels.rangeOrder, editOnType: true });
-  const to = useTypedDate({ value: value.to, onChange: (next) => changeSide({ to: next }), bounds: { min: orNone(value.from) }, format: formatShort, onError: setToError, rangeMessage: labels.rangeOrder, editOnType: true });
-  const submitTyped = useSubmitTyped(() => [from.settle(), to.settle()], onSubmit);
+  const isOutsideRange = (): boolean => sent.current?.from !== value.from || sent.current.to !== value.to;
+  const from = useTypedDate({ value: value.from, onChange: (next) => changeSide({ from: next }), bounds: { max: orNone(value.to) }, format: formatShort, onError: setFromError, areBoundsFromOutside: isOutsideRange, rangeMessage: labels.rangeOrder, editOnType: true });
+  const to = useTypedDate({ value: value.to, onChange: (next) => changeSide({ to: next }), bounds: { min: orNone(value.from) }, format: formatShort, onError: setToError, areBoundsFromOutside: isOutsideRange, rangeMessage: labels.rangeOrder, editOnType: true });
+  const submitTyped = useSubmitTyped({ settle: () => [from.settle(), to.settle()], value: `${value.from}/${value.to}`, onSubmit });
   const focus = focusBind as unknown as FocusHandlers;
   const webA11y = webFieldA11y({ describedById: context.describedById, hasError: context.hasError });
 
+  useEffect(() => {
+    if (isOutsideRange()) sent.current = null;
+  });
   useEffect(() => onTypedError(fromError ?? toError), [fromError, toError, onTypedError]);
 
   const close = useCallback(() => setOpen(false), []);
@@ -152,7 +161,7 @@ export function WebDateRange({ value, onChange, onSubmit, fromLabel, toLabel, hi
             onApply={(range) => {
               from.reset();
               to.reset();
-              onChange(range);
+              send(range);
               close();
             }}
             onCancel={close}

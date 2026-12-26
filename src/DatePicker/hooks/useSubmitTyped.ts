@@ -2,24 +2,28 @@ import { useEffect, useRef, useState } from 'react';
 
 import { TypedOutcome } from '../utils/TypedOutcome';
 
-const MAX_WAITS = 3;
+export interface SubmitTypedArgs {
+  settle: () => TypedOutcome[];
+  /** What the form holds now; a date passed on counts as taken once this changes. */
+  value: string;
+  onSubmit?: () => void;
+}
 
-/** Submits once no typed date is refused; a date passed on just now is first given to the form, so it never submits the old one. */
-export function useSubmitTyped(settle: () => TypedOutcome[], onSubmit?: () => void): () => void {
-  const latest = useRef({ settle, onSubmit });
-  latest.current = { settle, onSubmit };
-  const [waits, setWaits] = useState(0);
-  const run = useRef((waited: number): void => {
-    const outcomes = latest.current.settle();
-    if (outcomes.includes(TypedOutcome.Expanded) && waited < MAX_WAITS) {
-      setWaits(waited + 1);
-      return;
-    }
-    setWaits(0);
-    if (!outcomes.includes(TypedOutcome.Refused)) latest.current.onSubmit?.();
+/** Submits once every typed date is the one the form holds; a date passed on that the form never takes is not submitted. */
+export function useSubmitTyped(args: SubmitTypedArgs): () => void {
+  const latest = useRef(args);
+  latest.current = args;
+  const [valueBefore, setValueBefore] = useState<string | null>(null);
+  const run = useRef((): void => {
+    const { settle, value, onSubmit } = latest.current;
+    const outcomes = settle();
+    setValueBefore(outcomes.includes(TypedOutcome.Expanded) ? value : null);
+    if (outcomes.every((outcome) => outcome === TypedOutcome.Ready)) onSubmit?.();
   });
   useEffect(() => {
-    if (waits > 0) run.current(waits);
-  }, [waits]);
-  return () => run.current(0);
+    if (valueBefore === null) return;
+    if (latest.current.value === valueBefore) setValueBefore(null);
+    else run.current();
+  }, [valueBefore]);
+  return () => run.current();
 }

@@ -30,7 +30,7 @@ export function TemporalInput({ fieldProps, context, webInputType, onTypedError 
 
 function NativeDateInput({ fieldProps, context, webInputType, onTypedError }: TemporalInputProps): React.ReactElement {
   const draft = useDraftDate({ fieldProps, withTime: webInputType !== DATE_TYPE, onError: onTypedError });
-  const submit = useSubmitTyped(() => [draft.settle()], fieldProps.onSubmit);
+  const submit = useSubmitTyped({ settle: () => [draft.settle()], value: fieldProps.value, onSubmit: fieldProps.onSubmit });
   return (
     <ThemedTextInput
       accessibilityHint={fieldProps.accessibilityHint}

@@ -5,6 +5,8 @@
 - `DateField`, `DateInput`, `DateTimeField` and `DateRangeControl` pass on only a complete date with a year from 1000 to 9999. Deleting a digit of the year no longer passes on `0202-03-20`, and typing 2027 no longer passes on 2002 and 2020 on the way. Clearing the field completely still passes on `''`.
 - New opt-in `onIncompleteChange` on the date fields: true while the typed text is no usable date (a part missing, a year outside 1000 to 9999, out of bounds), false once it is put right, the value changes from outside, a day is picked or the field is removed. Use it to refuse a save: without it a Save button still saves the old date while a refused text is on screen. `DateRangeControl` does not have it yet, so there a Save button can save the old range.
 - When `min` or `max` changes so that a refused text on screen is allowed, the field passes that date on and drops the error; Enter always submits the date on screen, never the old one.
+  A single field cannot tell a form reset from a bounds change, so a form that resets while a date is refused gives the field a new `key`; `DateRangeControl` empties both ends itself when its value changes from outside.
+- Enter does not submit while the form has not taken the date that was just passed on.
 - `DateInput` shows the error of a refused date under itself; pass `onTypedError` to draw it yourself.
 - Behaviour changes for consumers:
   - A date typed on the web and refused stays on screen with its error when the field is left; before, the stored date came back.
