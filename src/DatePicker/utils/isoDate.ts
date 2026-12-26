@@ -10,6 +10,7 @@ const DAYS_IN_WEEK = 7;
 const PAD = 2;
 const YEAR_PAD = 4;
 const FIRST_FOUR_DIGIT_YEAR = 1000;
+const LAST_FOUR_DIGIT_YEAR = 9999;
 const SUNDAY = 0;
 const MONDAY = 1;
 const MS_PER_DAY = 86_400_000;
@@ -20,9 +21,13 @@ export function daysInMonth(year: number, month: number): number {
   return new Date(Date.UTC(year, month, 0)).getUTCDate();
 }
 
+function isFourDigitYear(year: number): boolean {
+  return Number.isInteger(year) && year >= FIRST_FOUR_DIGIT_YEAR && year <= LAST_FOUR_DIGIT_YEAR;
+}
+
 export function isValidParts({ year, month, day }: DayParts): boolean {
   const inMonth = month >= 1 && month <= MONTHS_IN_YEAR;
-  return Number.isInteger(year) && year >= FIRST_FOUR_DIGIT_YEAR && inMonth && Number.isInteger(day) && day >= 1 && day <= daysInMonth(year, month);
+  return isFourDigitYear(year) && inMonth && Number.isInteger(day) && day >= 1 && day <= daysInMonth(year, month);
 }
 
 export function parseIso(value: string): DayParts | null {
@@ -72,7 +77,7 @@ export function daysBetweenInclusive(from: string, to: string): number {
 
 export function isWithinBounds(iso: string, min?: string, max?: string): boolean {
   const aboveMin = min === undefined || min === '' || iso >= min.slice(0, iso.length);
-  const belowMax = max === undefined || max === '' || iso <= max.slice(0, iso.length);
+  const belowMax = max === undefined || max === '' || iso.slice(0, max.length) <= max.slice(0, iso.length);
   return aboveMin && belowMax;
 }
 

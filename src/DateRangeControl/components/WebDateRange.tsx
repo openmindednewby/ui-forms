@@ -14,6 +14,7 @@ import { lookInputBox, useSelectLookMetrics, type SelectLookMetrics } from '../.
 import { useDatePickerConfig } from '../../DatePicker/hooks/useDatePickerConfig';
 import { useIsPhone } from '../../DatePicker/hooks/useIsPhone';
 import { useReturnFocus } from '../../DatePicker/hooks/useReturnFocus';
+import { useSubmitTyped } from '../../DatePicker/hooks/useSubmitTyped';
 import { useTypedDate, type TypedDate } from '../../DatePicker/hooks/useTypedDate';
 import { useFieldSizeMetrics } from '../../FieldLook/fieldLook';
 import { datePattern } from '../../DatePicker/utils/datePattern';
@@ -73,6 +74,7 @@ export function WebDateRange({ value, onChange, onSubmit, fromLabel, toLabel, hi
   const fromRef = useRef<HTMLInputElement>(null);
   const from = useTypedDate({ value: value.from, onChange: (next) => onChange({ from: next, to: value.to }), bounds: { max: orNone(value.to) }, format: formatShort, onError: setFromError, rangeMessage: labels.rangeOrder, editOnType: true });
   const to = useTypedDate({ value: value.to, onChange: (next) => onChange({ from: value.from, to: next }), bounds: { min: orNone(value.from) }, format: formatShort, onError: setToError, rangeMessage: labels.rangeOrder, editOnType: true });
+  const submitTyped = useSubmitTyped(onSubmit);
   const focus = focusBind as unknown as FocusHandlers;
   const webA11y = webFieldA11y({ describedById: context.describedById, hasError: context.hasError });
 
@@ -88,8 +90,7 @@ export function WebDateRange({ value, onChange, onSubmit, fromLabel, toLabel, hi
     }
     if (event.key !== 'Enter' || onSubmit === undefined) return;
     event.preventDefault();
-    const ready = [from.isReady(), to.isReady()].every(Boolean);
-    if (ready) onSubmit();
+    submitTyped([from.settle(), to.settle()]);
   };
   const segment = (side: RangeSide, typed: TypedDate): React.ReactElement => {
     const edit = typedEditBind(typed);
@@ -143,8 +144,8 @@ export function WebDateRange({ value, onChange, onSubmit, fromLabel, toLabel, hi
             testID={`${testID}-picker`}
             value={value}
             onApply={(range) => {
-              setFromError(undefined);
-              setToError(undefined);
+              from.reset();
+              to.reset();
               onChange(range);
               close();
             }}

@@ -1,5 +1,5 @@
 import { nextFocusDay } from './calendarKeys';
-import { formatDisplay, formatTyped, parseTyped } from './formatDate';
+import { expandTwoDigitYear, formatDisplay, formatTyped, parseTyped } from './formatDate';
 import { addMonths, clampToBounds, daysBetweenInclusive, isWithinBounds, parseIso } from './isoDate';
 import { buildMonthGrid } from './monthGrid';
 import { RangePreset } from './RangePreset';
@@ -85,6 +85,26 @@ describe('parseTyped', () => {
     const actual = parseTyped('31/02/2027', 'en-GB');
 
     expect(actual).toBeNull();
+  });
+});
+
+describe('expandTwoDigitYear', () => {
+  it.each([
+    ['12/06/27', 'en-GB', '12/06/2027'],
+    ['6/12/27', 'en-US', '6/12/2027'],
+    ['12/06/7', 'en-GB', '12/06/7'],
+    ['12/06/202', 'en-GB', '12/06/202'],
+    ['12/06/0202', 'en-GB', '12/06/0202'],
+    ['2027-06-12', 'en-GB', '2027-06-12'],
+    ['12/06', 'en-GB', '12/06'],
+  ])('with %s in %s, gives %s', (text, locale, expected) => {
+    expect(expandTwoDigitYear(text, locale)).toBe(expected);
+  });
+});
+
+describe('parseTyped years', () => {
+  it.each([['12/06/999', null], ['12/06/1000', '1000-06-12'], ['12/06/9999', '9999-06-12'], ['12/06/10000', null], ['12/06/27', null]])('with %s, gives %s', (text, expected) => {
+    expect(parseTyped(text, 'en-GB')).toBe(expected);
   });
 });
 

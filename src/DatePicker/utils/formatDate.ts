@@ -3,6 +3,8 @@ import { isValidParts, parseIso, toIso } from './isoDate';
 
 const SAMPLE_UTC = Date.UTC(2027, 5, 12);
 const PART_COUNT = 3;
+const CENTURY = '20';
+const TWO_DIGITS = /^\d{2}$/;
 const PAD = 2;
 const MONDAY = 1;
 const ISO_LIKE = /^\d{4}-\d{1,2}-\d{1,2}$/;
@@ -61,6 +63,14 @@ export function formatTyped(iso: string, locale?: string): string {
     [DatePart.Year]: String(parts.year),
   };
   return typedOrder(locale).map((part) => text[part]).join('/');
+}
+
+/** Completes a year typed as exactly two digits, e.g. en-GB `12/06/27` to `12/06/2027`; other text stays as typed. */
+export function expandTwoDigitYear(text: string, locale?: string): string {
+  const pieces = text.trim().split(/\D+/).filter((piece) => piece !== '');
+  const yearAt = typedOrder(locale).indexOf(DatePart.Year);
+  if (pieces.length !== PART_COUNT || pieces.some((piece) => piece.length > PAD) || !TWO_DIGITS.test(pieces[yearAt] ?? '')) return text;
+  return pieces.map((piece, index) => (index === yearAt ? `${CENTURY}${piece}` : piece)).join('/');
 }
 
 /** Reads a typed date (`YYYY-MM-DD` or the locale's numeric order, year in four digits) as `YYYY-MM-DD`, else `null`. */

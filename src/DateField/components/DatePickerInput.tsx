@@ -11,6 +11,7 @@ import { SingleCalendar } from '../../DatePicker/components/SingleCalendar';
 import { useDatePickerConfig } from '../../DatePicker/hooks/useDatePickerConfig';
 import { useIsPhone } from '../../DatePicker/hooks/useIsPhone';
 import { useReturnFocus } from '../../DatePicker/hooks/useReturnFocus';
+import { useSubmitTyped } from '../../DatePicker/hooks/useSubmitTyped';
 import { useTypedDate } from '../../DatePicker/hooks/useTypedDate';
 import { cappedFieldMinWidth } from '../../DatePicker/utils/fieldWidth';
 import { displayFormatter } from '../../DatePicker/utils/DateDisplay';
@@ -48,6 +49,7 @@ export function DatePickerInput({ fieldProps, context, onTypedError }: DatePicke
   const inputRef = useRef<HTMLInputElement>(null);
   const bounds = { min, max };
   const typed = useTypedDate({ value, onChange, bounds, format: displayFormatter(display), onError: onTypedError, onIncompleteChange, editOnType: true });
+  const submitTyped = useSubmitTyped(onSubmit);
   const edit = typedEditBind(typed);
   const { style, focusBind, hoverBind } = useThemedInput({ hasError: context.hasError, editable: !disabled });
   const metrics = useSelectLookMetrics();
@@ -58,8 +60,7 @@ export function DatePickerInput({ fieldProps, context, onTypedError }: DatePicke
   const close = useCallback(() => setOpen(false), []);
   useReturnFocus(open, inputRef);
   const commit = (iso: string): void => {
-    onTypedError?.(undefined);
-    onIncompleteChange?.(false);
+    typed.reset();
     onChange(iso);
     close();
   };
@@ -72,7 +73,7 @@ export function DatePickerInput({ fieldProps, context, onTypedError }: DatePicke
     }
     if (event.key !== 'Enter' || onSubmit === undefined) return;
     event.preventDefault();
-    if (typed.isReady()) onSubmit();
+    submitTyped([typed.settle()]);
   };
 
   return (

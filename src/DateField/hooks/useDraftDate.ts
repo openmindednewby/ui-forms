@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { useDatePickerConfig } from '../../DatePicker/hooks/useDatePickerConfig';
+import { useIncompleteFlag } from '../../DatePicker/hooks/useIncompleteFlag';
 import { isWithinBounds, parseIso } from '../../DatePicker/utils/isoDate';
 
 import type { DateFieldProps } from '../types';
@@ -35,6 +36,7 @@ function isCompleteDate(text: string, withTime: boolean): boolean {
 /** Holds an unfinished ISO date on screen and passes on only empty text or a complete, in-bounds date. */
 export function useDraftDate({ fieldProps, withTime, onError }: DraftDateArgs): DraftDate {
   const { value, onChange, onIncompleteChange, min, max } = fieldProps;
+  const flagIncomplete = useIncompleteFlag(onIncompleteChange);
   const { labels } = useDatePickerConfig();
   const [draft, setDraft] = useState<Draft | null>(null);
   const outdated = draft !== null && draft.valueThen !== value;
@@ -44,8 +46,8 @@ export function useDraftDate({ fieldProps, withTime, onError }: DraftDateArgs): 
     if (!outdated) return;
     setDraft(null);
     onError?.(undefined);
-    onIncompleteChange?.(false);
-  }, [outdated, onError, onIncompleteChange]);
+    flagIncomplete(false);
+  }, [outdated, onError, flagIncomplete]);
 
   const verdict = (typed: string, partMissing: boolean): string | undefined => {
     if (partMissing) return labels.invalidDate;
@@ -56,7 +58,7 @@ export function useDraftDate({ fieldProps, withTime, onError }: DraftDateArgs): 
 
   const hold = (typed: string): void => {
     setDraft({ text: typed, valueThen: value });
-    onIncompleteChange?.(true);
+    flagIncomplete(true);
   };
 
   const onText = (next: string, partMissing = false): void => {
@@ -67,7 +69,7 @@ export function useDraftDate({ fieldProps, withTime, onError }: DraftDateArgs): 
     }
     setDraft(null);
     onError?.(undefined);
-    onIncompleteChange?.(false);
+    flagIncomplete(false);
     onChange(typed);
   };
 

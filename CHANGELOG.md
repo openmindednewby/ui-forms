@@ -1,11 +1,14 @@
 # Changelog
 
-## 1.94.1
+## 1.95.0
 
-- `DateField`, `DateInput`, `DateTimeField` and `DateRangeControl` pass on only a complete date with a year of four real digits (1000 or later). Deleting a digit of the year no longer passes on `0202-03-20`, and typing 2027 no longer passes on 2002 and 2020 on the way. The field keeps its `invalidDate` error; clearing it completely still passes on `''`.
-- Changed: a two-digit year (`12/06/27`) is unfinished now, no longer read as 2027.
-- `DateTimeField` (web) and both fields off the web keep an unfinished date on screen instead of passing it on or emptying the value, show `invalidDate` or `outOfRange` when left, and do not submit it on Enter.
-- `onIncompleteChange` (opt-in) on the date fields: true while the typed text is no usable date, so a form can refuse to save.
+- `DateField`, `DateInput`, `DateTimeField` and `DateRangeControl` pass on only a complete date with a year from 1000 to 9999. Deleting a digit of the year no longer passes on `0202-03-20`, and typing 2027 no longer passes on 2002 and 2020 on the way. Clearing the field completely still passes on `''`.
+- New opt-in `onIncompleteChange` on the date fields: true while the typed text is no usable date (a part missing, a year outside 1000 to 9999, out of bounds), false once it is put right, the value changes from outside, a day is picked or the field is removed. Use it to refuse a save.
+- Behaviour changes for consumers:
+  - A date typed on the web and refused stays on screen with its error when the field is left; before, the stored date came back.
+  - A two-digit year (`12/06/27`) is read as 2027 when the field is left or on Enter, no longer while typing.
+  - `DateTimeField` and the fields off the web hold an unfinished date and show `invalidDate` when left. `onChange` no longer gets partial text or `''` for a half-cleared date, and Enter does not submit it.
+  - `DateTimeField` and the fields off the web respect `min` and `max` (`outOfRange`); a date-only `max` allows the whole last day.
 
 ## 1.94.0
 

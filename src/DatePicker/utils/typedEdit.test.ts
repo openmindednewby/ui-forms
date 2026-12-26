@@ -1,6 +1,7 @@
 import type { ClipboardEvent, KeyboardEvent } from 'react';
 
 import { typedEditBind } from './typedEdit';
+import { TypedOutcome } from './TypedOutcome';
 
 import type { TypedDate } from '../hooks/useTypedDate';
 
@@ -17,7 +18,7 @@ function inputWith(start: number, end: number): HTMLInputElement {
 }
 
 function typedStub(applies: boolean): TypedDate {
-  return { display: DISPLAY, onText: jest.fn(), onFocus: jest.fn(), onBlur: jest.fn(), onEdit: jest.fn(() => applies), isReady: jest.fn(() => true) };
+  return { display: DISPLAY, onText: jest.fn(), onFocus: jest.fn(), onBlur: jest.fn(), onEdit: jest.fn(() => applies), settle: jest.fn(() => TypedOutcome.Ready), reset: jest.fn() };
 }
 
 function keyOn(input: HTMLInputElement, key: string): KeyboardEvent<HTMLInputElement> {
