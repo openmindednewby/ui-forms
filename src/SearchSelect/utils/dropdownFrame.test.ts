@@ -85,7 +85,23 @@ describe('dropdownFrame preferring below', () => {
 
     const frame = dropdownFrame(anchor, PANEL, VIEWPORT, true);
 
-    expect(frame).toEqual({ placement: DropdownPlacement.Above, left: 24, width: 300, bottom: 200 });
+    expect(frame).toEqual({ placement: DropdownPlacement.Above, left: 24, width: 300, bottom: 200, maxHeight: 592 });
+  });
+
+  it('with a panel taller than the room on either side, opens on the roomier side capped to it and never covers the field', () => {
+    const anchor = { x: 65, y: 406, width: 1150, height: 48 };
+
+    const frame = dropdownFrame(anchor, 431, VIEWPORT, true);
+
+    expect(frame).toEqual({ placement: DropdownPlacement.Above, left: 65, width: 1150, bottom: 394, maxHeight: 398 });
+  });
+
+  it('with a panel taller than both sides and more room below, opens below capped to the room below', () => {
+    const anchor = { x: 0, y: 300, width: 300, height: 44 };
+
+    const frame = dropdownFrame(anchor, TALL_PANEL, VIEWPORT, true);
+
+    expect(frame).toEqual({ placement: DropdownPlacement.Below, left: 0, width: 300, top: 344, maxHeight: 448 });
   });
 });
 

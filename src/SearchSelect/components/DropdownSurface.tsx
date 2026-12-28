@@ -33,7 +33,7 @@ export function DropdownSurface({ progress, translateY, anchorRef, onDismiss, cl
   const onLayout = useCallback((event: LayoutChangeEvent) => setPanelHeight(event.nativeEvent.layout.height), []);
   const frame = anchor === null ? null : fitDropdownWidth(dropdownFrame(anchor, panelHeight ?? 0, viewportHeight, preferBelow), viewportWidth, minWidth);
   const hidden = revealStyle(panelHeight !== null);
-  const place = frame === null ? null : { left: frame.left, width: frame.width, top: frame.top, bottom: frame.bottom };
+  const place = frame === null ? null : { left: frame.left, width: frame.width, top: frame.top, bottom: frame.bottom, maxHeight: panelHeight === null ? undefined : frame.maxHeight };
 
   return (
     <Modal transparent visible animationType="none" aria-label={accessibilityLabel} onRequestClose={onDismiss}>
