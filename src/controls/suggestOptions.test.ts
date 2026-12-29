@@ -53,6 +53,32 @@ describe('suggestOptions — gating', () => {
   });
 });
 
+describe('suggestOptions — empty query', () => {
+  it('with an empty query and minChars 0, returns every option past the limit', () => {
+    const query = '';
+
+    const all = suggestOptions(OPTIONS, query, 0, 2);
+
+    expect(all).toHaveLength(OPTIONS.length);
+  });
+
+  it('with a whitespace query and minChars 0, returns every option past the limit', () => {
+    const query = '   ';
+
+    const all = suggestOptions(OPTIONS, query, 0, 2);
+
+    expect(all).toHaveLength(OPTIONS.length);
+  });
+
+  it('with a typed query and minChars 0, keeps the limit', () => {
+    const query = 'c';
+
+    const capped = suggestOptions(OPTIONS, query, 0, 2);
+
+    expect(capped).toHaveLength(2);
+  });
+});
+
 describe('isUnmatched', () => {
   it('is false for empty text — an unfilled box is not an error', () => {
     expect(isUnmatched(OPTIONS, '')).toBe(false);

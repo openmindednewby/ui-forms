@@ -4,8 +4,8 @@
  * `Filters/utils/suggest.ts`.
  *
  * Ranks: value exact (0) > value prefix (1) > label prefix (2) > label contains (3); ties broken
- * by `label.localeCompare`. Empty/short queries return `[]` — nothing surfaces until `minChars`
- * is typed, mirroring a native `<datalist>`.
+ * by `label.localeCompare`. Short queries return `[]` — nothing surfaces until `minChars` is typed;
+ * an empty query allowed by `minChars` 0 lists every option, uncapped.
  */
 import type { ControlOption } from './controlTypes';
 
@@ -29,7 +29,7 @@ function rankOf(option: ControlOption, needle: string): number {
 
 /**
  * Rank + cap the options matching `query`. Returns `[]` until `query` (trimmed) is at least
- * `minChars` long, then the best `limit` matches, ranked as documented above.
+ * `minChars` long, then the best `limit` matches; an empty allowed query returns every option.
  */
 export function suggestOptions(
   options: readonly ControlOption[],
@@ -46,7 +46,8 @@ export function suggestOptions(
     if (rank !== NO_MATCH) scored.push({ option, rank });
   }
   scored.sort((a, b) => (a.rank !== b.rank ? a.rank - b.rank : a.option.label.localeCompare(b.option.label)));
-  return scored.slice(0, limit).map((entry) => entry.option);
+  const cap = needle === '' ? scored.length : limit;
+  return scored.slice(0, cap).map((entry) => entry.option);
 }
 
 /** True when `text` is non-empty yet matches no option's value or label exactly (case-insensitive). */
