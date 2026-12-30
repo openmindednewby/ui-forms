@@ -34,6 +34,19 @@ export interface DatePickerLabels {
   outOfRange: string;
 }
 
+/** The texts of the month picker, beside those it shares with the date picker. */
+export interface MonthPickerLabels {
+  monthDialog: string;
+  previousYear: string;
+  nextYear: string;
+  yearHint: string;
+  pickMonthHint: string;
+  emptyMonthHint: string;
+  invalidMonth: string;
+}
+
+export type PickerLabels = DatePickerLabels & MonthPickerLabels;
+
 export interface DateBounds {
   min?: string;
   max?: string;

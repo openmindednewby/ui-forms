@@ -106,6 +106,7 @@ export { SelectField } from './SelectField/SelectField';
 export type { SelectFieldProps } from './SelectField/SelectField';
 export { MultiSelectField } from './MultiSelectField/MultiSelectField';
 export type { MultiSelectFieldProps, MultiSelectChipLabels } from './MultiSelectField/MultiSelectField';
+export * from './MultiChipField';
 
 export {
   TypeaheadControl,
@@ -120,7 +121,8 @@ export { DateField } from './DateField/DateField';
 export { DateTimeField } from './DateField/DateTimeField';
 export { DateInput } from './DateField/DateInput';
 export { DateDisplay, DatePickerProvider, DEFAULT_DATE_PICKER_LABELS } from './DatePicker';
-export type { DatePickerLabels, DatePickerProviderProps } from './DatePicker';
+export type { DatePickerLabels, DatePickerProviderProps, MonthPickerLabels } from './DatePicker';
+export * from './MonthField';
 export type { DateFieldProps, DateInputProps, DateTimeFieldProps } from './DateField/types';
 
 export { AnchoredMenu } from './AnchoredMenu/AnchoredMenu';

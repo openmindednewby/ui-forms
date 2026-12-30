@@ -2,6 +2,7 @@ import React, { type CSSProperties, type KeyboardEvent } from 'react';
 
 import { dayDomId } from '../hooks/useGridFocus';
 import { usePickerColors } from '../hooks/usePickerColors';
+import { pickerCellStyle } from '../utils/pickerCellStyle';
 
 export interface DayCellState {
   inRange: boolean;
@@ -23,31 +24,17 @@ export interface DayCellProps {
 
 export const DAY_CELL_PX = 44;
 const DAY_START = 8;
-const RING = 2;
-const FONT = 14;
-const BOLD = 700;
-const REGULAR = 400;
 
 /** One 44 px day button inside its grid cell. */
 export function DayCell({ iso, state, testID, label, hint, onPick, onKey }: DayCellProps): React.ReactElement {
   const colors = usePickerColors();
   const { inRange, isEnd, isToday, enabled, focusable } = state;
   const cellStyle: CSSProperties = { width: DAY_CELL_PX, height: DAY_CELL_PX, flexShrink: 0, background: inRange && !isEnd ? colors.tint : 'transparent' };
-  const textColor = isEnd ? colors.onBrand : enabled ? colors.text : colors.textSecondary;
   const buttonStyle: CSSProperties = {
+    ...pickerCellStyle(colors, { isChosen: isEnd, isToday, enabled }),
     width: DAY_CELL_PX,
     height: DAY_CELL_PX,
-    padding: 0,
-    boxSizing: 'border-box',
     borderRadius: DAY_CELL_PX / 2,
-    border: `${RING}px solid ${isToday ? colors.brand : 'transparent'}`,
-    background: isEnd ? colors.brand : 'transparent',
-    color: textColor,
-    textDecoration: enabled ? 'none' : 'line-through',
-    fontFamily: 'inherit',
-    fontSize: FONT,
-    fontWeight: isEnd || isToday ? BOLD : REGULAR,
-    cursor: enabled ? 'pointer' : 'default',
   };
   return (
     <div aria-selected={isEnd} role="gridcell" style={cellStyle}>

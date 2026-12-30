@@ -37,8 +37,8 @@ export function formatMonthYear(iso: string, locale?: string): string {
   return formatWith(iso, locale, { month: 'long', year: 'numeric' });
 }
 
-export function monthNames(locale?: string): string[] {
-  const format = new Intl.DateTimeFormat(locale, { month: 'long', timeZone: UTC });
+export function monthNames(locale?: string, length: 'long' | 'short' = 'long'): string[] {
+  const format = new Intl.DateTimeFormat(locale, { month: length, timeZone: UTC });
   return MONTH_INDEXES.map((month) => format.format(new Date(Date.UTC(2024, month, 1))));
 }
 
