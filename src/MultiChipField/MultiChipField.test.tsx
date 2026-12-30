@@ -1,0 +1,86 @@
+import React, { useState } from 'react';
+
+import { act, fireEvent, render, screen } from '@testing-library/react';
+
+import { MultiChipField, type MultiChipFieldProps } from './MultiChipField';
+
+const OPTIONS = [
+  { label: 'December 2026', value: '2026-12' },
+  { label: 'July 2027', value: '2027-07' },
+];
+
+const onChange = jest.fn();
+
+const Harness = (overrides: Partial<MultiChipFieldProps>): React.ReactElement => {
+  const [values, setValues] = useState<readonly string[]>(overrides.values ?? ['2026-12']);
+  return (
+    <MultiChipField
+      accessibilityHint="Adds one"
+      chipLabels={{ removeLabel: (label) => `Remove ${label}`, removeHint: 'Removes it' }}
+      label="Extra months"
+      options={OPTIONS}
+      placeholder="Add month"
+      testID="extra"
+      {...overrides}
+      values={values}
+      onChange={(next) => { onChange(next); setValues(next); }}
+    />
+  );
+};
+
+describe('MultiChipField', () => {
+  beforeEach(() => { onChange.mockClear(); });
+
+  it('with a chip pressed, removes only that value and moves focus to the add button', () => {
+    render(<Harness values={['2026-12', '2027-07']} />);
+
+    act(() => { fireEvent.click(screen.getByRole('button', { name: 'Remove December 2026' })); });
+
+    expect(onChange).toHaveBeenCalledWith(['2027-07']);
+    expect(document.activeElement).toBe(screen.getByTestId('extra-trigger'));
+  });
+
+  it('with the add button pressed and an option picked, appends it', () => {
+    render(<Harness />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Extra months: Add month' }));
+    fireEvent.click(screen.getByText('July 2027'));
+
+    expect(onChange).toHaveBeenCalledWith(['2026-12', '2027-07']);
+  });
+
+  it('when disabled, changes nothing on either button and dims both', () => {
+    render(<Harness disabled />);
+
+    fireEvent.click(screen.getByTestId('extra-chip-2026-12'));
+    fireEvent.click(screen.getByTestId('extra-trigger'));
+
+    expect(onChange).not.toHaveBeenCalled();
+    expect(screen.queryByText('July 2027')).toBeNull();
+    expect(getComputedStyle(screen.getByTestId('extra-box')).opacity).toBe('0.5');
+  });
+
+  it('with every option chosen, disables the add button only', () => {
+    render(<Harness values={['2026-12', '2027-07']} />);
+
+    const states = ['extra-trigger', 'extra-chip-2026-12'].map((id) => screen.getByTestId(id).getAttribute('aria-disabled'));
+
+    expect(states).toEqual(['true', null]);
+  });
+
+  it('with chips and the add button, draws each 48 px high', () => {
+    render(<Harness />);
+
+    const heights = ['extra-chip-2026-12', 'extra-trigger'].map((id) => getComputedStyle(screen.getByTestId(id)).minHeight);
+
+    expect(heights).toEqual(['48px', '48px']);
+  });
+
+  it('with an error, ties the message to the add button', () => {
+    render(<Harness error="Pick a month of the plan" />);
+
+    const describedBy = screen.getByTestId('extra-trigger').getAttribute('aria-describedby');
+
+    expect(screen.getByRole('alert').id).toBe(describedBy);
+  });
+});
