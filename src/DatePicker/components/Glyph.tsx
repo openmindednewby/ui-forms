@@ -6,6 +6,7 @@ const PATHS: Readonly<Record<GlyphName, string>> = {
   [GlyphName.Calendar]: 'M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z',
   [GlyphName.Previous]: 'M15 5l-7 7 7 7',
   [GlyphName.Next]: 'M9 5l7 7-7 7',
+  [GlyphName.Lock]: 'M8 11V8a4 4 0 0 1 8 0v3M7 11h10a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1z',
 };
 const SIZE = 18;
 const STROKE = 2;

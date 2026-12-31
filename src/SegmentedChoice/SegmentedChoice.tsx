@@ -3,11 +3,14 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { MIN_TOUCH_TARGET_PX } from '@dloizides/a11y';
+import { DISABLED_OPACITY } from '@dloizides/ui-buttons';
 import { useUi } from '@dloizides/ui-feedback';
 
 import type { FormDensity } from '../ChoiceCards/FormDensity';
 import { useRadioKeyboard } from '../ChipSelector/hooks/useRadioKeyboard';
 
+import { filledSegmentStyle, filledSegmentTone } from './filledSegment';
+import { SegmentLook } from './SegmentLook';
 import { segmentTone } from './segmentTone';
 
 const RADIUS_PX = 8;
@@ -18,6 +21,8 @@ const COMPACT_ROW_PX = 44;
 const TICK = '✓ ';
 
 const styles = StyleSheet.create({
+  filledGroup: { flexDirection: 'row' },
+  filledOff: { opacity: DISABLED_OPACITY },
   group: { borderRadius: RADIUS_PX, borderWidth: StyleSheet.hairlineWidth, flexDirection: 'row', overflow: 'hidden' },
   label: { fontSize: LABEL_SIZE, fontWeight: '600', textAlign: 'center' },
   segment: {
@@ -47,6 +52,8 @@ export interface SegmentedChoiceProps<T> {
   disabled?: boolean;
   /** `compact` draws 44 px segments with 13 px text; default `regular`. */
   density?: FormDensity;
+  /** `Filled` paints the picked segment in the theme primary; default `Tinted`. */
+  look?: SegmentLook;
 }
 
 /** A two- or three-way radio group drawn as equal touch-floor segments; the picked one is tinted, ticked and underlined. */
@@ -59,9 +66,11 @@ export const SegmentedChoice = <T extends string | number>({
   testID,
   disabled = false,
   density = 'regular',
+  look = SegmentLook.Tinted,
 }: SegmentedChoiceProps<T>): React.ReactElement => {
   const { theme } = useUi();
   const compact = density === 'compact';
+  const isFilled = look === SegmentLook.Filled;
   const radio = useRadioKeyboard({
     enabled: true,
     disabled,
@@ -73,13 +82,14 @@ export const SegmentedChoice = <T extends string | number>({
     <View
       accessibilityLabel={label}
       role="radiogroup"
-      style={[styles.group, { borderColor: theme.colors.border }]}
+      style={isFilled ? [styles.filledGroup, disabled ? styles.filledOff : null] : [styles.group, { borderColor: theme.colors.border }]}
       testID={testID}
       {...radio.groupProps}
     >
       {options.map((option, index) => {
         const selected = option.value === value;
-        const tone = segmentTone(theme, selected);
+        const tone = isFilled ? filledSegmentTone(theme, selected) : segmentTone(theme, selected);
+        const box = isFilled ? filledSegmentStyle(tone, index, options.length) : { backgroundColor: tone.fill, borderBottomColor: tone.bar };
         return (
           <Pressable
             key={String(option.value)}
@@ -90,7 +100,7 @@ export const SegmentedChoice = <T extends string | number>({
             accessibilityState={{ checked: selected, disabled }}
             aria-checked={selected}
             disabled={disabled}
-            style={[styles.segment, compact ? styles.compactSegment : null, { backgroundColor: tone.fill, borderBottomColor: tone.bar }]}
+            style={[styles.segment, compact ? styles.compactSegment : null, box]}
             tabIndex={radio.tabIndexFor(index)}
             testID={`${testID}-${String(option.value)}`}
             onPress={() => onChange(option.value)}

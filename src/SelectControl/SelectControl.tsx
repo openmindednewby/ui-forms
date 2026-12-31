@@ -23,11 +23,11 @@ import { Platform, Pressable, Text, View, type StyleProp, type ViewStyle } from 
 import { useUi } from '@dloizides/ui-feedback';
 
 import { AnchoredMenu } from '../AnchoredMenu/AnchoredMenu';
-import { listboxDomId, optionDomId } from '../AnchoredMenu/components/OptionRow';
 import { TriggerTapArea } from '../ControlTapArea/ControlTapArea';
 import { controlStyles as s } from '../controls/controlStyles';
 import type { ControlOption } from '../controls/controlTypes';
 import { controlBorderOf } from '@dloizides/design-tokens';
+import { listboxTriggerAria } from './listboxTriggerAria';
 import { NativeSelect } from './NativeSelect';
 import { SelectChevron } from './SelectChevron';
 import { lookTriggerBox, selectThemeInk, useSelectLookMetrics, type SelectLookMetrics, type SelectThemeColors } from './selectLook';
@@ -94,14 +94,6 @@ function triggerInk(m: SelectLookMetrics | undefined, colors: SelectThemeColors 
     background: m?.backgroundColor ?? themeInk.background,
     text: m?.textColor ?? themeText,
     chevron: m?.textColor ?? themeInk.chevron,
-  };
-}
-
-function listboxTriggerAria(testID: string, hasList: boolean, highlighted: ControlOption | undefined): Record<string, string | undefined> {
-  return {
-    role: 'combobox',
-    'aria-controls': hasList ? listboxDomId(testID) : undefined,
-    'aria-activedescendant': highlighted !== undefined ? optionDomId(testID, highlighted.value) : undefined,
   };
 }
 

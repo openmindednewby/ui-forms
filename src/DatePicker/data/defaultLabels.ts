@@ -1,6 +1,6 @@
-import type { DatePickerLabels } from '../types';
+import type { PickerLabels } from '../types';
 
-export const DEFAULT_DATE_PICKER_LABELS: DatePickerLabels = {
+export const DEFAULT_DATE_PICKER_LABELS: PickerLabels = {
   dialog: 'Choose a date',
   rangeDialog: 'Choose a date range',
   openCalendar: 'Open calendar',
@@ -31,4 +31,11 @@ export const DEFAULT_DATE_PICKER_LABELS: DatePickerLabels = {
   rangeSeparator: ' – ',
   rangeOrder: 'The start must be on or before the end',
   outOfRange: 'This date is outside the allowed range',
+  monthDialog: 'Choose a month',
+  previousYear: 'Previous year',
+  nextYear: 'Next year',
+  yearHint: 'Shows another year',
+  pickMonthHint: 'Picks this month',
+  emptyMonthHint: 'Leaves the month empty',
+  invalidMonth: 'Enter a real month',
 };

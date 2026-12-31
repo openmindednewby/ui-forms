@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.97.0
+
+- `SegmentedChoice` `look={SegmentLook.Filled}` (opt-in): the picked segment is filled with the theme primary, its tick and label in an ink of at least 4.5:1, and the box is exactly 48 px like the field beside it. Without it nothing changes.
+- `MonthField`: a month and year picked from a grid of twelve months; value `YYYY-MM`, optional `min` and `max`, optional `emptyChoice` (an empty month that is a real answer, with its own text), `error`, `disabled` (tinted, with a lock) and arrow, Home, End, Page and Enter keys. Its texts are new optional keys of `DatePickerProvider` `labels` (`MonthPickerLabels`). Off the web it is typed as `YYYY-MM`.
+- `MultiChipField`: a `MultiSelectField` without the box; each value is a 48 px chip that removes itself, followed by an add button.
+- `MultiSelectField` `disabled`: dimmed, no chip can be removed and the menu does not open.
+- Behaviour change, `MultiSelectField`: arrow keys, Enter and Space work in its menu and focus returns to its button after a pick. The button now has role `combobox` (was `button`) and the options role `option` (was `menuitem`); tests that find them by role need the new one.
+- `MultiSelectField` on the web: its button is now a `<div role="combobox">`, not a `<button>`, so `button` selectors no longer find it; leaving it closes the menu; the menu has a least width and stays on screen. Test ids are unchanged.
+- Showcase story `FilledFormLooksShowcase`.
+
 ## 1.95.0
 
 - `DateField`, `DateInput`, `DateTimeField` and `DateRangeControl` pass on only a complete date with a year from 1000 to 9999. Deleting a digit of the year no longer passes on `0202-03-20`, and typing 2027 no longer passes on 2002 and 2020 on the way. Clearing the field completely still passes on `''`.

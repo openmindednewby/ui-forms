@@ -6,10 +6,10 @@ import { DateDisplay } from '../utils/DateDisplay';
 import { todayIso } from '../utils/isoDate';
 import { weekFirstDay } from '../utils/weekStart';
 
-import type { DatePickerLabels } from '../types';
+import type { PickerLabels } from '../types';
 
 export interface DatePickerConfig {
-  labels: DatePickerLabels;
+  labels: PickerLabels;
   locale?: string;
   today: string;
   /** First day of the week from the locale, 1 = Monday ... 7 = Sunday. */
@@ -19,7 +19,7 @@ export interface DatePickerConfig {
 
 export interface DatePickerProviderProps {
   /** PRE-LOCALIZED picker labels; any omitted key keeps its English default. */
-  labels?: Partial<DatePickerLabels>;
+  labels?: Partial<PickerLabels>;
   /** BCP 47 locale for display, typing order and week start; omitted = en-GB, never the browser locale. */
   locale?: string;
   /** Fixed `YYYY-MM-DD` today, for demos and tests. */
@@ -30,7 +30,7 @@ export interface DatePickerProviderProps {
 }
 
 interface StoredConfig {
-  labels: DatePickerLabels;
+  labels: PickerLabels;
   locale?: string;
   today?: string;
   display?: DateDisplay;

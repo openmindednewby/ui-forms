@@ -1,15 +1,17 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useRef } from 'react';
 
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { MIN_TOUCH_TARGET_PX } from '@dloizides/a11y';
+import { DISABLED_OPACITY } from '@dloizides/ui-buttons';
 import { useUi } from '@dloizides/ui-feedback';
 
-import { AnchoredMenu } from '../AnchoredMenu/AnchoredMenu';
 import { controlStyles as s } from '../controls/controlStyles';
 import { Field } from '../Field/Field';
+import { RemainingMenu } from './components/RemainingMenu';
 import { SelectedChip } from './components/SelectedChip';
-import { addValue, remainingOptions, removeValue, selectedOptions } from './utils/multiSelectValues';
+import { useMultiSelect } from './hooks/useMultiSelect';
+import { addTriggerProps } from './utils/addTriggerProps';
 
 import type { ControlOption } from '../controls/controlTypes';
 import type { FieldLabelVariant } from '../Field/labelVariants';
@@ -21,6 +23,7 @@ const TRIGGER_MIN_WIDTH = 96;
 
 const styles = StyleSheet.create({
   box: { flexWrap: 'wrap', justifyContent: 'flex-start', gap: BOX_GAP },
+  off: { opacity: DISABLED_OPACITY },
   trigger: {
     flexGrow: 1,
     flexDirection: 'row',
@@ -48,67 +51,49 @@ export interface MultiSelectFieldProps {
   labelVariant?: FieldLabelVariant;
   hint?: string;
   error?: string;
+  /** Locks the field: dimmed, no chip can be removed and the menu does not open. */
+  disabled?: boolean;
 }
 
 type MultiSelectBoxProps = Omit<MultiSelectFieldProps, 'labelVariant' | 'hint' | 'error'> & { labelId: string };
 
 function MultiSelectBox(props: MultiSelectBoxProps): React.ReactElement {
-  const { label, accessibilityHint, values, options, onChange, placeholder, chipLabels, testID, labelId } = props;
-  const { colors, palette } = useUi().theme;
+  const { label, accessibilityHint, values, options, onChange, placeholder, chipLabels, testID, labelId, disabled = false } = props;
+  const { colors } = useUi().theme;
   const anchorRef = useRef<View>(null);
-  const [isOpen, setIsOpen] = useState(false);
-  const chosen = selectedOptions(options, values);
-  const remaining = remainingOptions(options, values);
-  const close = useCallback(() => { setIsOpen(false); }, []);
-  const toggle = useCallback(() => { setIsOpen((prev) => !prev); }, []);
-  const add = useCallback((next: string) => { onChange(addValue(values, next)); setIsOpen(false); }, [onChange, values]);
-  const remove = useCallback((value: string) => { onChange(removeValue(values, value)); }, [onChange, values]);
+  const triggerRef = useRef<View>(null);
+  const select = useMultiSelect({ values, options, onChange, disabled, triggerRef });
+  const { chosen, summary, isOpen } = select;
   const chipColors = { text: colors.text, border: colors.border, surface: colors.surface };
-  const summary = chosen.map((option) => option.label).join(', ');
 
   return (
     <View ref={anchorRef} style={s.anchor}>
-      <View style={[s.selectTrigger, styles.box, { borderColor: colors.border, backgroundColor: colors.surfaceElevated }]} testID={`${testID}-box`}>
+      <View style={[s.selectTrigger, styles.box, { borderColor: colors.border, backgroundColor: colors.surfaceElevated }, disabled ? styles.off : null]} testID={`${testID}-box`}>
         {chosen.map((option) => (
           <SelectedChip
             key={option.value}
             colors={chipColors}
+            disabled={disabled}
             option={option}
             removeHint={chipLabels.removeHint}
             removeLabel={chipLabels.removeLabel(option.label)}
             testID={`${testID}-chip-${option.value}`}
-            onRemove={remove}
+            onRemove={select.remove}
           />
         ))}
         <Pressable
+          {...addTriggerProps(select, testID)}
+          ref={triggerRef}
           accessibilityHint={accessibilityHint}
           accessibilityLabel={`${label}: ${summary}`}
-          accessibilityRole="button"
-          accessibilityState={{ expanded: isOpen, disabled: remaining.length === 0 }}
-          aria-expanded={isOpen}
-          aria-haspopup="menu"
           aria-labelledby={labelId}
-          disabled={remaining.length === 0}
           style={styles.trigger}
-          testID={`${testID}-trigger`}
-          onPress={toggle}
         >
           <Text numberOfLines={1} style={[s.selectTriggerText, { color: colors.textSecondary }]}>{placeholder}</Text>
           <Text aria-hidden style={[s.chevron, { color: colors.textSecondary }]}>{isOpen ? CHEVRON_UP : CHEVRON_DOWN}</Text>
         </Pressable>
       </View>
-      {isOpen ? (
-        <AnchoredMenu
-          anchorRef={anchorRef}
-          colors={{ text: colors.text, border: colors.border, surface: colors.surface, brand: palette.primary['500'] }}
-          optionHint={accessibilityHint}
-          options={remaining}
-          selectedValue=""
-          testID={testID}
-          onDismiss={close}
-          onSelect={add}
-        />
-      ) : null}
+      <RemainingMenu anchorRef={anchorRef} label={label} optionHint={accessibilityHint} select={select} testID={testID} />
     </View>
   );
 }
