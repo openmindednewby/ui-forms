@@ -96,6 +96,18 @@ describe('DateField calendar', () => {
     expect(document.activeElement).toBe(day('2026-12-20'));
   });
 
+  it('with a key move stopped by the latest day, keeps focus on the month button used next', async () => {
+    await openPicker({ max: '2026-11-20' });
+    fireEvent.keyDown(day('2026-11-20'), { key: 'ArrowRight' });
+    const previous = screen.getByTestId(`${PICKER}-previous`);
+    act(() => { previous.focus(); });
+
+    fireEvent.click(previous);
+
+    expect(day('2026-10-20')).toBeTruthy();
+    expect(document.activeElement).toBe(previous);
+  });
+
   it('with Tab on the last control, wraps focus to the first', async () => {
     await openPicker();
     const setDate = screen.getByTestId(`${PICKER}-set`);

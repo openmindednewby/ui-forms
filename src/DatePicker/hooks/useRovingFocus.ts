@@ -43,10 +43,12 @@ export function useRovingFocus({ initial, bounds, domIdOf, nextOf, onPick }: Rov
       const next = nextOf(value, event.key, event.shiftKey);
       if (next === null) return;
       event.preventDefault();
+      const target = clampToBounds(next, min, max);
+      if (target === focused) return;
       focusPending.current = true;
-      moveTo(next);
+      setFocused(target);
     },
-    [moveTo, nextOf, onPick],
+    [focused, min, max, nextOf, onPick],
   );
 
   return { focused, moveTo, onKey };

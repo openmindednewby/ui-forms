@@ -82,6 +82,19 @@ describe('MonthField', () => {
     expect(onChange).toHaveBeenCalledWith('2027-01');
   });
 
+  it('with a key move stopped by the latest month, keeps focus on the year button used next', () => {
+    render(<Harness max="2027-12" min="2025-01" value="2027-12" />);
+    open();
+    fireEvent.keyDown(month('2027-12'), { key: 'ArrowRight' });
+    const previous = screen.getByTestId('last-picker-previous');
+    act(() => { previous.focus(); });
+
+    fireEvent.click(previous);
+
+    expect(month('2026-12')).toBeTruthy();
+    expect(document.activeElement).toBe(previous);
+  });
+
   it('with an empty choice, shows its text and offers it in the picker', () => {
     render(<Harness emptyChoice="At budget end" value="2026-12" />);
     open();
