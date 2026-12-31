@@ -7,6 +7,7 @@
 - `MultiChipField`: a `MultiSelectField` without the box; each value is a 48 px chip that removes itself, followed by an add button.
 - `MultiSelectField` `disabled`: dimmed, no chip can be removed and the menu does not open.
 - Behaviour change, `MultiSelectField`: arrow keys, Enter and Space work in its menu and focus returns to its button after a pick. The button now has role `combobox` (was `button`) and the options role `option` (was `menuitem`); tests that find them by role need the new one.
+- `MultiSelectField` on the web: its button is now a `<div role="combobox">`, not a `<button>`, so `button` selectors no longer find it; leaving it closes the menu; the menu has a least width and stays on screen. Test ids are unchanged.
 - Showcase story `FilledFormLooksShowcase`.
 
 ## 1.95.0
