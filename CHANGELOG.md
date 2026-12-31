@@ -6,6 +6,7 @@
 - `MonthField`: a month and year picked from a grid of twelve months; value `YYYY-MM`, optional `min` and `max`, optional `emptyChoice` (an empty month that is a real answer, with its own text), `error`, `disabled` (tinted, with a lock) and arrow, Home, End, Page and Enter keys. Its texts are new optional keys of `DatePickerProvider` `labels` (`MonthPickerLabels`). Off the web it is typed as `YYYY-MM`.
 - `MultiChipField`: a `MultiSelectField` without the box; each value is a 48 px chip that removes itself, followed by an add button.
 - `MultiSelectField` `disabled`: dimmed, no chip can be removed and the menu does not open.
+- Behaviour change, `MultiSelectField`: arrow keys, Enter and Space work in its menu and focus returns to its button after a pick. The button now has role `combobox` (was `button`) and the options role `option` (was `menuitem`); tests that find them by role need the new one.
 - Showcase story `FilledFormLooksShowcase`.
 
 ## 1.95.0
