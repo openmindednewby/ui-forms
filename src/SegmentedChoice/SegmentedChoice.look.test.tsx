@@ -40,6 +40,17 @@ describe('SegmentedChoice look', () => {
     expect(segment.borderBottomWidth).toBe('1px');
   });
 
+  it.each([
+    [SegmentLook.Filled, '0.5'],
+    [SegmentLook.Tinted, ''],
+  ])('when disabled with the %s look, has opacity "%s"', (look, expected) => {
+    render(<SegmentedChoice disabled label="Kind" look={look} optionAccessibilityHint="Picks it" options={OPTIONS} testID="sc" value="two" onChange={jest.fn()} />);
+
+    const { opacity } = getComputedStyle(screen.getByTestId('sc'));
+
+    expect(opacity).toBe(expected);
+  });
+
   it('with no look, keeps the 3 px underline of the chosen segment', () => {
     renderChoice();
 

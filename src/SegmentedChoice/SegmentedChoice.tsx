@@ -3,6 +3,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { MIN_TOUCH_TARGET_PX } from '@dloizides/a11y';
+import { DISABLED_OPACITY } from '@dloizides/ui-buttons';
 import { useUi } from '@dloizides/ui-feedback';
 
 import type { FormDensity } from '../ChoiceCards/FormDensity';
@@ -21,6 +22,7 @@ const TICK = '✓ ';
 
 const styles = StyleSheet.create({
   filledGroup: { flexDirection: 'row' },
+  filledOff: { opacity: DISABLED_OPACITY },
   group: { borderRadius: RADIUS_PX, borderWidth: StyleSheet.hairlineWidth, flexDirection: 'row', overflow: 'hidden' },
   label: { fontSize: LABEL_SIZE, fontWeight: '600', textAlign: 'center' },
   segment: {
@@ -80,7 +82,7 @@ export const SegmentedChoice = <T extends string | number>({
     <View
       accessibilityLabel={label}
       role="radiogroup"
-      style={isFilled ? styles.filledGroup : [styles.group, { borderColor: theme.colors.border }]}
+      style={isFilled ? [styles.filledGroup, disabled ? styles.filledOff : null] : [styles.group, { borderColor: theme.colors.border }]}
       testID={testID}
       {...radio.groupProps}
     >
