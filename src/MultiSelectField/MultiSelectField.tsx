@@ -11,6 +11,7 @@ import { Field } from '../Field/Field';
 import { RemainingMenu } from './components/RemainingMenu';
 import { SelectedChip } from './components/SelectedChip';
 import { useMultiSelect } from './hooks/useMultiSelect';
+import { addTriggerProps } from './utils/addTriggerProps';
 
 import type { ControlOption } from '../controls/controlTypes';
 import type { FieldLabelVariant } from '../Field/labelVariants';
@@ -60,8 +61,9 @@ function MultiSelectBox(props: MultiSelectBoxProps): React.ReactElement {
   const { label, accessibilityHint, values, options, onChange, placeholder, chipLabels, testID, labelId, disabled = false } = props;
   const { colors } = useUi().theme;
   const anchorRef = useRef<View>(null);
-  const select = useMultiSelect({ values, options, onChange, disabled });
-  const { chosen, summary, isOpen, canAdd } = select;
+  const triggerRef = useRef<View>(null);
+  const select = useMultiSelect({ values, options, onChange, disabled, triggerRef });
+  const { chosen, summary, isOpen } = select;
   const chipColors = { text: colors.text, border: colors.border, surface: colors.surface };
 
   return (
@@ -80,23 +82,18 @@ function MultiSelectBox(props: MultiSelectBoxProps): React.ReactElement {
           />
         ))}
         <Pressable
+          {...addTriggerProps(select, testID)}
+          ref={triggerRef}
           accessibilityHint={accessibilityHint}
           accessibilityLabel={`${label}: ${summary}`}
-          accessibilityRole="button"
-          accessibilityState={{ expanded: isOpen, disabled: !canAdd }}
-          aria-expanded={isOpen}
-          aria-haspopup="menu"
           aria-labelledby={labelId}
-          disabled={!canAdd}
           style={styles.trigger}
-          testID={`${testID}-trigger`}
-          onPress={select.toggle}
         >
           <Text numberOfLines={1} style={[s.selectTriggerText, { color: colors.textSecondary }]}>{placeholder}</Text>
           <Text aria-hidden style={[s.chevron, { color: colors.textSecondary }]}>{isOpen ? CHEVRON_UP : CHEVRON_DOWN}</Text>
         </Pressable>
       </View>
-      <RemainingMenu anchorRef={anchorRef} optionHint={accessibilityHint} select={select} testID={testID} />
+      <RemainingMenu anchorRef={anchorRef} label={label} optionHint={accessibilityHint} select={select} testID={testID} />
     </View>
   );
 }

@@ -43,10 +43,35 @@ describe('MultiChipField', () => {
   it('with the add button pressed and an option picked, appends it', () => {
     render(<Harness />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Extra months: Add month' }));
+    fireEvent.click(screen.getByRole('combobox', { name: 'Extra months: Add month' }));
     fireEvent.click(screen.getByText('July 2027'));
 
     expect(onChange).toHaveBeenCalledWith(['2026-12', '2027-07']);
+  });
+
+  it('with only the keyboard, marks an option, picks it and keeps focus on the add button', () => {
+    render(<Harness values={[]} />);
+    const add = screen.getByTestId('extra-trigger');
+    act(() => { add.focus(); });
+
+    fireEvent.keyDown(add, { key: 'ArrowDown' });
+    fireEvent.keyDown(add, { key: 'ArrowDown' });
+    const marked = add.getAttribute('aria-activedescendant');
+    fireEvent.keyDown(add, { key: 'Enter' });
+
+    expect(marked).toBe('extra-option-2027-07');
+    expect(onChange.mock.calls).toEqual([[['2027-07']]]);
+    expect(screen.queryByTestId('extra-menu')).toBeNull();
+    expect(document.activeElement).toBe(add);
+  });
+
+  it('with an option clicked, gives focus to the add button', () => {
+    render(<Harness />);
+    fireEvent.click(screen.getByTestId('extra-trigger'));
+
+    act(() => { fireEvent.click(screen.getByText('July 2027')); });
+
+    expect(document.activeElement).toBe(screen.getByTestId('extra-trigger'));
   });
 
   it('when disabled, changes nothing on either button and dims both', () => {

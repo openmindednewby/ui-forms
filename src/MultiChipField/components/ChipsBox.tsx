@@ -10,6 +10,7 @@ import { buildChipColors } from '../../ChipSelector/utils/chipColors';
 import { readableChipInk } from '../../ChipSelector/utils/chipInk';
 import { RemainingMenu } from '../../MultiSelectField/components/RemainingMenu';
 import { useMultiSelect } from '../../MultiSelectField/hooks/useMultiSelect';
+import { addTriggerProps } from '../../MultiSelectField/utils/addTriggerProps';
 
 import type { FieldChildContext } from '../../Field/Field';
 import type { MultiChipFieldProps } from '../MultiChipField';
@@ -49,7 +50,7 @@ export function ChipsBox({ context, label, accessibilityHint, values, options, o
   const anchorRef = useRef<View>(null);
   const addRef = useRef<View>(null);
   const wasRemoved = useRef(false);
-  const select = useMultiSelect({ values, options, onChange, disabled });
+  const select = useMultiSelect({ values, options, onChange, disabled, triggerRef: addRef });
   const { primary, borderStrong } = buildChipColors(colors, palette);
   const fill = palette.primary['50'] ?? colors.surfaceElevated;
   const ink = { color: readableChipInk([primary, colors.text], [fill]) };
@@ -85,23 +86,17 @@ export function ChipsBox({ context, label, accessibilityHint, values, options, o
       ))}
       <View ref={anchorRef} style={styles.anchor}>
         <Pressable
+          {...addTriggerProps(select, testID)}
           ref={addRef}
           accessibilityHint={accessibilityHint}
           accessibilityLabel={`${label}: ${placeholder}`}
-          accessibilityRole="button"
-          accessibilityState={{ expanded: select.isOpen, disabled: !select.canAdd }}
           aria-describedby={context.describedById}
-          aria-expanded={select.isOpen}
-          aria-haspopup="menu"
-          disabled={!select.canAdd}
           style={[styles.chip, styles.add, { backgroundColor: colors.surface, borderColor: borderStrong }, select.canAdd || disabled ? null : styles.off]}
-          testID={`${testID}-trigger`}
-          onPress={select.toggle}
         >
           <Text aria-hidden style={[styles.glyph, addInk]}>{ADD_GLYPH}</Text>
           <Text numberOfLines={1} style={[styles.text, addInk]}>{placeholder}</Text>
         </Pressable>
-        <RemainingMenu anchorRef={anchorRef} optionHint={accessibilityHint} select={select} testID={testID} />
+        <RemainingMenu anchorRef={anchorRef} label={label} optionHint={accessibilityHint} select={select} testID={testID} />
       </View>
     </View>
   );

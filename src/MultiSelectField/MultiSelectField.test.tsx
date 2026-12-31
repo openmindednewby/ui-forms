@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 
 import { MultiSelectField } from './MultiSelectField';
 
@@ -51,6 +51,19 @@ describe('MultiSelectField', () => {
     fireEvent.click(screen.getByText('Gamma'));
 
     expect(onChange).toHaveBeenCalledWith(['a', 'c']);
+  });
+
+  it('with only the keyboard, marks an option, picks it and keeps focus on the trigger', () => {
+    const onChange = jest.fn();
+    renderField(['a'], onChange);
+    const trigger = screen.getByTestId('tags-trigger');
+    act(() => { trigger.focus(); });
+
+    fireEvent.keyDown(trigger, { key: 'ArrowDown' });
+    fireEvent.keyDown(trigger, { key: 'Enter' });
+
+    expect(onChange).toHaveBeenCalledWith(['a', 'b']);
+    expect(document.activeElement).toBe(trigger);
   });
 
   it('with the menu open, offers only the options not chosen yet', () => {
