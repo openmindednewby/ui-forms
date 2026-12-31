@@ -44,12 +44,18 @@ const styles = StyleSheet.create({
 
 type ChipsBoxProps = Omit<MultiChipFieldProps, 'hint' | 'error'> & { context: FieldChildContext };
 
+/** True on the web while some element has the focus; a removed chip leaves it on the page body. */
+function isFocusHeld(): boolean {
+  if (typeof document === 'undefined') return false;
+  return document.activeElement !== null && document.activeElement !== document.body;
+}
+
 /** The chips and the add button of a `MultiChipField`; after a removal the add button takes the focus. */
 export function ChipsBox({ context, label, accessibilityHint, values, options, onChange, placeholder, chipLabels, testID, disabled = false }: ChipsBoxProps): React.ReactElement {
   const { colors, palette } = useUi().theme;
   const anchorRef = useRef<View>(null);
   const addRef = useRef<View>(null);
-  const wasRemoved = useRef(false);
+  const removing = useRef<string | null>(null);
   const select = useMultiSelect({ values, options, onChange, disabled, triggerRef: addRef });
   const { primary, borderStrong } = buildChipColors(colors, palette);
   const fill = palette.primary['50'] ?? colors.surfaceElevated;
@@ -57,13 +63,14 @@ export function ChipsBox({ context, label, accessibilityHint, values, options, o
   const addInk = { color: colors.text };
 
   useEffect(() => {
-    if (!wasRemoved.current) return;
-    wasRemoved.current = false;
+    const removed = removing.current;
+    removing.current = null;
+    if (removed === null || values.includes(removed) || isFocusHeld()) return;
     addRef.current?.focus();
   }, [values]);
 
   const remove = (value: string): void => {
-    wasRemoved.current = true;
+    removing.current = value;
     select.remove(value);
   };
 

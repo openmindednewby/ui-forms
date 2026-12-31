@@ -74,6 +74,34 @@ describe('MultiChipField', () => {
     expect(document.activeElement).toBe(screen.getByTestId('extra-trigger'));
   });
 
+  it('with a removal the parent refuses, leaves the focus alone when the values change later', () => {
+    const field = (values: string[]): React.ReactElement => (
+      <MultiChipField accessibilityHint="Adds one" chipLabels={{ removeLabel: (label) => `Remove ${label}`, removeHint: 'Removes it' }} label="Extra months" options={OPTIONS} placeholder="Add month" testID="extra" values={values} onChange={jest.fn()} />
+    );
+    const view = render(field(['2026-12']));
+    fireEvent.click(screen.getByTestId('extra-chip-2026-12'));
+
+    view.rerender(field(['2026-12', '2027-07']));
+
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it('with a refused removal and the focus in another field, does not take it when the value goes later', () => {
+    const page = (values: string[]): React.ReactElement => (
+      <>
+        <input data-testid="other" />
+        <MultiChipField accessibilityHint="Adds one" chipLabels={{ removeLabel: (label) => `Remove ${label}`, removeHint: 'Removes it' }} label="Extra months" options={OPTIONS} placeholder="Add month" testID="extra" values={values} onChange={jest.fn()} />
+      </>
+    );
+    const view = render(page(['2026-12']));
+    fireEvent.click(screen.getByTestId('extra-chip-2026-12'));
+    act(() => { screen.getByTestId('other').focus(); });
+
+    view.rerender(page([]));
+
+    expect(document.activeElement).toBe(screen.getByTestId('other'));
+  });
+
   it('when disabled, changes nothing on either button and dims both', () => {
     render(<Harness disabled />);
 
