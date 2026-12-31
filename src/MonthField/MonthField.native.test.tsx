@@ -27,4 +27,16 @@ describe('MonthField off the web', () => {
 
     expect(screen.getByRole('alert').textContent).toBe('Enter a real month');
   });
+
+  it('with a refused month on screen, drops its error when the parent sets a month', () => {
+    const field = (value: string): React.ReactElement => <MonthField accessibilityHint="Type it" label="Month" placeholder="Pick" testID="m" value={value} onChange={jest.fn()} />;
+    const view = render(field('2026-12'));
+    fireEvent.change(screen.getByTestId('m'), { target: { value: '2026-1' } });
+    fireEvent.blur(screen.getByTestId('m'));
+
+    view.rerender(field('2027-03'));
+
+    expect(screen.getByTestId<HTMLInputElement>('m').value).toBe('2027-03');
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
 });

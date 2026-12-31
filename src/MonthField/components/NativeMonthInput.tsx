@@ -15,7 +15,10 @@ export function NativeMonthInput({ fieldProps, context, onTypedError }: NativeMo
   const { label, value, onChange, accessibilityHint, testID, placeholder, emptyChoice, min, max, disabled = false } = fieldProps;
   const { labels } = useDatePickerConfig();
   const [draft, setDraft] = useState(value);
-  useEffect(() => { setDraft(value); }, [value]);
+  useEffect(() => {
+    setDraft(value);
+    onTypedError(undefined);
+  }, [value, onTypedError]);
 
   const isAllowed = (text: string): boolean => (text === '' ? emptyChoice !== undefined : isUsableMonth(text, { min, max }));
   const type = (text: string): void => {
