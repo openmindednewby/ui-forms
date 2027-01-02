@@ -8,8 +8,12 @@ import { ControlTapArea } from '../ControlTapArea/ControlTapArea';
 import { controlStyles as s } from '../controls/controlStyles';
 import { controlBorderOf } from '@dloizides/design-tokens';
 
+import { fieldErrorInk } from '../fieldErrorInk/fieldErrorInk';
+import { webFieldA11y } from '../webFieldA11y/webFieldA11y';
+
 import type { SelectControlProps } from './SelectControl';
 import { chevronDataUri, selectThemeInk, useSelectLookMetrics, type SelectLookMetrics } from './selectLook';
+import { useSelectValidation } from './selectValidation';
 
 const NATIVE_SELECT_BOX: React.CSSProperties = {
   borderStyle: 'solid',
@@ -102,9 +106,12 @@ export function NativeSelect({
   const textColor = hasMatch ? colors.text : colors.textSecondary;
   const fit = native === 'fit';
   const metrics = useSelectLookMetrics();
-  const selectStyle = metrics === undefined
+  const { hasError, describedById } = useSelectValidation();
+  const lookStyle = metrics === undefined
     ? nativeSelectStyle(fit, controlBorderOf(theme), colors.surfaceElevated, textColor)
     : lookSelectStyle(fit, metrics, { border: controlBorderOf(theme), text: textColor, ...selectThemeInk(metrics, colors) });
+
+  const selectStyle = hasError ? { ...lookStyle, borderColor: fieldErrorInk(theme) } : lookStyle;
 
   const handleChange = (event: React.ChangeEvent<HTMLSelectElement>): void => onChange(event.target.value);
 
@@ -112,6 +119,7 @@ export function NativeSelect({
     <View style={[s.anchor, fit ? fitStyles.anchor : undefined, metrics === undefined ? undefined : fitStyles.oneLine, style]}>
       <ControlTapArea slop={metrics?.tapSlop}>
       <select
+        {...webFieldA11y({ describedById, hasError })}
         aria-label={accessibilityLabel}
         aria-labelledby={labelledById}
         aria-disabled={disabled}

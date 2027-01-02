@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.98.0
+
+- `SelectField` takes `error` and `required`, like `FormField`, and `hint`: the message stands under the control in the same style, the border turns to the theme's error colour and the label gets its star. Without them nothing changes.
+- `DateField` and `DateRangeControl` also read a typed date in the form they show it, with or without the weekday (`15 Dec 2026`, `Tue 15 Dec 2026`), in the same locale. Until now such a date was refused as "Enter a real date". A weekday that does not belong to the day is still refused.
+- Showcase story `SelectFieldErrorShowcase`.
+
 ## 1.97.0
 
 - `SegmentedChoice` `look={SegmentLook.Filled}` (opt-in): the picked segment is filled with the theme primary, its tick and label in an ink of at least 4.5:1, and the box is exactly 48 px like the field beside it. Without it nothing changes.

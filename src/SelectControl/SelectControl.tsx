@@ -32,6 +32,9 @@ import { NativeSelect } from './NativeSelect';
 import { SelectChevron } from './SelectChevron';
 import { lookTriggerBox, selectThemeInk, useSelectLookMetrics, type SelectLookMetrics, type SelectThemeColors } from './selectLook';
 import { useSelectListbox } from './useSelectListbox';
+import { useSelectValidation } from './selectValidation';
+import { fieldErrorInk } from '../fieldErrorInk/fieldErrorInk';
+import { webFieldA11y } from '../webFieldA11y/webFieldA11y';
 
 const IS_WEB = Platform.OS === 'web';
 
@@ -139,6 +142,9 @@ function MenuSelectControl({
   const ink = triggerInk(metrics, { ...colors, controlBorder: controlBorderOf(theme) }, value === '');
   const listbox = useSelectListbox({ options, isOpen, open, toggle, select });
   const isListbox = menuAnchor !== undefined;
+  const { hasError, describedById } = useSelectValidation();
+  const borderColor = hasError ? fieldErrorInk(theme) : ink.border;
+  const validationAria = webFieldA11y({ describedById, hasError: hasError && isListbox });
   const captureKeys: Record<string, unknown> = isListbox && !disabled ? { onKeyDownCapture: listbox.onKeyDown } : {};
   const triggerAria = isListbox ? listboxTriggerAria(testID, isOpen && options.length > 0, listbox.highlighted) : {};
 
@@ -146,6 +152,7 @@ function MenuSelectControl({
     <View ref={anchorRef} style={[s.anchor, style]} testID={testID} {...captureKeys}>
       <Pressable
         {...triggerAria}
+        {...validationAria}
         accessibilityRole={isListbox ? undefined : 'button'}
         accessibilityLabel={accessibilityLabel}
         accessibilityHint={accessibilityHint}
@@ -157,7 +164,7 @@ function MenuSelectControl({
         aria-labelledby={labelledById}
         onBlur={isListbox ? close : undefined}
         onPress={toggle}
-        style={[s.selectTrigger, lookTriggerBox(metrics), { borderColor: ink.border, backgroundColor: ink.background }, disabled ? { opacity: DISABLED_OPACITY } : null]}
+        style={[s.selectTrigger, lookTriggerBox(metrics), { borderColor, backgroundColor: ink.background }, disabled ? { opacity: DISABLED_OPACITY } : null]}
         testID={`${testID}-trigger`}
       >
         <TriggerTapArea slop={metrics?.tapSlop} />
