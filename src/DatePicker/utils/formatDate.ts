@@ -5,6 +5,8 @@ const SAMPLE_UTC = Date.UTC(2027, 5, 12);
 const PART_COUNT = 3;
 const CENTURY = '20';
 const TWO_DIGITS = /^\d{2}$/;
+const FOUR_DIGITS = /^\d{4}$/;
+const SHOWN_NUMBERS = 2;
 const PAD = 2;
 const MONDAY = 1;
 const ISO_LIKE = /^\d{4}-\d{1,2}-\d{1,2}$/;
@@ -73,7 +75,22 @@ export function expandTwoDigitYear(text: string, locale?: string): string {
   return pieces.map((piece, index) => (index === yearAt ? `${CENTURY}${piece}` : piece)).join('/');
 }
 
-/** Reads a typed date (`YYYY-MM-DD` or the locale's numeric order, year in four digits) as `YYYY-MM-DD`, else `null`. */
+function shownForm(text: string): string {
+  return text.replace(/,/g, ' ').trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+/** Reads exactly the text a field shows, with or without the weekday; a weekday of another day is refused. */
+function parseShown(text: string, locale?: string): string | null {
+  const numbers = text.split(/\D+/).filter((piece) => piece !== '');
+  const year = numbers.find((piece) => FOUR_DIGITS.test(piece));
+  const day = numbers.find((piece) => piece !== year);
+  if (year === undefined || day === undefined || numbers.length !== SHOWN_NUMBERS) return null;
+  const shown = shownForm(text);
+  const days = MONTH_INDEXES.map((month) => ({ year: Number(year), month: month + 1, day: Number(day) })).filter(isValidParts).map(toIso);
+  return days.find((iso) => [formatShort(iso, locale), formatDisplay(iso, locale)].some((form) => shownForm(form) === shown)) ?? null;
+}
+
+/** Reads a typed date (`YYYY-MM-DD`, the locale's numeric order or the form the field shows, year in four digits) as `YYYY-MM-DD`, else `null`. */
 export function parseTyped(text: string, locale?: string): string | null {
   const trimmed = text.trim();
   if (ISO_LIKE.test(trimmed)) {
@@ -82,7 +99,7 @@ export function parseTyped(text: string, locale?: string): string | null {
     return isValidParts(parts) ? toIso(parts) : null;
   }
   const numbers = trimmed.split(/\D+/).filter((piece) => piece !== '').map(Number);
-  if (numbers.length !== PART_COUNT) return null;
+  if (numbers.length !== PART_COUNT) return parseShown(trimmed, locale);
   const order = typedOrder(locale);
   const read = (part: DatePart): number => numbers[order.indexOf(part)] ?? 0;
   const parts = { year: read(DatePart.Year), month: read(DatePart.Month), day: read(DatePart.Day) };
