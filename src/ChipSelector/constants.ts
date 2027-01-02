@@ -10,7 +10,7 @@ export const TRANSPARENT_COLOR = 'transparent';
  * path and ignores it entirely in `Pressable`. The web target is carried by `minHeight:
  * MIN_TARGET_PX` in `chipStyles`; this constant only helps iOS/Android.
  */
-export const CHIP_HIT_SLOP = { top: 10, bottom: 10, left: 4, right: 4 } as const;
+export const CHIP_HIT_SLOP = { top: 11, bottom: 11, left: 4, right: 4 } as const;
 
 /** Gap between adjacent chips, horizontally and between wrapped rows. */
 export const CHIP_GUTTER = 8;

@@ -15,7 +15,7 @@ const CHIP_ICON_GAP = 6;
  * dependency for one integer. Keep the two in step if ui-layout ever changes it.
  *
  * Needed because `hitSlop` is NATIVE-ONLY: measured 2026-09-21 in headless Chromium at 360px,
- * `document.elementFromPoint` 5px above a chip (inside `CHIP_HIT_SLOP.top: 10`) returns the
+ * `document.elementFromPoint` 5px above a chip (inside `CHIP_HIT_SLOP.top: 11`) returns the
  * PARENT, not the chip. react-native-web 0.21.2 references `hitSlop` only in the legacy
  * `Touchable` mixin's press-RETENTION path and not at all in `Pressable`, so on web the
  * rendered box IS the whole tappable area.

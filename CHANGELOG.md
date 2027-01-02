@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.99.0
+
+- `ChipSelector` compact, dense and fit chips draw the `CHIP_SIZE` pill: 23 px high (was 28), 12 px text on a 17 px line, 2/10 px padding plus the 1 px border. Compact and dense keep the 44 px hit box; native hit slop grows to 11 px so it still reaches 44. Fit keeps its 24 px minimum target.
+- Chip height changes to 23 px / 12 px text (CHIP-TOKEN-1): sight each app after its bump.
+- Needs `@dloizides/design-tokens` ^1.40.0 (`CHIP_SIZE`).
+
 ## 1.98.0
 
 - `SelectField` takes `error` and `required`, like `FormField`, and `hint`: the message stands under the control in the same style, the border turns to the theme's error colour and the label gets its star. Without them nothing changes. The native select (`native`) and the combobox (`menuAnchor`) of `SelectControl` cannot show the error yet; only `SelectField` does.
