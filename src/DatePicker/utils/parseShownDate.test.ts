@@ -26,6 +26,19 @@ describe('parseTyped with the form the field shows', () => {
     expect(parseTyped(text, 'en-GB')).toBeNull();
   });
 
+  it.each([
+    ['en-GB', '15 Sep 2026'],
+    ['en-GB', 'Tue 15 Sept 2026'],
+    ['en-US', 'Sep 15 2026'],
+    ['en-US', 'Sept 15 2026'],
+  ])('in %s, reads both short forms of September: "%s"', (locale, text) => {
+    expect(parseTyped(text, locale)).toBe('2026-09-15');
+  });
+
+  it('with a wrong weekday before the other short form of September, reads nothing', () => {
+    expect(parseTyped('Mon 15 Sep 2026', 'en-GB')).toBeNull();
+  });
+
   it.each(['en-GB', 'en-US', 'el-GR', 'de-DE', 'fr-FR'])('in %s, reads back every month as it is shown, with and without the weekday', (locale) => {
     const days = Array.from({ length: 12 }, (_unused, index) => `2027-${String(index + 1).padStart(2, '0')}-09`);
 

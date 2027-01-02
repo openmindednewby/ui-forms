@@ -13,6 +13,7 @@ const ISO_LIKE = /^\d{4}-\d{1,2}-\d{1,2}$/;
 const MONTH_INDEXES = Array.from({ length: 12 }, (_unused, index) => index);
 const WEEK_OFFSETS = Array.from({ length: 7 }, (_unused, index) => index);
 const UTC = 'UTC';
+const ENGLISH = 'en';
 const PART_OF: Readonly<Partial<Record<string, DatePart>>> = { day: DatePart.Day, month: DatePart.Month, year: DatePart.Year };
 
 function utcOf(iso: string): Date | null {
@@ -75,8 +76,10 @@ export function expandTwoDigitYear(text: string, locale?: string): string {
   return pieces.map((piece, index) => (index === yearAt ? `${CENTURY}${piece}` : piece)).join('/');
 }
 
-function shownForm(text: string): string {
-  return text.replace(/,/g, ' ').trim().replace(/\s+/g, ' ').toLowerCase();
+/** The text without commas, case or spare spaces; English writes September short as both `Sep` and `Sept`. */
+function shownForm(text: string, locale?: string): string {
+  const plain = text.replace(/,/g, ' ').trim().replace(/\s+/g, ' ').toLowerCase();
+  return locale?.startsWith(ENGLISH) === true ? plain.replace(/\bsept\b/, 'sep') : plain;
 }
 
 /** Reads exactly the text a field shows, with or without the weekday; a weekday of another day is refused. */
@@ -85,9 +88,9 @@ function parseShown(text: string, locale?: string): string | null {
   const year = numbers.find((piece) => FOUR_DIGITS.test(piece));
   const day = numbers.find((piece) => piece !== year);
   if (year === undefined || day === undefined || numbers.length !== SHOWN_NUMBERS) return null;
-  const shown = shownForm(text);
+  const shown = shownForm(text, locale);
   const days = MONTH_INDEXES.map((month) => ({ year: Number(year), month: month + 1, day: Number(day) })).filter(isValidParts).map(toIso);
-  return days.find((iso) => [formatShort(iso, locale), formatDisplay(iso, locale)].some((form) => shownForm(form) === shown)) ?? null;
+  return days.find((iso) => [formatShort(iso, locale), formatDisplay(iso, locale)].some((form) => shownForm(form, locale) === shown)) ?? null;
 }
 
 /** Reads a typed date (`YYYY-MM-DD`, the locale's numeric order or the form the field shows, year in four digits) as `YYYY-MM-DD`, else `null`. */
