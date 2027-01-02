@@ -79,7 +79,7 @@ export function expandTwoDigitYear(text: string, locale?: string): string {
 /** The text without commas, case or spare spaces; English writes September short as both `Sep` and `Sept`. */
 function shownForm(text: string, locale?: string): string {
   const plain = text.replace(/,/g, ' ').trim().replace(/\s+/g, ' ').toLowerCase();
-  return locale?.startsWith(ENGLISH) === true ? plain.replace(/sept/, 'sep') : plain;
+  return locale?.startsWith(ENGLISH) === true ? plain.replace(/\bsept\b/, 'sep') : plain;
 }
 
 /** Reads exactly the text a field shows, with or without the weekday; a weekday of another day is refused. */
